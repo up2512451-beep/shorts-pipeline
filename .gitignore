@@ -13,3 +13,4 @@ episodes/*/props.json
 !episodes/_gallery/props.json
 episodes/*/ambient.wav
 episodes/*/tick.wav
+voice/models/

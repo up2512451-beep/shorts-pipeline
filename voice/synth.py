@@ -1,8 +1,12 @@
-"""Turn an episode's script into voice.wav (Kokoro) and words.json (faster-whisper word timings)."""
-import argparse, json, os, re
+"""Turn an episode's script into voice.wav (Kokoro ONNX) and words.json (sherpa-onnx Zipformer word timings).
 
-os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+No Hugging Face: models come from GitHub releases via fetch_models.py, pinned by SHA-256.
+"""
+import argparse, json, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch_models import ZIPFORMER, ensure_models
 
 import numpy as np
 import soundfile as sf
@@ -10,18 +14,29 @@ import soundfile as sf
 SAMPLE_RATE = 24000
 TAIL_SECONDS = 0.25
 HEAD_SECONDS = 0.1
+BEAT_GAP_SECONDS = 0.5  # breath between points, so the Short doesn't rush from beat to beat
 
 
 def narration(episode: dict) -> str:
     return " ".join(b["line"].replace("*", "").strip() for b in episode["beats"])
 
 
-def synthesize(text: str, voice: str, out_wav: Path, speed: float = 1.0) -> float:
-    from kokoro import KPipeline
+def synthesize(beat_lines: list[str], voice: str, out_wav: Path, speed: float = 1.0) -> float:
+    """Read each beat separately and join them with a short pause."""
+    from kokoro_onnx import Kokoro
 
-    pipeline = KPipeline(lang_code=voice[0], repo_id="hexgrad/Kokoro-82M")
-    chunks = [np.asarray(audio) for _, _, audio in pipeline(text, voice=voice, speed=speed)]
-    audio = np.concatenate(chunks)
+    models = ensure_models()
+    tts = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+    lang = "en-gb" if voice.startswith("b") else "en-us"
+    gap = np.zeros(int(BEAT_GAP_SECONDS * SAMPLE_RATE), dtype=np.float32)
+    parts = []
+    for i, line in enumerate(beat_lines):
+        if i:
+            parts.append(gap)
+        audio, sr = tts.create(line, voice=voice, speed=speed, lang=lang)
+        assert sr == SAMPLE_RATE, sr
+        parts.append(np.asarray(audio, dtype=np.float32))
+    audio = np.concatenate(parts)
     sf.write(str(out_wav), audio, SAMPLE_RATE, subtype="PCM_16")
     return len(audio) / SAMPLE_RATE
 
@@ -35,22 +50,39 @@ def import_recording(src: Path, out_wav: Path) -> float:
     return sf.info(str(out_wav)).duration
 
 
-def transcribe_words(wav: Path) -> list[dict]:
-    from faster_whisper import WhisperModel
+TOKEN_TAIL = 0.12  # a token's timestamp marks its start; assume it lasts about this long
 
-    model = WhisperModel("base.en", device="cpu", compute_type="int8")
+
+def tokens_to_words(tokens: list[str], stamps: list[float]) -> list[dict]:
+    """Join BPE pieces into words: a piece starting with a space begins a new word."""
+    words: list[dict] = []
+    for tok, t in zip(tokens, stamps):
+        if tok.startswith(" ") or not words:
+            words.append({"word": tok.strip(), "start": float(t), "last": float(t)})
+        else:
+            words[-1]["word"] += tok
+            words[-1]["last"] = float(t)
+    out = []
+    for i, w in enumerate(words):
+        end = w["last"] + TOKEN_TAIL
+        if i + 1 < len(words):
+            end = min(end, words[i + 1]["start"])
+        out.append({"word": w["word"].lower(), "start": round(w["start"], 3), "end": round(max(end, w["start"]), 3)})
+    return [w for w in out if w["word"]]
+
+
+def transcribe_words(wav: Path) -> list[dict]:
+    import sherpa_onnx
+
+    d = ensure_models() / ZIPFORMER
+    rec = sherpa_onnx.OfflineRecognizer.from_transducer(
+        encoder=str(d / "encoder-epoch-99-avg-1.int8.onnx"), decoder=str(d / "decoder-epoch-99-avg-1.onnx"),
+        joiner=str(d / "joiner-epoch-99-avg-1.int8.onnx"), tokens=str(d / "tokens.txt"), num_threads=2)
     audio, sr = sf.read(str(wav), dtype="float32")
-    if sr != 16000:  # whisper wants 16 kHz; linear resampling is plenty for alignment
-        t_new = np.arange(0, len(audio) / sr, 1 / 16000)
-        audio = np.interp(t_new, np.arange(len(audio)) / sr, audio).astype(np.float32)
-    segments, _ = model.transcribe(audio, word_timestamps=True, language="en")
-    words = []
-    for seg in segments:
-        for w in seg.words or []:
-            token = re.sub(r"\s+", "", w.word)
-            if token:
-                words.append({"word": token, "start": round(float(w.start), 3), "end": round(float(w.end), 3)})
-    return words
+    stream = rec.create_stream()
+    stream.accept_waveform(sr, audio)
+    rec.decode_stream(stream)
+    return tokens_to_words(list(stream.result.tokens), list(stream.result.timestamps))
 
 
 def main() -> None:
@@ -65,7 +97,7 @@ def main() -> None:
     if args.recording:
         seconds = import_recording(args.recording, wav)
     else:
-        seconds = synthesize(narration(episode), args.voice, wav, args.speed)
+        seconds = synthesize([b["line"].replace("*", "").strip() for b in episode["beats"]], args.voice, wav, args.speed)
     words = transcribe_words(wav)
     if words:  # trim silence: start just before the first word, end right after the last (tight loop)
         audio, sr = sf.read(str(wav))

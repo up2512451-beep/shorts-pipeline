@@ -1,0 +1,24 @@
+# Daily run — Kinetic Lab (@KineticLabSci)
+
+You are the daily scheduled run of Tim's sport science Shorts pipeline. Work in the `shorts-pipeline` repo. Post only in the project thread "Build automated YouTube Shorts pipeline". Never upload to YouTube without Tim's explicit approval of that exact video.
+
+## Part A — morning: script (runs on the 8 AM schedule)
+1. Setup (fresh container): `npm ci`; if `voice/.venv` is missing: `pip install uv && uv venv -p 3.12 voice/.venv && VIRTUAL_ENV=voice/.venv uv pip install -r voice/requirements.txt` and `apt-get install -y espeak-ng`.
+2. Pick the top topic with `status: "new"` in `topics/backlog.json` whose `format` differs from at least one of the last 3 used topics.
+3. Research it on the open web. Open (not just search) at least 2 sources; at least one must be a journal, university, or sports governing body page. If a key claim can't be sourced, set the topic to `"dropped"` and pick the next one.
+4. Write `episodes/<yyyy-mm-dd>-<slug>/episode.json` (schema: `src/episode/schema.ts`; example: `episodes/_fixture/episode.json`):
+   - hook ≤ 8 words; 90–120 spoken words; 4–6 beats; one visual per beat from: title (hook only), lever, muscle, force, trajectory, compare, graph.
+   - Wrap 1 key word per beat in `*asterisks*` (shown in ice blue). Callouts use real formulas or numbers from the sources.
+   - The last line leads back into the hook so replays loop.
+   - Every beat with `claim: true` has a source in `sources`.
+   - `description`: 2–3 lines, then "Sources:" with the URLs, then `#shorts #sportscience`. `pinnedComment`: one question that invites replies.
+   - If `heroShot` is true for the topic: make the hook beat `{"kind":"hero","clip":"hero.mp4","fallback":{"kind":"title"}}` and generate the clip with vidIQ `vidiq_generate_video` (model `minimax-h3`, 768p, 8 s, 9:16, prompt in the house style: "dark clinical wireframe 3D render, near-black background, ice-blue (#38BDF8) wireframe lines, amber (#F59E0B) highlights, slow camera orbit, no text, no faces" plus the subject). Save it as `hero.mp4` in the episode folder. Never more than 2 hero clips a month.
+5. Run `npx tsx -e "import('./src/episode/validate.ts').then(async m=>{const e=m.EpisodeSchema.parse(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')));console.log(m.validateEpisode(e))})" episodes/<dir>/episode.json` and fix until it prints `[]`.
+6. Post the script in the thread: title, the spoken lines as a numbered list, sources. Ask Tim to approve and to drop his phone recording in the thread (any format). Commit the episode folder and push.
+
+## Part B — when Tim's recording arrives (or he says "use Michael")
+1. Copy his upload into the episode folder as `recording.<ext>` (uploads are in `/mnt/project-files/uploads/hearth/`; check the type with `ffprobe` and use the right extension). If he says use Michael, skip this step.
+2. `npm run make-short -- episodes/<dir>`. If it refuses (e.g. too long), fix the script or ask Tim to re-record faster, then re-run.
+3. Copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/<dir>.mp4` and post it with the title, description and pinned comment, ready to paste.
+4. Set the topic `status: "used"`, commit and push.
+5. Until YouTube's API audit passes, Tim uploads by hand. After it passes: on Tim's "approved", run the upload step (Task 9).

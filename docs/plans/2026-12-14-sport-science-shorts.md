@@ -21,7 +21,7 @@
 - Every claim in the script maps to ≥ 1 source URL in `episode.json`; an episode without sources is invalid.
 - Nothing is uploaded publicly without Tim's explicit approval in the project thread.
 - Secrets (OAuth client JSON, refresh token) live only in environment secrets, never in the repo or chat.
-- Runs in the project's cloud environment; `huggingface.co` must be on the network allowlist (models download from it).
+- Runs in the project's cloud environment. No Hugging Face (Tim, 2026-12-14): voice + timing models come from GitHub releases, SHA-256 pinned (`voice/fetch_models.py`).
 
 ## Review Focus
 
