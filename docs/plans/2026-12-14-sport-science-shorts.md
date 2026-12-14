@@ -53,7 +53,7 @@ shorts-pipeline/                      (private GitHub repo)
   voice/synth.py, voice/requirements.txt, voice/test_synth.py
   episodes/<yyyy-mm-dd>-<slug>/episode.json   (+ voice.wav, words.json, out.mp4 — gitignored except episode.json)
   topics/backlog.json
-  runbook/DAILY.md, runbook/WEEKLY.md
+  runbook/BATCH.md, runbook/WEEKLY.md
 ```
 
 ---
@@ -177,15 +177,15 @@ shorts-pipeline/                      (private GitHub repo)
 ### Task 8: Runbooks + daily schedule + review delivery
 
 **Files:**
-- Create: `runbook/DAILY.md`, `runbook/WEEKLY.md`, `topics/backlog.json`
+- Create: `runbook/BATCH.md`, `runbook/WEEKLY.md`, `topics/backlog.json`
 
 **Interfaces:**
 - `backlog.json`: `[{ "id": str, "question": str, "angle": str, "format": "why"|"what-if"|"fiction-physics"|"myth", "whyNow": str, "heroShot": bool, "status": "new"|"used"|"dropped" }]`.
-- DAILY.md is what the scheduled Claude run follows: pick the top `new` topic (vary `format` vs last 3 episodes) → research and open ≥ 2 sources, at least one journal/university/governing body, drop the topic if a key claim can't be sourced → write `episode.json` (last line leads back into the hook so replays loop) → `npm run make-short` → if `heroShot`, generate the hook clip with vidIQ first (minimax-h3, 768p, 8 s, dark wireframe prompt) → copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/` → post in the project thread with title, description (sources listed), pinned comment → mark topic `used` → commit episode.json.
+- BATCH.md is what the scheduled Claude run follows: pick the top `new` topic (vary `format` vs last 3 episodes) → research and open ≥ 2 sources, at least one journal/university/governing body, drop the topic if a key claim can't be sourced → write `episode.json` (last line leads back into the hook so replays loop) → `npm run make-short` → if `heroShot`, generate the hook clip with vidIQ first (minimax-h3, 768p, 8 s, dark wireframe prompt) → copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/` → post in the project thread with title, description (sources listed), pinned comment → mark topic `used` → commit episode.json.
 - WEEKLY.md: one `vidiq_outliers` scan (contentType short, sport science, last month, maxSubscribers 300k) → add 7+ topics → pull last week's stats → note which formats won.
 
 - [ ] **Step 1:** Write both runbooks and seed `backlog.json` with 20 topics drawn from the December scan formats.
-- [ ] **Step 2:** Dry-run DAILY.md by hand once; it must produce a valid Short without asking Tim anything except the final approval.
+- [ ] **Step 2:** Dry-run BATCH.md by hand once; it must produce a valid Short without asking Tim anything except the final approval.
 - [ ] **Step 3:** Create the daily trigger (8 AM Tim's time) and weekly trigger (Monday) with `create_trigger`. Commit `feat: runbooks and schedule`.
 
 ### Task 9 (after API audit): YouTube upload + stats
@@ -199,4 +199,4 @@ shorts-pipeline/                      (private GitHub repo)
 
 - [ ] **Step 1:** Write privacy policy + homepage for Tim's Google Site; Tim publishes the OAuth app and submits the audit form.
 - [ ] **Step 2: Failing tests** with a mocked googleapis client: request body carries the fields above; never uploads an episode not marked `approved` in its folder.
-- [ ] **Step 3:** Implement → PASS. One-time sign-in with Tim, store refresh token as env secret. Add "upload on approval" to DAILY.md. Commit `feat: youtube upload`.
+- [ ] **Step 3:** Implement → PASS. One-time sign-in with Tim, store refresh token as env secret. Add "upload on approval" to BATCH.md. Commit `feat: youtube upload`.
