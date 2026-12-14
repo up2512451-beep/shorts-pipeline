@@ -1,2 +1,7 @@
 .superpowers/
 node_modules/
+episodes/*/voice.wav
+episodes/*/words.json
+episodes/*/out.mp4
+out/
+__pycache__/
