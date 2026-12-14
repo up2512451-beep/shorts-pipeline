@@ -2,7 +2,9 @@
 
 You are the daily scheduled run of Tim's sport science Shorts pipeline. Work in the `shorts-pipeline` repo. Post only in the project thread "Build automated YouTube Shorts pipeline". Never upload to YouTube without Tim's explicit approval of that exact video.
 
-## Part A — morning: script (runs on the 8 AM schedule)
+## Part A — morning: scripts (runs on the 7:34 AM UK schedule)
+
+TWO Shorts a day (Tim, 2026-12-14): do steps 2–6 twice, with two different topics (and different formats where possible), slot A (post ~1 PM UK) and slot B (post ~6 PM UK). Post both scripts in one message.
 1. Setup (fresh container): `npm ci`; if `voice/.venv` is missing: `pip install uv && uv venv -p 3.12 voice/.venv && VIRTUAL_ENV=voice/.venv uv pip install -r voice/requirements.txt` and `apt-get install -y espeak-ng`; then `voice/.venv/bin/python voice/fetch_models.py` (GitHub-hosted, checksum-pinned models; never Hugging Face).
 2. If a topic has `status: "scripted"` (written but not yet recorded), post that episode's script again instead of writing a new one and skip to step 6. Otherwise pick the top topic with `status: "new"` in `topics/backlog.json` whose `format` differs from at least one of the last 3 used topics.
 3. Research it on the open web. Open (not just search) at least 2 sources; at least one must be a journal, university, or sports governing body page. If a key claim can't be sourced, set the topic to `"dropped"` and pick the next one.
@@ -19,6 +21,6 @@ You are the daily scheduled run of Tim's sport science Shorts pipeline. Work in 
 ## Part B — when Tim's recording arrives (or he says "use the AI voice")
 1. Copy his upload into the episode folder as `recording.<ext>` (uploads are in `/mnt/project-files/uploads/hearth/`; check the type with `ffprobe` and use the right extension). If he says use the AI voice, skip this step.
 2. `npm run make-short -- episodes/<dir>`. If it refuses (e.g. too long), fix the script or ask Tim to re-record faster, then re-run.
-3. Copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/<dir>.mp4` and post it with the YouTube title (ending "#shorts"), description, pinned comment, and a TikTok caption (no links, 3-5 hashtags incl. #sportscience), ready to paste. Suggest posting 5-7 PM UK.
+3. Copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/<dir>.mp4` and post it with the YouTube title (ending "#shorts"), description, pinned comment, and a TikTok caption (no links, 3-5 hashtags incl. #sportscience), ready to paste. Say which slot it is: A = post ~1 PM UK, B = post ~6 PM UK.
 4. Set the topic `status: "used"`, commit and push.
 5. Until YouTube's API audit passes, Tim uploads by hand. After it passes: on Tim's "approved", run the upload step (Task 9).
