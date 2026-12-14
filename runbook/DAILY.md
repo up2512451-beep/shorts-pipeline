@@ -16,8 +16,8 @@ You are the daily scheduled run of Tim's sport science Shorts pipeline. Work in 
 5. Run `npx tsx -e "import('./src/episode/validate.ts').then(async m=>{const e=m.EpisodeSchema.parse(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')));console.log(m.validateEpisode(e))})" episodes/<dir>/episode.json` and fix until it prints `[]`.
 6. Post the script in the thread: title, the spoken lines as a numbered list, sources. Ask Tim to approve and to drop his phone recording in the thread (any format). Commit the episode folder and push.
 
-## Part B — when Tim's recording arrives (or he says "use Michael")
-1. Copy his upload into the episode folder as `recording.<ext>` (uploads are in `/mnt/project-files/uploads/hearth/`; check the type with `ffprobe` and use the right extension). If he says use Michael, skip this step.
+## Part B — when Tim's recording arrives (or he says "use the AI voice")
+1. Copy his upload into the episode folder as `recording.<ext>` (uploads are in `/mnt/project-files/uploads/hearth/`; check the type with `ffprobe` and use the right extension). If he says use the AI voice, skip this step.
 2. `npm run make-short -- episodes/<dir>`. If it refuses (e.g. too long), fix the script or ask Tim to re-record faster, then re-run.
 3. Copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/<dir>.mp4` and post it with the title, description and pinned comment, ready to paste.
 4. Set the topic `status: "used"`, commit and push.
