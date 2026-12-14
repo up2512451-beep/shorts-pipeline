@@ -5,3 +5,4 @@ episodes/*/words.json
 episodes/*/out.mp4
 out/
 __pycache__/
+voice/.venv/
