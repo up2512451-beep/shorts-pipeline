@@ -16,6 +16,14 @@ export interface Deps {
   render: (dir: string, props: ShortProps) => Promise<void>;
 }
 
+const RECORDING_EXTS = ['m4a', 'mp3', 'wav', 'aac', 'ogg', 'opus', 'webm', 'mp4', 'mov'];
+
+/** A human voice recording (recording.<ext>) in the episode folder takes priority over the AI voice. */
+export function findRecording(dir: string): string | null {
+  for (const ext of RECORDING_EXTS) { const p = join(dir, `recording.${ext}`); if (existsSync(p)) return p; }
+  return null;
+}
+
 /** Use the hero clip only if the file is really there; otherwise fall back so the video still renders. */
 export function resolveHero(v: Visual, dir: string): Visual {
   return v.kind === 'hero' && !existsSync(join(dir, v.clip)) ? v.fallback : v;
@@ -46,7 +54,9 @@ export async function makeShort(dir: string, deps: Deps = defaultDeps): Promise<
 
 const defaultDeps: Deps = {
   async synth(dir) {
-    const r = spawnSync(join(ROOT, 'voice/.venv/bin/python'), [join(ROOT, 'voice/synth.py'), '--episode', dir, '--voice', VOICE], { stdio: 'inherit' });
+    const rec = findRecording(dir);
+    const args = [join(ROOT, 'voice/synth.py'), '--episode', dir, ...(rec ? ['--recording', rec] : ['--voice', VOICE])];
+    const r = spawnSync(join(ROOT, 'voice/.venv/bin/python'), args, { stdio: 'inherit' });
     if (r.status !== 0) throw new Error(`voice synthesis failed (exit ${r.status})`);
   },
   async render(dir, props) {

@@ -9,6 +9,7 @@ import soundfile as sf
 
 SAMPLE_RATE = 24000
 TAIL_SECONDS = 0.25
+HEAD_SECONDS = 0.1
 
 
 def narration(episode: dict) -> str:
@@ -23,6 +24,15 @@ def synthesize(text: str, voice: str, out_wav: Path, speed: float = 1.0) -> floa
     audio = np.concatenate(chunks)
     sf.write(str(out_wav), audio, SAMPLE_RATE, subtype="PCM_16")
     return len(audio) / SAMPLE_RATE
+
+
+def import_recording(src: Path, out_wav: Path) -> float:
+    """Convert a phone recording (any format) to 24 kHz mono, with a gentle clean-up: rumble cut and light denoise."""
+    import subprocess
+
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", str(SAMPLE_RATE),
+                    "-af", "highpass=f=80,afftdn=nf=-25", "-c:a", "pcm_s16le", str(out_wav)], check=True)
+    return sf.info(str(out_wav)).duration
 
 
 def transcribe_words(wav: Path) -> list[dict]:
@@ -48,15 +58,21 @@ def main() -> None:
     ap.add_argument("--episode", required=True, type=Path, help="episode directory holding episode.json")
     ap.add_argument("--voice", default="am_michael")
     ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--recording", type=Path, help="use this human recording instead of the AI voice")
     args = ap.parse_args()
     episode = json.loads((args.episode / "episode.json").read_text())
     wav = args.episode / "voice.wav"
-    seconds = synthesize(narration(episode), args.voice, wav, args.speed)
+    if args.recording:
+        seconds = import_recording(args.recording, wav)
+    else:
+        seconds = synthesize(narration(episode), args.voice, wav, args.speed)
     words = transcribe_words(wav)
-    if words:  # trim trailing silence so the Short ends (and loops) right after the last word
+    if words:  # trim silence: start just before the first word, end right after the last (tight loop)
         audio, sr = sf.read(str(wav))
-        sf.write(str(wav), audio[: int((words[-1]["end"] + TAIL_SECONDS) * sr)], sr, subtype="PCM_16")
-        seconds = min(seconds, words[-1]["end"] + TAIL_SECONDS)
+        lead = max(0.0, words[0]["start"] - HEAD_SECONDS)
+        sf.write(str(wav), audio[int(lead * sr): int((words[-1]["end"] + TAIL_SECONDS) * sr)], sr, subtype="PCM_16")
+        words = [{**w, "start": round(w["start"] - lead, 3), "end": round(w["end"] - lead, 3)} for w in words]
+        seconds = words[-1]["end"] + TAIL_SECONDS
     (args.episode / "words.json").write_text(json.dumps(words, indent=1))
     print(json.dumps({"seconds": round(seconds, 2), "words": len(words)}))
 

@@ -6,3 +6,10 @@ episodes/*/out.mp4
 out/
 __pycache__/
 voice/.venv/
+episodes/_render/
+episodes/*/raw.mp4
+episodes/*/props.json
+!episodes/_fixture/props.json
+!episodes/_gallery/props.json
+episodes/*/ambient.wav
+episodes/*/tick.wav

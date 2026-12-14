@@ -43,7 +43,7 @@ describe('makeShort', () => {
     expect(render).not.toHaveBeenCalled();
   });
   it('renders a valid episode with timed props', async () => {
-    const render = vi.fn(async () => {});
+    const render = vi.fn(async (_d: string, _p: any) => {});
     const dir = tmpEpisode(fixture());
     const res = await makeShort(dir, { synth: fakeSynth(40), render });
     expect(res.ok).toBe(true);
@@ -51,5 +51,15 @@ describe('makeShort', () => {
     expect(props.totalSec).toBeCloseTo(40.25);
     expect(props.beats).toHaveLength(5);
     expect(props.audio).toBe('voice.wav');
+  });
+});
+
+import { findRecording } from './make-short';
+describe('findRecording', () => {
+  it('finds a phone recording dropped in the episode folder', () => {
+    const d = mkdtempSync(join(tmpdir(), 'r-'));
+    expect(findRecording(d)).toBeNull();
+    writeFileSync(join(d, 'recording.m4a'), 'x');
+    expect(findRecording(d)).toBe(join(d, 'recording.m4a'));
   });
 });
