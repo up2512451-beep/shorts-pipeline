@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-naruto-run",
+  "title": "Could you really run like Naruto?",
+  "hook": "Could you really run like Naruto?",
+  "heroShot": false,
+  "description": "The Naruto run looks fast, but your arms aren't just for show. Lab runners who stopped swinging their arms burned more energy and twisted more.\nSources:\nhttps://journals.biologists.com/jeb/article/217/14/2456/12120/The-metabolic-cost-of-human-running-is-swinging\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4296200/\n#shorts #sportscience #naruto",
+  "pinnedComment": "Be honest: have you ever Naruto-ran somewhere? Did it feel faster?",
+  "beats": [
+    { "id": "hook", "line": "Could you really run like *Naruto*?", "subheader": "Sport science · 03", "visual": { "kind": "title" }, "claim": false },
+    { "id": "setup", "line": "The Naruto run throws your arms back and leans you forward. Fans say it cuts drag. But your arms aren't just along for the *ride*.", "subheader": "The anime theory", "visual": { "kind": "trajectory", "angleDeg": 20, "label": "Forward lean" }, "claim": false },
+    { "id": "twist", "line": "Every leg swing twists your body. Your arms swing the opposite way to cancel that twist, like a *counterweight*.", "subheader": "Why arms swing", "visual": { "kind": "force", "label": "Arm counter-swing", "magnitude": 0.8, "angleDeg": 180 }, "callout": { "text": "arms cancel leg twist", "color": "ice" }, "claim": true },
+    { "id": "lab", "line": "In a lab, runners with their arms held behind their back burned about three percent more energy. Hands on their heads? *Thirteen*.", "subheader": "What the lab found", "visual": { "kind": "compare", "a": { "label": "Arms behind back", "value": 3 }, "b": { "label": "Hands on head", "value": 13 }, "unit": "% more energy" }, "callout": { "text": "+3%  vs  +13%", "color": "amber" }, "claim": true },
+    { "id": "payoff", "line": "Without the arms, their shoulders and hips twisted more to make up for it. So, could you really run like Naruto? You could. Just *slower*.", "subheader": "The verdict", "visual": { "kind": "force", "label": "Wasted twist", "magnitude": 0.6, "angleDeg": 90 }, "claim": true }
+  ],
+  "sources": [
+    { "beatId": "twist", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4296200/", "note": "Arm swing counteracts the vertical angular momentum of the swinging legs" },
+    { "beatId": "lab", "url": "https://journals.biologists.com/jeb/article/217/14/2456/12120/The-metabolic-cost-of-human-running-is-swinging", "note": "Arellano & Kram 2014, J Exp Biol: +3% behind back, +9% across chest, +13% on head" },
+    { "beatId": "payoff", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4296200/", "note": "Without arm swing, shoulder and pelvis rotation amplitude increased" }
+  ]
+}

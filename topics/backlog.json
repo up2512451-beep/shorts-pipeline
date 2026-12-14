@@ -44,7 +44,8 @@
     "format": "fiction-physics",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "rendered",
+    "episode": "episodes/2026-12-15-naruto-run"
   },
   {
     "id": "t006",

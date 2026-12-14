@@ -1,3 +1,4 @@
+import { formatValue } from './format';
 import React from 'react';
 import { Stage, Wire, Label, C } from './parts';
 import { buildIn, type P3 } from './wire';
@@ -21,7 +22,7 @@ export const Compare: React.FC<VisualProps & { a: { label: string; value: number
           <g key={v.label}>
             {box(200, Math.max(h, 1), 200).map((pts, i) => <Wire key={i} pts={pts} yaw={-0.6} pitch={0.35} cx={x} cy={base} color={color} width={2.5} />)}
             <Label x={x} y={base + 110} anchor="middle" color={C.quiet}>{v.label.toUpperCase()}</Label>
-            <Label x={x} y={base - h - 70} anchor="middle" color={color} size={44} opacity={g}>{v.value.toFixed(2)}</Label>
+            <Label x={x} y={base - h - 70} anchor="middle" color={color} size={44} opacity={g}>{formatValue(v.value)}</Label>
           </g>
         );
       })}
