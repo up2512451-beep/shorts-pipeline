@@ -5,6 +5,7 @@ import { loadAllFonts } from './fonts';
 import { FloorGrid } from './FloorGrid';
 import { Callout } from './Callout';
 import { renderVisual } from './visuals';
+import { Captions } from './Captions';
 import type { ShortProps } from './props';
 
 const Subheader: React.FC<{ text: string; localFrame: number }> = ({ text, localFrame }) => (
@@ -16,7 +17,7 @@ const Subheader: React.FC<{ text: string; localFrame: number }> = ({ text, local
   }}>{text}</div>
 );
 
-export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, audio }) => {
+export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audio }) => {
   const [handle] = useState(() => delayRender('loading fonts'));
   useEffect(() => { loadAllFonts().then(() => continueRender(handle)).catch((e) => cancelRender(e)); }, [handle]);
   const frame = useCurrentFrame();
@@ -36,6 +37,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, audio }) => {
           </Sequence>
         );
       })}
+      <Captions aligned={aligned} hideBeats={episode.beats.filter((b) => b.visual.kind === 'title').map((b) => b.id)} />
       {audio ? <Audio src={staticFile(audio)} /> : null}
     </AbsoluteFill>
   );
