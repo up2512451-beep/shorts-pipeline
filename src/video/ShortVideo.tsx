@@ -34,11 +34,13 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
               {renderVisual(beat.visual, local, bf.duration, beat.line)}
             </div>
             {beat.callout ? <Callout text={beat.callout.text} color={beat.callout.color} localFrame={local} /> : null}
+            {beat.callout && audio ? <Sequence from={8} durationInFrames={6} layout="none"><Audio src={staticFile('tick.wav')} volume={0.35} /></Sequence> : null}
           </Sequence>
         );
       })}
       <Captions aligned={aligned} hideBeats={episode.beats.filter((b) => b.visual.kind === 'title').map((b) => b.id)} />
       {audio ? <Audio src={staticFile(audio)} /> : null}
+      {audio ? <Audio src={staticFile('ambient.wav')} volume={0.5} loop /> : null}
     </AbsoluteFill>
   );
 };

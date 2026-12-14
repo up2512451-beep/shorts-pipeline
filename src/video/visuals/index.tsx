@@ -7,6 +7,7 @@ import { Force } from './Force';
 import { Trajectory } from './Trajectory';
 import { Compare } from './Compare';
 import { Graph } from './Graph';
+import { Hero } from './Hero';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
@@ -20,6 +21,6 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
     case 'trajectory': return <Trajectory {...base} angleDeg={v.angleDeg} label={v.label} />;
     case 'compare': return <Compare {...base} a={v.a} b={v.b} unit={v.unit} />;
     case 'graph': return <Graph {...base} points={v.points} xLabel={v.xLabel} yLabel={v.yLabel} />;
-    case 'hero': return renderVisual(v.fallback, localFrame, duration, line); // clip resolved in make-short (Task 7)
+    case 'hero': return <Hero clip={v.clip} />; // make-short swaps in the fallback when the clip is missing
   }
 }
