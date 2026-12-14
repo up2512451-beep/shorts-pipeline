@@ -19,6 +19,6 @@ You are the daily scheduled run of Tim's sport science Shorts pipeline. Work in 
 ## Part B — when Tim's recording arrives (or he says "use the AI voice")
 1. Copy his upload into the episode folder as `recording.<ext>` (uploads are in `/mnt/project-files/uploads/hearth/`; check the type with `ffprobe` and use the right extension). If he says use the AI voice, skip this step.
 2. `npm run make-short -- episodes/<dir>`. If it refuses (e.g. too long), fix the script or ask Tim to re-record faster, then re-run.
-3. Copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/<dir>.mp4` and post it with the title, description and pinned comment, ready to paste.
+3. Copy `out.mp4` to `/mnt/project-files/shorts-pipeline/episodes/<dir>.mp4` and post it with the YouTube title (ending "#shorts"), description, pinned comment, and a TikTok caption (no links, 3-5 hashtags incl. #sportscience), ready to paste. Suggest posting 5-7 PM UK.
 4. Set the topic `status: "used"`, commit and push.
 5. Until YouTube's API audit passes, Tim uploads by hand. After it passes: on Tim's "approved", run the upload step (Task 9).
