@@ -1,182 +1,183 @@
 [
- {
-  "id": "t001",
-  "question": "Why are small guys scary strong?",
-  "angle": "Short levers + square-cube law",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "used"
- },
- {
-  "id": "t002",
-  "question": "Why do sprinters lean forward at the start?",
-  "angle": "Horizontal force and the push angle out of the blocks",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t003",
-  "question": "What if Usain Bolt ran on the Moon?",
-  "angle": "Lower gravity means less grip, not more speed",
-  "format": "what-if",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": true,
-  "status": "new"
- },
- {
-  "id": "t004",
-  "question": "Why can't humans run faster than about 45 km/h?",
-  "angle": "Ground contact time limits force",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t005",
-  "question": "Could you really run like Naruto?",
-  "angle": "Arms back changes nothing; drag and balance do",
-  "format": "fiction-physics",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t006",
-  "question": "Why do knees hurt on knee slides?",
-  "angle": "Friction, deceleration and joint load",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t007",
-  "question": "Why do fast bowlers look built like tanks?",
-  "angle": "Momentum and the kinetic chain",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t008",
-  "question": "What if you built a real Hulk?",
-  "angle": "Muscle mass vs bone strength scaling",
-  "format": "what-if",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": true,
-  "status": "new"
- },
- {
-  "id": "t009",
-  "question": "Why do high jumpers go over backwards?",
-  "angle": "The Fosbury flop lets the body's centre pass under the bar",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t010",
-  "question": "Does stretching before a sprint make you slower?",
-  "angle": "Static stretching and short-term power",
-  "format": "myth",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t011",
-  "question": "Why does a curveball curve?",
-  "angle": "The Magnus effect",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t012",
-  "question": "Why are swimmers so tall with long arms?",
-  "angle": "Stroke length and hull speed",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t013",
-  "question": "What if you punched with zero technique?",
-  "angle": "Force comes from the legs and hips, not the arm",
-  "format": "what-if",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t014",
-  "question": "Why do marathoners look so thin?",
-  "angle": "Running economy and heat loss",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t015",
-  "question": "How fast is Baki's cockroach dash really?",
-  "angle": "Acceleration limits of the human body",
-  "format": "fiction-physics",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t016",
-  "question": "Why do footballers' shots dip suddenly?",
-  "angle": "Knuckleball drag crisis",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t017",
-  "question": "Why does height help in sprinting but not climbing?",
-  "angle": "Stride length vs strength-to-weight",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t018",
-  "question": "Does lactic acid cause the burn?",
-  "angle": "Hydrogen ions, not lactate",
-  "format": "myth",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t019",
-  "question": "Why can gymnasts hold an iron cross?",
-  "angle": "Lever length and tendon strength",
-  "format": "why",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- },
- {
-  "id": "t020",
-  "question": "What if a sprinter never slowed down?",
-  "angle": "Top speed is held for only a few seconds",
-  "format": "what-if",
-  "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-  "heroShot": false,
-  "status": "new"
- }
+  {
+    "id": "t001",
+    "question": "Why are small guys scary strong?",
+    "angle": "Short levers + square-cube law",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "used"
+  },
+  {
+    "id": "t002",
+    "question": "Why do sprinters lean forward at the start?",
+    "angle": "Horizontal force and the push angle out of the blocks",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "scripted",
+    "episode": "episodes/2026-12-15-sprinter-lean"
+  },
+  {
+    "id": "t003",
+    "question": "What if Usain Bolt ran on the Moon?",
+    "angle": "Lower gravity means less grip, not more speed",
+    "format": "what-if",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": true,
+    "status": "new"
+  },
+  {
+    "id": "t004",
+    "question": "Why can't humans run faster than about 45 km/h?",
+    "angle": "Ground contact time limits force",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t005",
+    "question": "Could you really run like Naruto?",
+    "angle": "Arms back changes nothing; drag and balance do",
+    "format": "fiction-physics",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t006",
+    "question": "Why do knees hurt on knee slides?",
+    "angle": "Friction, deceleration and joint load",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t007",
+    "question": "Why do fast bowlers look built like tanks?",
+    "angle": "Momentum and the kinetic chain",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t008",
+    "question": "What if you built a real Hulk?",
+    "angle": "Muscle mass vs bone strength scaling",
+    "format": "what-if",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": true,
+    "status": "new"
+  },
+  {
+    "id": "t009",
+    "question": "Why do high jumpers go over backwards?",
+    "angle": "The Fosbury flop lets the body's centre pass under the bar",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t010",
+    "question": "Does stretching before a sprint make you slower?",
+    "angle": "Static stretching and short-term power",
+    "format": "myth",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t011",
+    "question": "Why does a curveball curve?",
+    "angle": "The Magnus effect",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t012",
+    "question": "Why are swimmers so tall with long arms?",
+    "angle": "Stroke length and hull speed",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t013",
+    "question": "What if you punched with zero technique?",
+    "angle": "Force comes from the legs and hips, not the arm",
+    "format": "what-if",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t014",
+    "question": "Why do marathoners look so thin?",
+    "angle": "Running economy and heat loss",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t015",
+    "question": "How fast is Baki's cockroach dash really?",
+    "angle": "Acceleration limits of the human body",
+    "format": "fiction-physics",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t016",
+    "question": "Why do footballers' shots dip suddenly?",
+    "angle": "Knuckleball drag crisis",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t017",
+    "question": "Why does height help in sprinting but not climbing?",
+    "angle": "Stride length vs strength-to-weight",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t018",
+    "question": "Does lactic acid cause the burn?",
+    "angle": "Hydrogen ions, not lactate",
+    "format": "myth",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t019",
+    "question": "Why can gymnasts hold an iron cross?",
+    "angle": "Lever length and tendon strength",
+    "format": "why",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  },
+  {
+    "id": "t020",
+    "question": "What if a sprinter never slowed down?",
+    "angle": "Top speed is held for only a few seconds",
+    "format": "what-if",
+    "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
+    "heroShot": false,
+    "status": "new"
+  }
 ]

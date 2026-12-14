@@ -4,7 +4,7 @@ You are the daily scheduled run of Tim's sport science Shorts pipeline. Work in 
 
 ## Part A — morning: script (runs on the 8 AM schedule)
 1. Setup (fresh container): `npm ci`; if `voice/.venv` is missing: `pip install uv && uv venv -p 3.12 voice/.venv && VIRTUAL_ENV=voice/.venv uv pip install -r voice/requirements.txt` and `apt-get install -y espeak-ng`; then `voice/.venv/bin/python voice/fetch_models.py` (GitHub-hosted, checksum-pinned models; never Hugging Face).
-2. Pick the top topic with `status: "new"` in `topics/backlog.json` whose `format` differs from at least one of the last 3 used topics.
+2. If a topic has `status: "scripted"` (written but not yet recorded), post that episode's script again instead of writing a new one and skip to step 6. Otherwise pick the top topic with `status: "new"` in `topics/backlog.json` whose `format` differs from at least one of the last 3 used topics.
 3. Research it on the open web. Open (not just search) at least 2 sources; at least one must be a journal, university, or sports governing body page. If a key claim can't be sourced, set the topic to `"dropped"` and pick the next one.
 4. Write `episodes/<yyyy-mm-dd>-<slug>/episode.json` (schema: `src/episode/schema.ts`; example: `episodes/_fixture/episode.json`):
    - hook ≤ 8 words; 90–120 spoken words; 4–6 beats; one visual per beat from: title (hook only), lever, muscle, force, trajectory, compare, graph.
