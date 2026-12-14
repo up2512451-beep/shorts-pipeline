@@ -30,7 +30,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, audio }) => {
           <Sequence key={bf.beatId} from={bf.from} durationInFrames={bf.duration} layout="none">
             {beat.subheader ? <Subheader text={beat.subheader} localFrame={local} /> : null}
             <div style={{ position: 'absolute', top: theme.layout.visualTop, left: 0, width: theme.width, height: theme.layout.visualBottom - theme.layout.visualTop }}>
-              {renderVisual(beat.visual, local, bf.duration)}
+              {renderVisual(beat.visual, local, bf.duration, beat.line)}
             </div>
             {beat.callout ? <Callout text={beat.callout.text} color={beat.callout.color} localFrame={local} /> : null}
           </Sequence>

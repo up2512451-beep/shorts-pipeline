@@ -1,12 +1,25 @@
 import React from 'react';
 import type { Visual } from '../../episode/validate';
 import { Title } from './Title';
+import { Muscle } from './Muscle';
+import { Lever } from './Lever';
+import { Force } from './Force';
+import { Trajectory } from './Trajectory';
+import { Compare } from './Compare';
+import { Graph } from './Graph';
 
-export interface VisualProps { localFrame: number; duration: number }
+export interface VisualProps { localFrame: number; duration: number; line?: string }
 
-export function renderVisual(v: Visual, localFrame: number, duration: number): React.ReactElement | null {
+export function renderVisual(v: Visual, localFrame: number, duration: number, line?: string): React.ReactElement | null {
+  const base = { localFrame, duration, line };
   switch (v.kind) {
-    case 'title': return <Title localFrame={localFrame} duration={duration} />;
-    default: return null;
+    case 'title': return <Title {...base} />;
+    case 'muscle': return <Muscle {...base} label={v.label} />;
+    case 'lever': return <Lever {...base} pivot={v.pivot} dEffort={v.dEffort} dLoad={v.dLoad} />;
+    case 'force': return <Force {...base} label={v.label} magnitude={v.magnitude} />;
+    case 'trajectory': return <Trajectory {...base} angleDeg={v.angleDeg} label={v.label} />;
+    case 'compare': return <Compare {...base} a={v.a} b={v.b} unit={v.unit} />;
+    case 'graph': return <Graph {...base} points={v.points} xLabel={v.xLabel} yLabel={v.yLabel} />;
+    case 'hero': return renderVisual(v.fallback, localFrame, duration, line); // clip resolved in make-short (Task 7)
   }
 }
