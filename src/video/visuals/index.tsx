@@ -17,7 +17,7 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
     case 'title': return <Title {...base} />;
     case 'muscle': return <Muscle {...base} label={v.label} />;
     case 'lever': return <Lever {...base} pivot={v.pivot} dEffort={v.dEffort} dLoad={v.dLoad} />;
-    case 'force': return <Force {...base} label={v.label} magnitude={v.magnitude} />;
+    case 'force': return <Force {...base} label={v.label} magnitude={v.magnitude} angleDeg={v.angleDeg} />;
     case 'trajectory': return <Trajectory {...base} angleDeg={v.angleDeg} label={v.label} />;
     case 'compare': return <Compare {...base} a={v.a} b={v.b} unit={v.unit} />;
     case 'graph': return <Graph {...base} points={v.points} xLabel={v.xLabel} yLabel={v.yLabel} />;

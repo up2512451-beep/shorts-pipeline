@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-sprinter-lean",
+  "title": "Why sprinters start so low",
+  "hook": "Why do sprinters start so low?",
+  "heroShot": false,
+  "description": "The forward lean out of the blocks isn't style. It aims the push horizontally, and that direction predicts acceleration better than raw force.\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4689850/\nhttps://en.wikipedia.org/wiki/Sprint_(running)\n#shorts #sportscience",
+  "pinnedComment": "Have you ever been taught to stay low at the start? Did it actually make you faster?",
+  "beats": [
+    { "id": "hook", "line": "Why do sprinters start so *low*?", "subheader": "Sport science · 02", "visual": { "kind": "title" }, "claim": false },
+    { "id": "aim", "line": "Out of the blocks, a sprinter needs to go forward, not up. Leaning puts the push behind the hips, so the ground pushes back mostly *horizontally*.", "subheader": "Aim the push", "visual": { "kind": "trajectory", "angleDeg": 30, "label": "Push direction" }, "callout": { "text": "F = m × a", "color": "ice" }, "claim": true },
+    { "id": "study", "line": "Researchers found that the direction of that push, not just its size, is the strongest predictor of *acceleration*.", "subheader": "What the lab found", "visual": { "kind": "force", "label": "Horizontal force", "magnitude": 1, "angleDeg": 0 }, "callout": { "text": "direction > size", "color": "amber" }, "claim": true },
+    { "id": "upright", "line": "Stand up too early and the same force points upward. You bounce instead of drive, and the *speed* leaks away.", "subheader": "Stand up too soon", "visual": { "kind": "trajectory", "angleDeg": 70, "label": "Upright push" }, "claim": false },
+    { "id": "payoff", "line": "So they rise gradually, step by step, keeping the push horizontal as speed builds. Lean early, stand late. That's why sprinters start so *low*.", "subheader": "The payoff", "visual": { "kind": "force", "label": "Acceleration", "magnitude": 1, "angleDeg": 0 }, "claim": true }
+  ],
+  "sources": [
+    { "beatId": "aim", "url": "https://en.wikipedia.org/wiki/Sprint_(running)", "note": "Forward lean directs ground reaction forces more horizontally during acceleration" },
+    { "beatId": "study", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689850/", "note": "Morin et al. 2015, Front Physiol: force orientation is the strongest predictor of sprint acceleration" },
+    { "beatId": "payoff", "url": "https://en.wikipedia.org/wiki/Sprint_(running)", "note": "Sprinters gradually straighten up over the acceleration phase" }
+  ]
+}

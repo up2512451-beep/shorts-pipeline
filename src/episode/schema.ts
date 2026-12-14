@@ -7,7 +7,7 @@ const base = {
   title: z.object({ kind: z.literal('title') }),
   muscle: z.object({ kind: z.literal('muscle'), label: z.string() }),
   lever: z.object({ kind: z.literal('lever'), pivot: z.string(), dEffort: z.number().positive(), dLoad: z.number().positive() }),
-  force: z.object({ kind: z.literal('force'), label: z.string(), magnitude: z.number() }),
+  force: z.object({ kind: z.literal('force'), label: z.string(), magnitude: z.number(), angleDeg: z.number().optional() }),
   trajectory: z.object({ kind: z.literal('trajectory'), angleDeg: z.number(), label: z.string() }),
   compare: z.object({
     kind: z.literal('compare'),
