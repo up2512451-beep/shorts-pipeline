@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-16-B-fosbury-flop",
+  "title": "Why do high jumpers go over backwards?",
+  "hook": "Why do high jumpers go over backwards?",
+  "heroShot": false,
+  "description": "The Fosbury flop isn't for show. Arching over backwards lets the body clear the bar while its centre of mass stays lower, possibly even under the bar.\nSources:\nhttps://en.wikipedia.org/wiki/Fosbury_flop\nhttps://en.wikipedia.org/wiki/Center_of_mass\n#shorts #sportscience #highjump",
+  "pinnedComment": "Could you clear a bar higher than your own centre of mass? Have you ever tried the flop?",
+  "beats": [
+    { "id": "hook", "line": "Why do high jumpers go over *backwards*?", "subheader": "Sport science · 06", "visual": { "kind": "title" }, "claim": false },
+    { "id": "history", "line": "In nineteen sixty-eight, Dick Fosbury won Olympic gold going over head first, on his back. Within years, almost everyone *copied* him.", "subheader": "The flop arrives", "visual": { "kind": "trajectory", "angleDeg": 60, "label": "Curved approach" }, "callout": { "text": "Mexico City · 1968", "color": "ice" }, "claim": true },
+    { "id": "centre", "line": "The trick is your centre of mass, the balance point of your body. Your legs decide how high that point can *rise*.", "subheader": "The balance point", "visual": { "kind": "force", "label": "Centre of mass", "magnitude": 1 }, "claim": true },
+    { "id": "arch", "line": "By arching over the bar, your body wraps around it. Head and legs hang low on each side, so the balance point can pass *under* the bar.", "subheader": "Bend around the bar", "visual": { "kind": "graph", "points": [[0, 0.35], [0.25, 0.8], [0.5, 1], [0.75, 0.8], [1, 0.35]], "xLabel": "Along the body", "yLabel": "Height over bar" }, "callout": { "text": "body over · centre under", "color": "amber" }, "claim": true },
+    { "id": "payoff", "line": "Same jump, higher bar. That free height is why high jumpers go over *backwards*.", "subheader": "The verdict", "visual": { "kind": "force", "label": "Free height", "magnitude": 0.7 }, "claim": false }
+  ],
+  "sources": [
+    { "beatId": "history", "url": "https://en.wikipedia.org/wiki/Fosbury_flop", "note": "Fosbury's gold at the 1968 Mexico City Olympics; the flop became the dominant style" },
+    { "beatId": "centre", "url": "https://en.wikipedia.org/wiki/Center_of_mass", "note": "Centre of mass is the average position of the body's mass" },
+    { "beatId": "arch", "url": "https://en.wikipedia.org/wiki/Fosbury_flop", "note": "It is theoretically possible for the centre of mass to pass under the bar" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-15-B-speed-limit",
+  "title": "Why can't humans run faster?",
+  "hook": "Why can't humans run any faster?",
+  "heroShot": false,
+  "description": "Usain Bolt topped out around 45 km/h. The limit isn't how hard sprinters push, it's how little time they get to push.\nSources:\nhttps://www.sciencedaily.com/releases/2010/01/100122102843.htm\nhttps://pubmed.ncbi.nlm.nih.gov/20093666/\n#shorts #sportscience",
+  "pinnedComment": "Do you think a human will ever break 40 mph? Why or why not?",
+  "beats": [
+    { "id": "hook", "line": "Why can't humans run any *faster*?", "subheader": "Sport science · 04", "visual": { "kind": "title" }, "claim": false },
+    { "id": "bolt", "line": "Usain Bolt peaked at around forty-five kilometres an hour. You'd think the limit is strength. It isn't, not quite.", "subheader": "The fastest ever", "visual": { "kind": "force", "label": "Top speed", "magnitude": 1, "angleDeg": 0 }, "callout": { "text": "≈ 45 km/h", "color": "ice" }, "claim": true },
+    { "id": "force", "line": "Elite sprinters hit the ground with up to a thousand pounds of force through one leg. And when scientists made them hop, they pushed even *harder*.", "subheader": "Strength isn't the problem", "visual": { "kind": "compare", "a": { "label": "Sprinting", "value": 100 }, "b": { "label": "One-leg hop", "value": 130 }, "unit": "% ground force" }, "callout": { "text": "+30% when hopping", "color": "amber" }, "claim": true },
+    { "id": "time", "line": "The real limit is time. At top speed, each foot touches down for less than a *tenth* of a second.", "subheader": "The clock is the limit", "visual": { "kind": "graph", "points": [[0, 0], [0.02, 0.8], [0.04, 1], [0.06, 0.7], [0.09, 0]], "xLabel": "Seconds on the ground", "yLabel": "Force" }, "callout": { "text": "< 0.1 s per step", "color": "ice" }, "claim": true },
+    { "id": "payoff", "line": "Muscles can't fire fast enough to use all that strength in such a tiny window. So the speed limit is set by the clock, not the muscle. That's why humans can't run any *faster*.", "subheader": "The verdict", "visual": { "kind": "muscle", "label": "Fibre speed" }, "claim": true }
+  ],
+  "sources": [
+    { "beatId": "bolt", "url": "https://www.sciencedaily.com/releases/2010/01/100122102843.htm", "note": "Bolt's record speed about 28 mph (≈45 km/h)" },
+    { "beatId": "force", "url": "https://www.sciencedaily.com/releases/2010/01/100122102843.htm", "note": "Weyand et al. 2010, J Appl Physiol: 800-1,000 lb single-limb forces; hopping forces 30%+ higher" },
+    { "beatId": "time", "url": "https://pubmed.ncbi.nlm.nih.gov/20093666/", "note": "Foot-ground contact under one-tenth of a second at top speed" },
+    { "beatId": "payoff", "url": "https://pubmed.ncbi.nlm.nih.gov/20093666/", "note": "Limit imposed by time to apply force, linked to muscle contraction speed" }
+  ]
+}

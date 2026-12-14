@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-16-A-moon-sprint",
+  "title": "What if Usain Bolt ran on the Moon?",
+  "hook": "What if Usain Bolt ran on the Moon?",
+  "heroShot": false,
+  "description": "Lower gravity sounds like a speed boost. It's the opposite: less weight means less grip and a weaker push off the ground.\nSources:\nhttps://www.nature.com/articles/s41598-021-00527-9\nhttps://en.wikipedia.org/wiki/Friction\n#shorts #sportscience #space",
+  "pinnedComment": "Would you rather race Bolt on Earth or on the Moon?",
+  "beats": [
+    { "id": "hook", "line": "What if Usain Bolt ran on the *Moon*?", "subheader": "Sport science · 05", "visual": { "kind": "title" }, "claim": false },
+    { "id": "gravity", "line": "The Moon's gravity is about a sixth of Earth's. Lighter body, faster runner? Not quite. It's actually the *opposite*.", "subheader": "One-sixth gravity", "visual": { "kind": "compare", "a": { "label": "Earth", "value": 1 }, "b": { "label": "Moon", "value": 0.17 }, "unit": "× gravity" }, "claim": true },
+    { "id": "grip", "line": "Grip depends on how hard you press into the ground. Less weight means less friction, so every push risks a *slip*.", "subheader": "Where grip comes from", "visual": { "kind": "force", "label": "Friction", "magnitude": 0.3, "angleDeg": 180 }, "callout": { "text": "friction ∝ normal force", "color": "amber" }, "claim": true },
+    { "id": "lab", "line": "In simulated lunar gravity, runners' peak foot force fell from about sixteen hundred newtons to just over *three* hundred.", "subheader": "What the lab found", "visual": { "kind": "compare", "a": { "label": "Earth", "value": 1612 }, "b": { "label": "Lunar sim", "value": 316 }, "unit": "peak foot force (N)" }, "claim": true },
+    { "id": "payoff", "line": "Bolt would float between strides and barely push off. Big, slow bounds with little forward drive. So on the Moon, even Usain Bolt would be *slower*.", "subheader": "The verdict", "visual": { "kind": "trajectory", "angleDeg": 55, "label": "Floating stride" }, "claim": false }
+  ],
+  "sources": [
+    { "beatId": "gravity", "url": "https://www.nature.com/articles/s41598-021-00527-9", "note": "Lunar gravity simulated at about 0.16 g (one-sixth of Earth)" },
+    { "beatId": "grip", "url": "https://en.wikipedia.org/wiki/Friction", "note": "Amontons' law: friction force is proportional to the load pressing the surfaces together" },
+    { "beatId": "lab", "url": "https://www.nature.com/articles/s41598-021-00527-9", "note": "Richter et al. 2021, Sci Rep: peak plantar force 1612 N at 1 g vs 316 N in simulated lunar gravity" }
+  ]
+}

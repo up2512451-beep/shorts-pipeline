@@ -25,8 +25,9 @@
     "angle": "Lower gravity means less grip, not more speed",
     "format": "what-if",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
-    "heroShot": true,
-    "status": "new"
+    "heroShot": false,
+    "status": "rendered",
+    "episode": "episodes/2026-12-16-A-moon-sprint"
   },
   {
     "id": "t004",
@@ -35,7 +36,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "rendered",
+    "episode": "episodes/2026-12-15-B-speed-limit"
   },
   {
     "id": "t005",
@@ -81,7 +83,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "rendered",
+    "episode": "episodes/2026-12-16-B-fosbury-flop"
   },
   {
     "id": "t010",
