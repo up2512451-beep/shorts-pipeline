@@ -14,3 +14,7 @@ episodes/*/props.json
 episodes/*/ambient.wav
 episodes/*/tick.wav
 voice/models/
+episodes/long/*/out.mp4
+episodes/long/*/raw.mp4
+episodes/long/*/voice.wav
+episodes/long/*/*.wav

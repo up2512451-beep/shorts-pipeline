@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "make-short": "tsx src/cli/make-short.ts"
+    "make-short": "tsx src/cli/make-short.ts",
+    "make-long": "tsx src/cli/make-long.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -9,6 +9,7 @@ You are a scheduled batch run of Tim's sport science Shorts pipeline. Work in th
 ## Part A — scripts for the batch
 
 Do steps 2–5 once per slot in the batch (different topics, mixing formats), naming each folder `<post-date>-<slot>-<slug>`. A topic already `status: "rendered"` or `"scripted"` for a date in the batch fills that slot. Then step 6 once: post ALL scripts in one message as a numbered list by date and slot.
+0d. LONG-FORM: on the Sunday batches dated 3 Jan 2027, 17 Jan, 31 Jan, … (every 2nd Sunday) also follow runbook/LONGFORM.md.
 0c. VOICE (Tim, 2026-12-15): use Fable for now. Post scripts for a quick OK, then render with the AI voice without waiting for recordings, unless Tim sends a recording.
 0b. US AUDIENCE (Tim, 2026-12-15): target = US men 18-34. Pull topics first from project memory /channel_private/us-topic-bank.md (follow its calendar to the Super Bowl, 14 Feb) and mark each idea used there; also /mnt/project-files/brain-sync/us-trend-radar-2026-12.md. Put US units first on screen (lbs, mph, ft) with metric small after.
 0a. CTA A/B TEST (Tim, 2026-12-15): alternate `"ctaVariant": "mid"` (follow pill at the start of the peak beat, video ends on the payoff and loops) and `"end"` (end card with comment question) across each batch, half each; list each Short's variant in the delivery message and in /channel_private/performance-lessons.md. REVIEW compares average % viewed and stayed-to-watch by variant over ~10 videos; then keep the winner.

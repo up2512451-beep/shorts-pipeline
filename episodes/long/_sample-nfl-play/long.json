@@ -1,0 +1,23 @@
+{
+  "id": "_sample-nfl-play",
+  "title": "The Physics of One NFL Play (sample)",
+  "hook": "Seven seconds. That's all one NFL play lasts.",
+  "description": "Sample chapter for review.",
+  "pinnedComment": "Which part of an NFL play do you think is hardest on the body?",
+  "sources": [
+    { "beatId": "speed-40", "url": "https://www.nfl.com/news/texas-wr-xavier-worthy-sets-nfl-scouting-combine-record-with-4-21-second-40-yard-dash", "note": "Xavier Worthy ran a 4.21 s 40-yard dash at the 2024 combine" },
+    { "beatId": "speed-push", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689850/", "note": "Morin et al. 2015: force orientation is the strongest predictor of sprint acceleration" },
+    { "beatId": "speed-limit", "url": "https://www.sciencedaily.com/releases/2010/01/100122102843.htm", "note": "Weyand et al. 2010: foot contact under 0.1 s at top speed limits speed" }
+  ],
+  "chapters": [
+    { "title": "Cold open", "beats": [
+      { "id": "open-1", "line": "Seven seconds. That's about how long one NFL play lasts. In that time, men the size of refrigerators hit top speed, collide, and get back up.", "subheader": "One play", "visual": { "kind": "force", "label": "Collision", "magnitude": 1, "angleDeg": 0 }, "callout": { "text": "≈ 7 s per play", "color": "amber" }, "claim": false },
+      { "id": "open-2", "line": "This is the sport science of a single snap: how they get that fast, how hard they hit, and how anyone reacts in time.", "subheader": "Sport science of a snap", "visual": { "kind": "title" }, "claim": false }
+    ]},
+    { "title": "Speed", "beats": [
+      { "id": "speed-40", "line": "Start with speed. At the 2024 combine, receiver Xavier Worthy ran the forty-yard dash in four point two one seconds, the fastest ever recorded there.", "subheader": "The forty", "visual": { "kind": "trajectory", "angleDeg": 15, "label": "40 yards" }, "callout": { "text": "4.21 s · 40 yd", "color": "ice" }, "claim": true },
+      { "id": "speed-push", "line": "The secret is the first few steps. Leaning forward aims the push behind you, and the direction of that push predicts acceleration better than raw strength.", "subheader": "Aim the push", "visual": { "kind": "force", "label": "Horizontal force", "magnitude": 1, "angleDeg": 0 }, "claim": true },
+      { "id": "speed-limit", "line": "But there's a ceiling. At top speed each foot touches the turf for less than a tenth of a second, and muscles can only push so much in that window.", "subheader": "The ceiling", "visual": { "kind": "graph", "points": [[0, 0], [0.02, 0.8], [0.04, 1], [0.06, 0.7], [0.09, 0]], "xLabel": "Seconds on the ground", "yLabel": "Force" }, "callout": { "text": "< 0.1 s per step", "color": "ice" }, "claim": true }
+    ]}
+  ]
+}

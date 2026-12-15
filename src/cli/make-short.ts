@@ -53,28 +53,34 @@ export async function makeShort(dir: string, deps: Deps = defaultDeps): Promise<
   return { ok: true, errors: [], out: join(dir, 'out.mp4') };
 }
 
+
+/** Render a composition with the episode folder as Remotion's public dir, then normalise loudness to -14 LUFS. */
+export async function renderComposition(dir: string, id: 'Short' | 'Long', props: Record<string, unknown>): Promise<void> {
+  const { bundle } = await import('@remotion/bundler');
+  const { renderMedia, selectComposition } = await import('@remotion/renderer');
+  const { browserExecutable } = await import('../video/browser');
+  for (const f of ['music-bed.wav', 'tick.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
+  const serveUrl = await bundle({ entryPoint: join(ROOT, 'src/video/index.ts'), publicDir: dir });
+  const chrome = { browserExecutable: browserExecutable(), chromiumOptions: { gl: 'swangle' as const } };
+  const composition = await selectComposition({ serveUrl, id, inputProps: props, ...chrome });
+  const raw = join(dir, 'raw.mp4');
+  await renderMedia({ serveUrl, composition, codec: 'h264', outputLocation: raw, inputProps: props, imageFormat: 'jpeg', ...chrome,
+    onProgress: ({ progress }) => process.stdout.write(`\rrender ${(progress * 100).toFixed(0)}%`) });
+  const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', join(dir, 'out.mp4')], { stdio: 'inherit' });
+  if (ff.status !== 0) throw new Error('loudness pass failed');
+}
+
+/** Voice: Tim's recording if present, otherwise the AI voice. */
+export async function synthVoice(dir: string): Promise<void> {
+  const rec = findRecording(dir);
+  const args = [join(ROOT, 'voice/synth.py'), '--episode', dir, ...(rec ? ['--recording', rec] : ['--voice', VOICE, '--speed', VOICE_SPEED])];
+  const r = spawnSync(join(ROOT, 'voice/.venv/bin/python'), args, { stdio: 'inherit' });
+  if (r.status !== 0) throw new Error(`voice synthesis failed (exit ${r.status})`);
+}
+
 const defaultDeps: Deps = {
-  async synth(dir) {
-    const rec = findRecording(dir);
-    const args = [join(ROOT, 'voice/synth.py'), '--episode', dir, ...(rec ? ['--recording', rec] : ['--voice', VOICE, '--speed', VOICE_SPEED])];
-    const r = spawnSync(join(ROOT, 'voice/.venv/bin/python'), args, { stdio: 'inherit' });
-    if (r.status !== 0) throw new Error(`voice synthesis failed (exit ${r.status})`);
-  },
-  async render(dir, props) {
-    const { bundle } = await import('@remotion/bundler');
-    const { renderMedia, selectComposition } = await import('@remotion/renderer');
-    const { browserExecutable } = await import('../video/browser');
-    for (const f of ['music-bed.wav', 'tick.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
-    const serveUrl = await bundle({ entryPoint: join(ROOT, 'src/video/index.ts'), publicDir: dir });
-    const chrome = { browserExecutable: browserExecutable(), chromiumOptions: { gl: 'swangle' as const } };
-    const composition = await selectComposition({ serveUrl, id: 'Short', inputProps: props, ...chrome });
-    const raw = join(dir, 'raw.mp4');
-    await renderMedia({ serveUrl, composition, codec: 'h264', outputLocation: raw, inputProps: props, imageFormat: 'jpeg', ...chrome,
-      onProgress: ({ progress }) => process.stdout.write(`\rrender ${(progress * 100).toFixed(0)}%`) });
-    // Loudness: Shorts standard −14 LUFS integrated.
-    const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', join(dir, 'out.mp4')], { stdio: 'inherit' });
-    if (ff.status !== 0) throw new Error('loudness pass failed');
-  },
+  async synth(dir) { await synthVoice(dir); },
+  async render(dir, props) { await renderComposition(dir, 'Short', props); },
 };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
