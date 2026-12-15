@@ -22,8 +22,8 @@ export function beatFrames(aligned: Aligned[], beats: Beat[], totalSec: number, 
   });
 }
 
-export function checkDuration(totalSec: number): string | null {
-  if (totalSec < MIN_SECONDS || totalSec > MAX_SECONDS)
-    return `voice runs ${totalSec.toFixed(1)} s (needs ${MIN_SECONDS}-${MAX_SECONDS} s)`;
+export function checkDuration(totalSec: number, maxSeconds: number = MAX_SECONDS): string | null {
+  if (totalSec < MIN_SECONDS || totalSec > maxSeconds)
+    return `voice runs ${totalSec.toFixed(1)} s (needs ${MIN_SECONDS}-${maxSeconds} s)`;
   return null;
 }

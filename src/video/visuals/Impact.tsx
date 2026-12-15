@@ -14,7 +14,7 @@ export const Impact: React.FC<VisualProps & { label: string; value?: number; uni
   const hitX = CX, hitY = 470;
   const since = localFrame - s.contactFrame;
   const pop = since < 0 ? 0 : since < 4 ? (1.25 * since) / 4 : since < 8 ? 1.25 - (0.25 * (since - 4)) / 4 : 1;
-  const build = buildIn(localFrame, 0, 9);
+  const build = 1; // players are fully drawn from frame 0 (a hook frame must be finished)
   return (
     <Stage>
       <defs>

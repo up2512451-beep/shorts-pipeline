@@ -36,6 +36,12 @@ export const BeatSchema = z.object({
   visual: VisualSchema,
   callout: z.object({ text: z.string(), color: ColorSchema }).optional(),
   claim: z.boolean(),
+  // Reference-Reel layers (2026-12-15): big headline + accent stat line under the chapter tag (subheader)
+  headline: z.string().optional(),
+  stat: z.object({ text: z.string(), color: ColorSchema }).optional(),
+  stamp: z.object({ kind: z.enum(['nope', 'myth', 'check']), word: z.string() }).optional(), // lands on this spoken word
+  citation: z.object({ source: z.string(), year: z.number().int(), detail: z.string().optional() }).optional(),
+  step: z.number().int().positive().optional(), // which spine step this beat is on
 });
 export type Beat = z.infer<typeof BeatSchema>;
 
@@ -48,6 +54,8 @@ export const EpisodeSchema = z.object({
   heroShot: z.boolean(),
   description: z.string(),
   pinnedComment: z.string(),
-  ctaVariant: z.enum(['end', 'mid']).default('end'), // A/B test (Tim, 2026-12-15): end card vs mid-video follow prompt
+  ctaVariant: z.enum(['end', 'mid']).default('end'),
+  spine: z.array(z.string()).max(5).optional(), // visible progress chips (e.g. Step 1-3)
+  platform: z.enum(['all', 'instagram']).default('all'), // instagram-only Reels may run up to 90 s // A/B test (Tim, 2026-12-15): end card vs mid-video follow prompt
 });
 export type Episode = z.infer<typeof EpisodeSchema>;

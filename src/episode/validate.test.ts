@@ -33,3 +33,11 @@ describe('validateEpisode', () => {
     expect(EpisodeSchema.safeParse(raw).success).toBe(false);
   });
 });
+
+import { maxWordsFor } from './validate';
+describe('maxWordsFor', () => {
+  it('keeps Shorts at 120 words and lets Instagram-only Reels run to 200', () => {
+    expect(maxWordsFor('all')).toBe(120);
+    expect(maxWordsFor('instagram')).toBe(200);
+  });
+});

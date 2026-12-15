@@ -42,7 +42,7 @@ export async function makeShort(dir: string, deps: Deps = defaultDeps): Promise<
   const heard: Heard[] = JSON.parse(readFileSync(join(dir, 'words.json'), 'utf8'));
   if (!heard.length) return { ok: false, errors: ['speech-to-text heard no words'] };
   const totalSec = heard.at(-1)!.end + TAIL;
-  const dur = checkDuration(totalSec);
+  const dur = checkDuration(totalSec, episode.platform === 'instagram' ? 90 : undefined);
   if (dur) return { ok: false, errors: [dur] };
 
   const ep = { ...episode, beats: episode.beats.map((b) => ({ ...b, visual: resolveHero(b.visual, dir) })) };
@@ -59,7 +59,7 @@ export async function renderComposition(dir: string, id: 'Short' | 'Long', props
   const { bundle } = await import('@remotion/bundler');
   const { renderMedia, selectComposition } = await import('@remotion/renderer');
   const { browserExecutable } = await import('../video/browser');
-  for (const f of ['music-bed.wav', 'tick.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
+  for (const f of ['music-bed.wav', 'tick.wav', 'pop.wav', 'thud.wav', 'whoosh.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
   const serveUrl = await bundle({ entryPoint: join(ROOT, 'src/video/index.ts'), publicDir: dir });
   const chrome = { browserExecutable: browserExecutable(), chromiumOptions: { gl: 'swangle' as const } };
   const composition = await selectComposition({ serveUrl, id, inputProps: props, ...chrome });
