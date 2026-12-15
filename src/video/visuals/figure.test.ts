@@ -84,3 +84,21 @@ describe('football kit', () => {
     expect(VisualSchema.safeParse({ kind: 'figure', pose: 'stand', kit: 'armour', label: 'x' }).success).toBe(false);
   });
 });
+
+import { partAnchor } from './figure';
+describe('partAnchor', () => {
+  it('sits on the body (a highlighted segment midpoint), never in the gap between legs', () => {
+    const j = poseJoints('sprint');
+    const a = partAnchor(j, 'legs');
+    const mids = figureSegments(j).filter((s) => s.parts.includes('legs')).map((s) => [0, 1, 2].map((i) => (s.a[i] + s.b[i]) / 2));
+    expect(mids.some((m) => m.every((v, i) => Math.abs(v - a[i]) < 1e-6))).toBe(true);
+  });
+});
+describe('sprint pose arms', () => {
+  it('keeps the lead hand below the head and the back hand behind the hips', () => {
+    const j = poseJoints('sprint');
+    const hands = [j.wristL, j.wristR].sort((p, q) => q[0] - p[0]);
+    expect(hands[0][1]).toBeGreaterThan(j.head[1] + 60); // lead hand clearly below the helmet
+    expect(hands[1][0]).toBeLessThan(j.pelvis[0]);        // back hand behind the hips
+  });
+});

@@ -17,7 +17,7 @@ interface Angles { lean: number; L: Side; R: Side }
 /** Degrees. Limb angles are from straight down, positive = forward; knees bend back, elbows bend forward. */
 const ANGLES: Record<PoseName, Angles> = {
   stand: { lean: 0, L: { hip: 0, knee: 5, shoulder: 6, elbow: 15 }, R: { hip: 0, knee: 5, shoulder: -6, elbow: 15 } },
-  sprint: { lean: 35, L: { hip: 70, knee: 100, shoulder: -60, elbow: 80 }, R: { hip: -35, knee: 15, shoulder: 70, elbow: 80 } },
+  sprint: { lean: 35, L: { hip: 70, knee: 100, shoulder: -70, elbow: 30 }, R: { hip: -35, knee: 15, shoulder: 45, elbow: 60 } },
   stance: { lean: 72, L: { hip: 95, knee: 115, shoulder: 25, elbow: 45 }, R: { hip: 55, knee: 105, shoulder: 0, elbow: 0 } },
   tackle: { lean: 50, L: { hip: 75, knee: 80, shoulder: 85, elbow: 25 }, R: { hip: -25, knee: 35, shoulder: 70, elbow: 40 } },
   jump: { lean: 5, L: { hip: 15, knee: 25, shoulder: 165, elbow: 10 }, R: { hip: 35, knee: 70, shoulder: 150, elbow: 20 } },
@@ -86,12 +86,12 @@ export function kitLines(j: Joints, kit: Kit): KitLine[] {
   bars.push(Array.from({ length: 7 }, (_, k) => pt((-0.55 + (0.75 * k) / 6) * R, 0, R * 1.14)));
   const out: KitLine[] = bars.map((pts) => ({ pts, part: 'head' }));
   // Shoulder pads: a dome (upper half-ellipsoid along the spine) over each shoulder.
-  const P = 112;
+  const P = 96;
   for (const sh of [j.shoulderL, j.shoulderR]) {
     const c = [0, 1, 2].map((i) => sh[i] + u[i] * 8);
     const at = (h: number, th: number): P3 => {
       const rr = P * Math.sqrt(Math.max(0, 1 - h * h));
-      return [0, 1, 2].map((i) => c[i] + u[i] * h * P * 0.75 + rr * (Math.cos(th) * f[i] + Math.sin(th) * z[i])) as P3;
+      return [0, 1, 2].map((i) => c[i] + u[i] * h * P * 0.55 + rr * (Math.cos(th) * f[i] + Math.sin(th) * z[i])) as P3;
     };
     for (const h of [0, 0.35, 0.7]) out.push({ part: 'shoulders', pts: Array.from({ length: 25 }, (_, k) => at(h, (k / 24) * Math.PI * 2)) });
     for (let m = 0; m < 4; m++) {
@@ -153,4 +153,11 @@ export function capsuleLines(a: P3, b: P3, r: number, rings = 3, lines = 6, seg 
     out.push(Array.from({ length: 13 }, (_, i) => at(i / 12, th, prof(i / 12))));
   }
   return out;
+}
+
+/** Where to pin a marker for a part: the highlighted segment midpoint closest to the part's centre (always on the body). */
+export function partAnchor(j: Joints, part: Part): P3 {
+  const c = partCenter(j, part);
+  const mids = figureSegments(j).filter((s) => s.parts.includes(part)).map((s) => [0, 1, 2].map((i) => (s.a[i] + s.b[i]) / 2) as P3);
+  return mids.reduce((best, m) => (Math.hypot(m[0] - c[0], m[1] - c[1], m[2] - c[2]) < Math.hypot(best[0] - c[0], best[1] - c[1], best[2] - c[2]) ? m : best));
 }

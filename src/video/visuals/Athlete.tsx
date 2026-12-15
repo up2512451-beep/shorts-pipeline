@@ -17,8 +17,8 @@ export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx:
         {segs.flatMap((s, si) => {
           const hot = !!highlight && s.parts.includes(highlight);
           const lines = s.sphere
-            ? sphereLines(s.r * scale, 4, 6).map((l) => l.map(([x, y, z]) => [x + sh(s.a)[0], y + sh(s.a)[1], z + sh(s.a)[2]] as P3))
-            : capsuleLines(sh(s.a), sh(s.b), s.r * scale);
+            ? sphereLines(s.r * scale, kit === 'football' ? 3 : 4, kit === 'football' ? 5 : 6).map((l) => l.map(([x, y, z]) => [x + sh(s.a)[0], y + sh(s.a)[1], z + sh(s.a)[2]] as P3))
+            : capsuleLines(sh(s.a), sh(s.b), s.r * scale, 3, kit === 'football' ? 4 : 6);
           return lines.map((pts, i) => (
             <Wire key={`${si}-${i}`} pts={pts} yaw={yaw} pitch={pitch} cx={cx} cy={groundY}
               color={hot ? C.amber : C.ice} width={hot ? 2.4 : 1.4} opacity={(hot ? glow : 0.6) * opacity} progress={progress} />

@@ -2,20 +2,20 @@ import React from 'react';
 import { Stage, Label, C, CX } from './parts';
 import { buildIn, project } from './wire';
 import { Athlete } from './Athlete';
-import { poseJoints, partCenter, type PoseName, type Part, type Kit } from './figure';
+import { poseJoints, partAnchor, type PoseName, type Part, type Kit } from './figure';
 import type { VisualProps } from './index';
 
 /** A wireframe player in a pose, slowly turning; optional highlighted body part and a camera push onto it. */
 export const Figure: React.FC<VisualProps & { pose: PoseName; highlight?: Part; focus?: boolean; kit?: Kit; label: string }> =
   ({ localFrame, pose, highlight, focus, kit, label }) => {
-    const yaw = -0.45 + localFrame * 0.004, pitch = 0.12, groundY = 930, scale = 0.95;
+    const yaw = -0.75 + localFrame * 0.004, pitch = 0.12, groundY = 930, scale = 0.95;
     const build = buildIn(localFrame, 0, 24);
     const glow = 0.75 + 0.25 * Math.sin(localFrame / 6);
     const j = poseJoints(pose);
     const xs = Object.values(j).map((p) => p[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2;
     let target: [number, number] = [CX, 500];
     if (highlight) {
-      const c = partCenter(j, highlight);
+      const c = partAnchor(j, highlight);
       const [px, py] = project([(c[0] - mid) * scale, c[1] * scale, c[2] * scale], yaw, pitch);
       target = [CX + px, groundY + py];
     }
