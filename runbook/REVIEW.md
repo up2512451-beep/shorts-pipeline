@@ -3,7 +3,7 @@
 Tim (2026-12-15): before choosing the next topics, analyse every Short we have posted and give him feedback.
 
 1. List posted Shorts: `topics/backlog.json` entries with `status: "used"` plus any he says are posted. Get stats for each with vidIQ (`vidiq_user_videos` / `vidiq_video_stats` for @KineticLabSci): views, likes, comments, average view duration and % viewed (retention), subscribers gained. Ask Tim for TikTok / Instagram numbers if he wants them included (we can't read them directly unless connected).
-2. Compare Shorts against each other, not against big channels. Look at: hook wording, format (why / what-if / fiction-physics / myth), topic (athlete names, anime, space…), length, voice (Tim vs Fable), posting slot (1 PM vs 6 PM), visuals used.
-3. Send Tim feedback in the thread, short and plain: top performer and why, weakest and why, 3 "keep doing" and up to 3 "change" points, and what you'll do differently in this batch. Say clearly when numbers are too small to conclude anything (first weeks).
+2. Compare Shorts against each other (and by pillar), not against big channels. Look at: hook wording, format (why / what-if / fiction-physics / myth), topic (athlete names, anime, space…), length, voice (Tim vs Fable), posting slot (1 PM vs 6 PM), visuals used.
+3. Send Tim feedback in the thread, short and plain: top performer and why, weakest and why, 3 "keep doing" and up to 3 "change" points, and what you'll do differently in this batch. Judge trends over the last ~10 videos, not single Shorts; say clearly when there are too few to conclude anything.
 4. Log it: append a dated entry to project memory `/channel_private/performance-lessons.md` (what works / what doesn't, with the numbers) and to `topics/learnings.md` in the repo. These are the lessons the next batch reads first.
 5. Use the lessons to pick and order this batch's topics.

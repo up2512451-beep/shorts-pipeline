@@ -6,7 +6,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "used"
+    "status": "used",
+    "pillar": "why-athletes"
   },
   {
     "id": "t002",
@@ -17,7 +18,8 @@
     "heroShot": false,
     "status": "used",
     "episode": "episodes/2026-12-15-sprinter-lean",
-    "posted": "2026-12-14 YouTube + TikTok"
+    "posted": "2026-12-14 YouTube + TikTok",
+    "pillar": "why-athletes"
   },
   {
     "id": "t003",
@@ -27,7 +29,8 @@
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
     "status": "rendered",
-    "episode": "episodes/2026-12-16-A-moon-sprint"
+    "episode": "episodes/2026-12-16-A-moon-sprint",
+    "pillar": "what-if-physics"
   },
   {
     "id": "t004",
@@ -37,7 +40,8 @@
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
     "status": "rendered",
-    "episode": "episodes/2026-12-15-B-speed-limit"
+    "episode": "episodes/2026-12-15-B-speed-limit",
+    "pillar": "human-limits"
   },
   {
     "id": "t005",
@@ -47,7 +51,8 @@
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
     "status": "rendered",
-    "episode": "episodes/2026-12-15-naruto-run"
+    "episode": "episodes/2026-12-15-naruto-run",
+    "pillar": "what-if-physics"
   },
   {
     "id": "t006",
@@ -56,7 +61,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "why-athletes"
   },
   {
     "id": "t007",
@@ -65,7 +71,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "why-athletes"
   },
   {
     "id": "t008",
@@ -74,7 +81,8 @@
     "format": "what-if",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": true,
-    "status": "new"
+    "status": "new",
+    "pillar": "what-if-physics"
   },
   {
     "id": "t009",
@@ -84,7 +92,8 @@
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
     "status": "rendered",
-    "episode": "episodes/2026-12-16-B-fosbury-flop"
+    "episode": "episodes/2026-12-16-B-fosbury-flop",
+    "pillar": "why-athletes"
   },
   {
     "id": "t010",
@@ -93,7 +102,8 @@
     "format": "myth",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "myths-busted"
   },
   {
     "id": "t011",
@@ -102,7 +112,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "why-athletes"
   },
   {
     "id": "t012",
@@ -111,7 +122,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "human-limits"
   },
   {
     "id": "t013",
@@ -120,7 +132,8 @@
     "format": "what-if",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "what-if-physics"
   },
   {
     "id": "t014",
@@ -129,7 +142,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "human-limits"
   },
   {
     "id": "t015",
@@ -138,7 +152,8 @@
     "format": "fiction-physics",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "human-limits"
   },
   {
     "id": "t016",
@@ -147,7 +162,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "why-athletes"
   },
   {
     "id": "t017",
@@ -156,7 +172,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "human-limits"
   },
   {
     "id": "t018",
@@ -165,7 +182,8 @@
     "format": "myth",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "myths-busted"
   },
   {
     "id": "t019",
@@ -174,7 +192,8 @@
     "format": "why",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "human-limits"
   },
   {
     "id": "t020",
@@ -183,6 +202,7 @@
     "format": "what-if",
     "whyNow": "December 2026 scan: this format broke out on small sport-science channels",
     "heroShot": false,
-    "status": "new"
+    "status": "new",
+    "pillar": "human-limits"
   }
 ]

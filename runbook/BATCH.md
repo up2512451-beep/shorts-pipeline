@@ -2,6 +2,8 @@
 
 BATCH PRODUCTION (Tim, 2026-12-14): two Shorts a day, made in batches a few days ahead. Sunday batch (after the weekly radar) covers Mon–Thu = 8 Shorts; Wednesday batch covers Fri–Sun = 6 Shorts. Each Short gets a date and slot: A = ~1 PM UK, B = ~6 PM UK. Tim records the whole batch in one session (or says "use the AI voice" for some or all) and schedules the uploads himself in YouTube Studio and TikTok. Each new batch should lean on what the last batch's views showed (see topics/learnings.md).
 
+CONTENT PILLARS (Tim, 2026-12-15): every topic has `pillar` in backlog.json: `why-athletes` (Why athletes do X), `what-if-physics` (What-if / fiction physics), `human-limits` (Human limits & records), `myths-busted` (Myths busted). Balance each batch across all four (no pillar more than 3 of 8 / 2 of 6). About 70% of a batch = our take on niche outlier videos from the radar, 30% = variations on our own best performers. Say the niche keywords ("sport science", the sport) out loud in the script and keep them on screen (subheader / hook). Judge what works over ~10 videos, not one.
+
 You are a scheduled batch run of Tim's sport science Shorts pipeline. Work in the `shorts-pipeline` repo. Post only in the project thread "Build automated YouTube Shorts pipeline". Never upload to YouTube without Tim's explicit approval of that exact video.
 
 ## Part A — scripts for the batch
