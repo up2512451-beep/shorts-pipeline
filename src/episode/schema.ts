@@ -42,5 +42,6 @@ export const EpisodeSchema = z.object({
   heroShot: z.boolean(),
   description: z.string(),
   pinnedComment: z.string(),
+  ctaVariant: z.enum(['end', 'mid']).default('end'), // A/B test (Tim, 2026-12-15): end card vs mid-video follow prompt
 });
 export type Episode = z.infer<typeof EpisodeSchema>;

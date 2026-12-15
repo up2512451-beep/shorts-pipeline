@@ -14,3 +14,21 @@ describe('end call-to-action timing', () => {
     expect(CTA_SECONDS).toBeLessThanOrEqual(3);
   });
 });
+
+import { midCtaOpacity, MID_CTA_SECONDS } from './cta';
+import { EpisodeSchema } from '../episode/schema';
+
+describe('mid-video follow CTA (A/B variant)', () => {
+  const fps = 30;
+  it('shows only inside its window at the start of the peak beat', () => {
+    const from = 600;
+    expect(midCtaOpacity(from - 1, from, fps)).toBe(0);
+    expect(midCtaOpacity(from + 15, from, fps)).toBe(1);
+    expect(midCtaOpacity(from + Math.round(MID_CTA_SECONDS * fps) + 10, from, fps)).toBe(0);
+  });
+  it('episodes default to the end-card variant and accept "mid"', () => {
+    const base = JSON.parse(require('fs').readFileSync('episodes/_fixture/episode.json', 'utf8'));
+    expect(EpisodeSchema.parse(base).ctaVariant).toBe('end');
+    expect(EpisodeSchema.parse({ ...base, ctaVariant: 'mid' }).ctaVariant).toBe('mid');
+  });
+});

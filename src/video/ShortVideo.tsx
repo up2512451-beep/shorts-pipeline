@@ -8,8 +8,8 @@ import { renderVisual } from './visuals';
 import { Captions } from './Captions';
 import type { ShortProps } from './props';
 import { beatOpacity, FADE_FRAMES } from '../timing/transition';
-import { ctaOpacity } from '../timing/cta';
-import { EndCard } from './EndCard';
+import { ctaOpacity, midCtaOpacity } from '../timing/cta';
+import { EndCard, FollowPill } from './EndCard';
 
 const Subheader: React.FC<{ text: string; localFrame: number }> = ({ text, localFrame }) => (
   <div style={{
@@ -25,7 +25,10 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
   useEffect(() => { loadAllFonts().then(() => continueRender(handle)).catch((e) => cancelRender(e)); }, [handle]);
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
-  const cta = ctaOpacity(frame, durationInFrames, fps);
+  const mid = episode.ctaVariant === 'mid';
+  const cta = mid ? 0 : ctaOpacity(frame, durationInFrames, fps);
+  const peak = beats[Math.max(0, beats.length - 2)];
+  const midCta = mid && peak ? midCtaOpacity(frame, peak.from, fps) : 0;
   return (
     <AbsoluteFill style={{ backgroundColor: theme.color.bg }}>
       <FloorGrid />
@@ -46,6 +49,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
         );
       })}
       <EndCard question={episode.pinnedComment} opacity={cta} />
+      <FollowPill opacity={midCta} />
       <Captions aligned={aligned} hideBeats={episode.beats.filter((b) => b.visual.kind === 'title').map((b) => b.id)} />
       {audio ? <Audio src={staticFile(audio)} /> : null}
       {/* music bed sits about 17 dB under the voice */}
