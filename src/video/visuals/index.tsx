@@ -8,6 +8,8 @@ import { Trajectory } from './Trajectory';
 import { Compare } from './Compare';
 import { Graph } from './Graph';
 import { Hero } from './Hero';
+import { Clock } from './Clock';
+import { Counter } from './Counter';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
@@ -21,6 +23,8 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
     case 'trajectory': return <Trajectory {...base} angleDeg={v.angleDeg} label={v.label} />;
     case 'compare': return <Compare {...base} a={v.a} b={v.b} unit={v.unit} />;
     case 'graph': return <Graph {...base} points={v.points} xLabel={v.xLabel} yLabel={v.yLabel} />;
+    case 'clock': return <Clock {...base} seconds={v.seconds} label={v.label} />;
+    case 'counter': return <Counter {...base} value={v.value} unit={v.unit} label={v.label} />;
     case 'hero': return <Hero clip={v.clip} />; // make-short swaps in the fallback when the clip is missing
   }
 }

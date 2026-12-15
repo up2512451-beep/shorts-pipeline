@@ -18,7 +18,7 @@ Do steps 2–5 once per slot in the batch (different topics, mixing formats), na
 2. If a topic has `status: "scripted"` (written but not yet recorded), post that episode's script again instead of writing a new one and skip to step 6. Otherwise pick the top topic with `status: "new"` in `topics/backlog.json` whose `format` differs from at least one of the last 3 used topics.
 3. Research it on the open web. Open (not just search) at least 2 sources; at least one must be a journal, university, or sports governing body page. If a key claim can't be sourced, set the topic to `"dropped"` and pick the next one.
 4. Write `episodes/<yyyy-mm-dd>-<slug>/episode.json` (schema: `src/episode/schema.ts`; example: `episodes/_fixture/episode.json`):
-   - hook ≤ 8 words; 90–120 spoken words; 4–6 beats; one visual per beat from: title (hook only), lever, muscle, force, trajectory, compare, graph.
+   - hook ≤ 8 words; 90–120 spoken words; 4–6 beats; one visual per beat from: title (hook only), lever, muscle, force, trajectory, compare, graph, clock (`{kind:"clock",seconds,label}`: stopwatch sweeping to N s, use whenever the line names a duration), counter (`{kind:"counter",value,unit,label}`: hero number rolling up, use for record/stat beats). Use clock or counter wherever a beat says a time or a big number; aim for no two neighbouring beats with the same kind.
    - Wrap 1 key word per beat in `*asterisks*` (shown in ice blue). Callouts use real formulas or numbers from the sources.
    - The last line leads back into the hook so replays loop.
    - Every beat with `claim: true` has a source in `sources`.

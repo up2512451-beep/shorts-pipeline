@@ -15,9 +15,11 @@ const base = {
     b: z.object({ label: z.string(), value: z.number() }),
     unit: z.string(),
   }),
+  clock: z.object({ kind: z.literal('clock'), seconds: z.number().positive(), label: z.string() }),
+  counter: z.object({ kind: z.literal('counter'), value: z.number(), unit: z.string(), label: z.string() }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;
