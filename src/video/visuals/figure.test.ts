@@ -102,3 +102,39 @@ describe('sprint pose arms', () => {
     expect(hands[1][0]).toBeLessThan(j.pelvis[0]);        // back hand behind the hips
   });
 });
+
+import { depthOf } from './wire';
+import { drawOrder, tracePoints, closeupCamera } from './figure';
+describe('hidden-line drawing', () => {
+  it('measures depth so points towards the viewer are nearer', () => {
+    expect(depthOf([0, 0, 100], 0, 0)).toBeGreaterThan(depthOf([0, 0, -100], 0, 0));
+  });
+  it('draws far segments first and near segments last', () => {
+    const segs = figureSegments(poseJoints('stand'));
+    const order = drawOrder(segs, 0, 0);
+    const mid = (i: number) => depthOf([0, 1, 2].map((k) => (segs[i].a[k] + segs[i].b[k]) / 2) as [number, number, number], 0, 0);
+    for (let k = 1; k < order.length; k++) expect(mid(order[k])).toBeGreaterThanOrEqual(mid(order[k - 1]));
+    expect(new Set(order).size).toBe(segs.length);
+  });
+});
+describe('tracePoints', () => {
+  it('runs the arm nerve path from the neck to the hand', () => {
+    const j = poseJoints('stand');
+    const t = tracePoints(j, 'arm');
+    expect(t[0]).toEqual(j.neck);
+    expect(t.at(-1)).toEqual(j.wristL);
+    expect(t.length).toBe(4);
+  });
+});
+describe('closeupCamera', () => {
+  it('starts already zoomed in on the part and pushes in slowly', () => {
+    expect(closeupCamera(0)).toBeGreaterThanOrEqual(1.6); // tight enough to fill the frame, loose enough to show the head and torso around it
+    expect(closeupCamera(90)).toBeGreaterThan(closeupCamera(0));
+    expect(closeupCamera(90)).toBeLessThan(2.1);
+  });
+});
+describe('schema view/trace', () => {
+  it('accepts closeup view and arm trace', () => {
+    expect(VisualSchema.safeParse({ kind: 'figure', pose: 'stand', highlight: 'neck', view: 'closeup', trace: 'arm', label: 'x' }).success).toBe(true);
+  });
+});

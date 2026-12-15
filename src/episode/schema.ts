@@ -18,12 +18,13 @@ const base = {
   }),
   clock: z.object({ kind: z.literal('clock'), seconds: z.number().positive(), label: z.string() }),
   counter: z.object({ kind: z.literal('counter'), value: z.number(), unit: z.string(), label: z.string(), decimals: z.number().int().min(0).max(3).optional() }),
-  figure: z.object({ kind: z.literal('figure'), pose: z.enum(POSES), highlight: z.enum(PARTS).optional(), focus: z.boolean().optional(), kit: z.enum(KITS).optional(), label: z.string() }),
+  figure: z.object({ kind: z.literal('figure'), pose: z.enum(POSES), highlight: z.enum(PARTS).optional(), focus: z.boolean().optional(), kit: z.enum(KITS).optional(), view: z.enum(['full', 'closeup']).optional(), trace: z.enum(['arm']).optional(), label: z.string() }),
   speedometer: z.object({ kind: z.literal('speedometer'), value: z.number().positive(), unit: z.string(), label: z.string(), max: z.number().positive().optional() }),
   impact: z.object({ kind: z.literal('impact'), label: z.string(), value: z.number().positive().optional(), unit: z.string().optional(), kit: z.enum(KITS).optional() }),
+  anatomy: z.object({ kind: z.literal('anatomy'), region: z.enum(['neck-arm']), action: z.enum(['none', 'stretch', 'hold', 'fire']).optional(), label: z.string() }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;

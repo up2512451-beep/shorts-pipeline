@@ -5,24 +5,158 @@
   "heroShot": false,
   "platform": "instagram",
   "ctaVariant": "end",
-  "spine": ["Shoulder down", "Nerves stretch", "Nerve fires"],
+  "spine": [
+    "Shoulder down",
+    "Nerves stretch",
+    "Nerve fires"
+  ],
   "description": "A stinger isn't an arm injury. A hit drives the shoulder down and the head the other way, stretching the nerves that run from the neck to the hand.\nSources:\nhttps://www.orthoinfo.org/bodypart/neck/burners-and-stingers\nhttps://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html",
   "pinnedComment": "Send this to the teammate who calls it being soft.",
   "beats": [
-    { "id": "hook", "line": "One hit, and a football player's whole arm goes *dead*. Most people think he hurt his arm. Nope.", "subheader": "Sport science · football", "headline": "One hit. His whole arm goes dead.", "visual": { "kind": "impact", "label": "One hit", "kit": "football" }, "stamp": { "kind": "nope", "word": "Nope" }, "claim": false },
-    { "id": "neck", "line": "The problem is in his *neck*. It's called a stinger.", "subheader": "Inside the neck", "headline": "It's his neck, not his arm", "stat": { "text": "A \"stinger\"", "color": "amber" }, "visual": { "kind": "figure", "pose": "tackle", "kit": "football", "highlight": "neck", "focus": true, "label": "Neck" }, "claim": true },
-    { "id": "step1", "line": "Step one: the hit drives his shoulder *down* and snaps his head the other way.", "subheader": "Step 01", "headline": "Shoulder down, head away", "visual": { "kind": "figure", "pose": "stand", "kit": "football", "highlight": "shoulders", "label": "Shoulder down" }, "step": 1, "claim": true },
-    { "id": "step2", "line": "Step two: that stretches the bundle of *nerves* running from his neck to his hand. Like yanking a phone charger cable.", "subheader": "Step 02", "headline": "The nerves get stretched", "stat": { "text": "Like yanking a charger cable", "color": "amber" }, "visual": { "kind": "figure", "pose": "stand", "kit": "football", "highlight": "arms", "label": "Neck to hand" }, "step": 2, "claim": true },
-    { "id": "step3", "line": "Step three: the nerve fires all at *once*. Burning, like an electric shock down one arm.", "subheader": "Step 03", "headline": "Burning shock down one arm", "visual": { "kind": "graph", "points": [[0, 0.05], [0.12, 1], [0.3, 0.45], [0.6, 0.15], [1, 0.05]], "xLabel": "Time", "yLabel": "Nerve signal" }, "step": 3, "claim": true },
-    { "id": "common", "line": "And it's not *rare*. In one survey, sixty-five percent of college players had at least one. Most never told anyone.", "subheader": "The study", "headline": "Not rare at all", "stat": { "text": "70% never reported it", "color": "amber" }, "visual": { "kind": "counter", "value": 65, "unit": "%", "label": "College players, 1+ stinger" }, "citation": { "source": "Am Fam Physician review", "year": 1999, "detail": "College football survey" }, "claim": true },
-    { "id": "payoff", "line": "It usually fades in a minute or two. So he's not *soft*. His neck just pulled the plug on his arm.", "subheader": "The verdict", "headline": "He's not soft", "visual": { "kind": "clock", "seconds": 90, "label": "Pain usually gone in 1-2 min" }, "claim": true }
+    {
+      "id": "hook",
+      "line": "One hit, and a football player's whole arm goes *dead*. Most people think he hurt his arm. Nope.",
+      "subheader": "Sport science · football",
+      "headline": "One hit. His whole arm goes dead.",
+      "visual": {
+        "kind": "impact",
+        "label": "One hit",
+        "kit": "football"
+      },
+      "stamp": {
+        "kind": "nope",
+        "word": "Nope"
+      },
+      "claim": false
+    },
+    {
+      "id": "neck",
+      "line": "The problem is in his *neck*. It's called a stinger.",
+      "subheader": "Inside the neck",
+      "headline": "It's his neck, not his arm",
+      "stat": {
+        "text": "A \"stinger\"",
+        "color": "amber"
+      },
+      "visual": {
+        "kind": "anatomy",
+        "region": "neck-arm",
+        "action": "none",
+        "label": "Neck nerves"
+      },
+      "claim": true
+    },
+    {
+      "id": "step1",
+      "line": "Step one: the hit drives his shoulder *down* and snaps his head the other way.",
+      "subheader": "Step 01",
+      "headline": "Shoulder down, head away",
+      "visual": {
+        "kind": "anatomy",
+        "region": "neck-arm",
+        "action": "stretch",
+        "label": "Shoulder down"
+      },
+      "step": 1,
+      "claim": true
+    },
+    {
+      "id": "step2",
+      "line": "Step two: that stretches the bundle of *nerves* running from his neck to his hand. Like yanking a phone charger cable.",
+      "subheader": "Step 02",
+      "headline": "The nerves get stretched",
+      "stat": {
+        "text": "Like yanking a charger cable",
+        "color": "amber"
+      },
+      "visual": {
+        "kind": "anatomy",
+        "region": "neck-arm",
+        "action": "hold",
+        "label": "Nerves stretch"
+      },
+      "step": 2,
+      "claim": true
+    },
+    {
+      "id": "step3",
+      "line": "Step three: the nerve fires all at *once*. Burning, like an electric shock down one arm.",
+      "subheader": "Step 03",
+      "headline": "Burning shock down one arm",
+      "visual": {
+        "kind": "anatomy",
+        "region": "neck-arm",
+        "action": "fire",
+        "label": "Nerve fires"
+      },
+      "step": 3,
+      "claim": true
+    },
+    {
+      "id": "common",
+      "line": "And it's not *rare*. In one survey, sixty-five percent of college players had at least one. Most never told anyone.",
+      "subheader": "The study",
+      "headline": "Not rare at all",
+      "stat": {
+        "text": "70% never reported it",
+        "color": "amber"
+      },
+      "visual": {
+        "kind": "counter",
+        "value": 65,
+        "unit": "%",
+        "label": "College players, 1+ stinger"
+      },
+      "citation": {
+        "source": "Am Fam Physician review",
+        "year": 1999,
+        "detail": "College football survey"
+      },
+      "claim": true
+    },
+    {
+      "id": "payoff",
+      "line": "It usually fades in a minute or two. So he's not *soft*. His neck just pulled the plug on his arm.",
+      "subheader": "The verdict",
+      "headline": "He's not soft",
+      "visual": {
+        "kind": "clock",
+        "seconds": 90,
+        "label": "Pain usually gone in 1-2 min"
+      },
+      "claim": true
+    }
   ],
   "sources": [
-    { "beatId": "neck", "url": "https://www.orthoinfo.org/bodypart/neck/burners-and-stingers", "note": "AAOS OrthoInfo: nerves in the neck and shoulder stretched or squeezed after impact" },
-    { "beatId": "step1", "url": "https://www.orthoinfo.org/bodypart/neck/burners-and-stingers", "note": "Head forced sideways/down, or arm pulled down while head pushed the other way" },
-    { "beatId": "step2", "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html", "note": "Traction: shoulder depressed + neck flexed away stretches the brachial plexus (analogy is ours)" },
-    { "beatId": "step3", "url": "https://www.orthoinfo.org/bodypart/neck/burners-and-stingers", "note": "Burning/electric-shock feeling, usually one arm; graph is illustrative" },
-    { "beatId": "common", "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html", "note": "65% of college players had at least one burner; 70% never reported it" },
-    { "beatId": "payoff", "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html", "note": "Pain often resolves in one to two minutes" }
+    {
+      "beatId": "neck",
+      "url": "https://www.orthoinfo.org/bodypart/neck/burners-and-stingers",
+      "note": "AAOS OrthoInfo: nerves in the neck and shoulder stretched or squeezed after impact"
+    },
+    {
+      "beatId": "step1",
+      "url": "https://www.orthoinfo.org/bodypart/neck/burners-and-stingers",
+      "note": "Head forced sideways/down, or arm pulled down while head pushed the other way"
+    },
+    {
+      "beatId": "step2",
+      "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html",
+      "note": "Traction: shoulder depressed + neck flexed away stretches the brachial plexus (analogy is ours)"
+    },
+    {
+      "beatId": "step3",
+      "url": "https://www.orthoinfo.org/bodypart/neck/burners-and-stingers",
+      "note": "Burning/electric-shock feeling, usually one arm; graph is illustrative"
+    },
+    {
+      "beatId": "common",
+      "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html",
+      "note": "65% of college players had at least one burner; 70% never reported it"
+    },
+    {
+      "beatId": "payoff",
+      "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html",
+      "note": "Pain often resolves in one to two minutes"
+    }
   ]
 }

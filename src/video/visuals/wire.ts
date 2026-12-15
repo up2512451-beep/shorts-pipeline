@@ -54,3 +54,9 @@ export function pathOf(points: P3[], yaw: number, pitch: number, cx: number, cy:
     return `${i ? 'L' : 'M'}${(cx + x).toFixed(1)} ${(cy + y).toFixed(1)}`;
   }).join('');
 }
+
+/** Depth of a point after the same yaw/pitch rotation as `project`: larger = nearer the viewer. */
+export function depthOf([x, y, z]: P3, yaw: number, pitch: number): number {
+  const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+  return y * Math.sin(pitch) + z1 * Math.cos(pitch);
+}

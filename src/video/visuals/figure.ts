@@ -2,7 +2,7 @@
  * A wireframe athlete: forward kinematics from joint angles, so bone lengths
  * stay fixed whatever the pose. x = forward, y = down (screen), z = sideways.
  */
-import type { P3 } from './wire';
+import { depthOf, type P3 } from './wire';
 
 export const POSES = ['stand', 'sprint', 'stance', 'tackle', 'jump'] as const;
 export type PoseName = (typeof POSES)[number];
@@ -160,4 +160,20 @@ export function partAnchor(j: Joints, part: Part): P3 {
   const c = partCenter(j, part);
   const mids = figureSegments(j).filter((s) => s.parts.includes(part)).map((s) => [0, 1, 2].map((i) => (s.a[i] + s.b[i]) / 2) as P3);
   return mids.reduce((best, m) => (Math.hypot(m[0] - c[0], m[1] - c[1], m[2] - c[2]) < Math.hypot(best[0] - c[0], best[1] - c[1], best[2] - c[2]) ? m : best));
+}
+
+/** Painter's order: indices of segments from farthest to nearest, so near parts can hide what is behind them. */
+export function drawOrder(segs: Segment[], yaw: number, pitch: number): number[] {
+  const d = segs.map((s) => depthOf([0, 1, 2].map((k) => (s.a[k] + s.b[k]) / 2) as P3, yaw, pitch));
+  return segs.map((_, i) => i).sort((p, q) => d[p] - d[q]);
+}
+
+/** Joint chain for a traced path (e.g. the arm nerves: neck -> shoulder -> elbow -> hand, near side). */
+export function tracePoints(j: Joints, path: 'arm'): P3[] {
+  return path === 'arm' ? [j.neck, j.shoulderL, j.elbowL, j.wristL] : [];
+}
+
+/** Close-up camera zoom: starts framed tight on the part, then a slow push (never a wobble). */
+export function closeupCamera(localFrame: number): number {
+  return 1.7 + 0.25 * Math.min(1, Math.max(0, localFrame) / 150);
 }

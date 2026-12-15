@@ -13,6 +13,7 @@ import { Counter } from './Counter';
 import { Figure } from './Figure';
 import { Speedometer } from './Speedometer';
 import { Impact } from './Impact';
+import { Anatomy } from './Anatomy';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
@@ -28,9 +29,10 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
     case 'graph': return <Graph {...base} points={v.points} xLabel={v.xLabel} yLabel={v.yLabel} />;
     case 'clock': return <Clock {...base} seconds={v.seconds} label={v.label} />;
     case 'counter': return <Counter {...base} value={v.value} unit={v.unit} label={v.label} decimals={v.decimals} />;
-    case 'figure': return <Figure {...base} pose={v.pose} highlight={v.highlight} focus={v.focus} kit={v.kit} label={v.label} />;
+    case 'figure': return <Figure {...base} pose={v.pose} highlight={v.highlight} focus={v.focus} kit={v.kit} view={v.view} trace={v.trace} label={v.label} />;
     case 'speedometer': return <Speedometer {...base} value={v.value} unit={v.unit} label={v.label} max={v.max} />;
     case 'impact': return <Impact {...base} label={v.label} value={v.value} unit={v.unit} kit={v.kit} />;
+    case 'anatomy': return <Anatomy {...base} region={v.region} action={v.action} label={v.label} />;
     case 'hero': return <Hero clip={v.clip} />; // make-short swaps in the fallback when the clip is missing
   }
 }
