@@ -54,3 +54,13 @@ export function impactState(localFrame: number, fps: number, durationFrames: num
   const shake = since > 0 && since < 8 ? 16 * (1 - since / 8) * Math.sin(since * 2.7) : 0;
   return { approach: t * t, flash, shake, contactFrame };
 }
+
+/** Stopwatch readout: as many decimals as the target time has, at least one (7 -> "7.0", 4.44 -> "4.44"). */
+export function clockDigits(elapsed: number, seconds: number): string {
+  return elapsed.toFixed(Math.max(1, decimalsOf(seconds)));
+}
+
+/** Counter readout: explicit decimals win (5.10 is stored as 5.1 in JSON), else the decimals of the target. */
+export function counterText(current: number, value: number, decimals?: number): string {
+  return current.toFixed(decimals ?? decimalsOf(value));
+}

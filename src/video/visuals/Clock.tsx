@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stage, Label, C, CX } from './parts';
 import { buildIn } from './wire';
-import { clockState } from './timers';
+import { clockState, clockDigits } from './timers';
 import { theme } from '../theme';
 import type { VisualProps } from './index';
 
@@ -16,7 +16,7 @@ export const Clock: React.FC<VisualProps & { seconds: number; label: string }> =
   const ticks = s.dialSeconds === 10 ? 50 : 60;
   const rad = (deg: number) => ((deg - 90) * Math.PI) / 180;
   const hand = rad(s.handDeg);
-  const digits = s.elapsed.toFixed(1);
+  const digits = clockDigits(s.elapsed, seconds);
   return (
     <Stage>
       <g opacity={ring}>

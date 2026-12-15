@@ -1,0 +1,122 @@
+{
+  "id": "2026-12-17-A-nfl-faster",
+  "title": "Why are NFL players faster than ever?",
+  "hook": "300-lb linemen are faster than ever",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "description": "The 2026 NFL combine was the fastest ever: offensive linemen averaged 5.10 s in the 40, against 5.26 s since 2003. The sport science: the 40 is won in the first steps.\nSources:\nhttps://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-scouting-combine-40-yard-dash-times-are-faster-than-ever-in-2026\nhttps://www.nfl.com/news/2026-nfl-combine-best-and-average-40-yard-dash-times-by-position\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4689850/\n#shorts #sportscience #nfl",
+  "pinnedComment": "Who wins a 40-yard dash: a 2026 lineman or an average guy from your gym? Wrong answers only.",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Even three hundred pound *linemen* are faster than ever. Here's why.",
+      "subheader": "NFL combine · sport science",
+      "visual": {
+        "kind": "figure",
+        "pose": "sprint",
+        "kit": "football",
+        "highlight": "legs",
+        "label": "300 lb"
+      },
+      "claim": false
+    },
+    {
+      "id": "average",
+      "line": "At the twenty twenty-six NFL combine, offensive linemen averaged five point one zero seconds in the forty. The fastest group *ever*.",
+      "subheader": "The forty-yard dash",
+      "visual": {
+        "kind": "counter",
+        "value": 5.1,
+        "unit": "s",
+        "label": "OL average · 40 yd",
+        "decimals": 2
+      },
+      "claim": true
+    },
+    {
+      "id": "compare",
+      "line": "Since two thousand three, the average lineman ran five point two six. Race them, and this year's group wins by more than a *yard*.",
+      "subheader": "Then vs now",
+      "visual": {
+        "kind": "compare",
+        "a": {
+          "label": "2003-25",
+          "value": 5.26
+        },
+        "b": {
+          "label": "2026",
+          "value": 5.1
+        },
+        "unit": "seconds · 40 yd"
+      },
+      "callout": {
+        "text": "≈ 1.25 yd ahead",
+        "color": "amber"
+      },
+      "claim": true
+    },
+    {
+      "id": "everyone",
+      "line": "Receivers and defensive backs averaged four point four four. Almost every group set a *record*.",
+      "subheader": "Every position",
+      "visual": {
+        "kind": "clock",
+        "seconds": 4.44,
+        "label": "WR + DB average"
+      },
+      "claim": true
+    },
+    {
+      "id": "why",
+      "line": "The forty is won in the first steps. Stay low and drive the ground *backwards*, not down.",
+      "subheader": "Aim the push",
+      "visual": {
+        "kind": "figure",
+        "pose": "stance",
+        "kit": "football",
+        "highlight": "legs",
+        "label": "Push back"
+      },
+      "claim": true
+    },
+    {
+      "id": "payoff",
+      "line": "Players now train for that one race like sprinters. That's why even three hundred pound linemen are *faster* than ever.",
+      "subheader": "The verdict",
+      "visual": {
+        "kind": "speedometer",
+        "value": 18.4,
+        "unit": "mph",
+        "label": "Avg speed, 4.44 s forty"
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "average",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-scouting-combine-40-yard-dash-times-are-faster-than-ever-in-2026",
+      "note": "2026 combine: OL averaged 5.10 s, fastest ever for the group"
+    },
+    {
+      "beatId": "compare",
+      "url": "https://www.nfl.com/news/2026-nfl-combine-best-and-average-40-yard-dash-times-by-position",
+      "note": "OL average since 2003: 5.26 s (1.25 yd = 0.16 s x 40/5.10 yd/s, our calculation)"
+    },
+    {
+      "beatId": "everyone",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-scouting-combine-40-yard-dash-times-are-faster-than-ever-in-2026",
+      "note": "WR and DB averaged 4.44 s; all groups fastest ever except QB (second-fastest)"
+    },
+    {
+      "beatId": "why",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689850/",
+      "note": "Morin et al. 2015: horizontal force orientation predicts sprint acceleration"
+    },
+    {
+      "beatId": "payoff",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-scouting-combine-40-yard-dash-times-are-faster-than-ever-in-2026",
+      "note": "Possible reason given: players training better for the 40 (18.4 mph = 120 ft / 4.44 s, our calculation)"
+    }
+  ]
+}

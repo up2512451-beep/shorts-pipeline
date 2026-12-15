@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-17-B-creatine-myth",
+  "title": "Is creatine a steroid?",
+  "hook": "Creatine is a steroid, right?",
+  "heroShot": false,
+  "ctaVariant": "end",
+  "description": "Gym myth busted. Steroids are drugs built like testosterone. Creatine is made in your body from two amino acids, and about 95% of it sits in your muscles, refuelling fast energy.\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/\nhttps://www.chm.bris.ac.uk/motm/creatine/creatineh.htm\nhttps://en.wikipedia.org/wiki/Anabolic_steroid\n#shorts #sportscience #creatine",
+  "pinnedComment": "Be honest: did you think creatine was a steroid? Yes or no?",
+  "beats": [
+    { "id": "hook", "line": "Creatine is a *steroid*, right? It's the biggest gym myth. Let's check the sport science.", "subheader": "Myth busted · sport science", "visual": { "kind": "figure", "pose": "jump", "highlight": "arms", "label": "Gym myth" }, "claim": false },
+    { "id": "what", "line": "Steroids are drugs built like testosterone, a hormone. Creatine is built from two plain *amino acids*, arginine and glycine.", "subheader": "What it's made of", "visual": { "kind": "counter", "value": 2, "unit": "amino acids", "label": "Arginine + glycine" }, "claim": true },
+    { "id": "source", "line": "Your liver and kidneys make about a gram a day. A pound of beef or salmon has one to two *grams* more.", "subheader": "You already have it", "visual": { "kind": "compare", "a": { "label": "Body / day", "value": 1 }, "b": { "label": "1 lb beef", "value": 1.5 }, "unit": "grams of creatine" }, "claim": true },
+    { "id": "muscle", "line": "About ninety-five percent ends up in your *muscles*. There it refuels ATP, your fastest energy, during sprints and heavy lifts.", "subheader": "Where it goes", "visual": { "kind": "muscle", "label": "95% stored here" }, "callout": { "text": "PCr → ATP", "color": "amber" }, "claim": true },
+    { "id": "banned", "line": "No hormone, no testosterone. And no sports organization bans it. So no, creatine is not a *steroid*.", "subheader": "The verdict", "visual": { "kind": "counter", "value": 0, "unit": "bans", "label": "Sports organizations" }, "claim": true },
+    { "id": "payoff", "line": "So next time someone at the gym says creatine is a *steroid*...", "subheader": "Myth busted", "visual": { "kind": "figure", "pose": "stand", "highlight": "arms", "label": "Myth busted" }, "claim": false }
+  ],
+  "sources": [
+    { "beatId": "what", "url": "https://en.wikipedia.org/wiki/Anabolic_steroid", "note": "Anabolic steroids: drugs structurally related to testosterone" },
+    { "beatId": "what", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/", "note": "ISSN position stand (Kreider et al. 2017): creatine is made from arginine and glycine" },
+    { "beatId": "source", "url": "https://www.chm.bris.ac.uk/motm/creatine/creatineh.htm", "note": "University of Bristol: liver, pancreas and kidneys make about 1 g a day" },
+    { "beatId": "source", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/", "note": "A pound of uncooked beef and salmon provides about 1-2 g" },
+    { "beatId": "muscle", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/", "note": "~95% of creatine in skeletal muscle; PCr resynthesises ATP in maximal efforts" },
+    { "beatId": "banned", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/", "note": "Its use is not banned by any sport organization" }
+  ]
+}

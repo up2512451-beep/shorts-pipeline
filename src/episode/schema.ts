@@ -17,7 +17,7 @@ const base = {
     unit: z.string(),
   }),
   clock: z.object({ kind: z.literal('clock'), seconds: z.number().positive(), label: z.string() }),
-  counter: z.object({ kind: z.literal('counter'), value: z.number(), unit: z.string(), label: z.string() }),
+  counter: z.object({ kind: z.literal('counter'), value: z.number(), unit: z.string(), label: z.string(), decimals: z.number().int().min(0).max(3).optional() }),
   figure: z.object({ kind: z.literal('figure'), pose: z.enum(POSES), highlight: z.enum(PARTS).optional(), focus: z.boolean().optional(), kit: z.enum(KITS).optional(), label: z.string() }),
   speedometer: z.object({ kind: z.literal('speedometer'), value: z.number().positive(), unit: z.string(), label: z.string(), max: z.number().positive().optional() }),
   impact: z.object({ kind: z.literal('impact'), label: z.string(), value: z.number().positive().optional(), unit: z.string().optional(), kit: z.enum(KITS).optional() }),

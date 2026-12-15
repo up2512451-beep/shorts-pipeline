@@ -204,5 +204,23 @@
     "heroShot": false,
     "status": "new",
     "pillar": "human-limits"
+  },
+  {
+    "id": "t021",
+    "title": "Why are NFL players faster than ever?",
+    "pillar": "why-athletes",
+    "format": "why",
+    "status": "rendered",
+    "episode": "2026-12-17-A-nfl-faster",
+    "source": "us-topic-bank #2"
+  },
+  {
+    "id": "t022",
+    "title": "Is creatine a steroid?",
+    "pillar": "myths-busted",
+    "format": "myth",
+    "status": "rendered",
+    "episode": "2026-12-17-B-creatine-myth",
+    "source": "us-topic-bank #15"
   }
 ]

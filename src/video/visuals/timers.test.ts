@@ -89,3 +89,19 @@ describe('impactState', () => {
     expect(impactState(0, 30, 600).contactFrame).toBeLessThanOrEqual(36);
   });
 });
+
+import { clockDigits, counterText } from './timers';
+describe('clockDigits', () => {
+  it('shows as many decimals as the target needs (at least one)', () => {
+    expect(clockDigits(4.44, 4.44)).toBe('4.44');
+    expect(clockDigits(2.1, 4.44)).toBe('2.10');
+    expect(clockDigits(7, 7)).toBe('7.0');
+  });
+});
+describe('counterText', () => {
+  it('honours explicit decimals so 5.10 stays 5.10', () => {
+    expect(counterText(5.1, 5.1, 2)).toBe('5.10');
+    expect(counterText(4.21, 4.21)).toBe('4.21');
+    expect(counterText(1600, 1600)).toBe('1600');
+  });
+});
