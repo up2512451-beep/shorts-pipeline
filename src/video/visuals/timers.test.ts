@@ -52,3 +52,40 @@ describe('schema', () => {
     expect(VisualSchema.safeParse({ kind: 'clock', seconds: 0, label: 'x' }).success).toBe(false);
   });
 });
+
+import { niceMax, gaugeFraction, impactState } from './timers';
+
+describe('niceMax', () => {
+  it('picks a round dial maximum with headroom', () => {
+    expect(niceMax(23.24)).toBe(30);
+    expect(niceMax(9)).toBe(10);
+    expect(niceMax(95)).toBe(120);
+  });
+});
+
+describe('gaugeFraction', () => {
+  it('starts at 0, overshoots a little, then settles exactly on the value', () => {
+    expect(gaugeFraction(0, 30, 0.5)).toBe(0);
+    const peak = Math.max(...Array.from({ length: 60 }, (_, f) => gaugeFraction(f, 30, 0.5)));
+    expect(peak).toBeGreaterThan(0.5);
+    expect(peak).toBeLessThan(0.56);
+    expect(gaugeFraction(90, 30, 0.5)).toBe(0.5);
+  });
+});
+
+describe('impactState', () => {
+  it('closes the gap, stops dead at contact and flashes once', () => {
+    const before = impactState(10, 30, 240), at = impactState(before.contactFrame, 30, 240);
+    expect(before.flash).toBe(0);
+    expect(before.shake).toBe(0);
+    expect(at.approach).toBe(1);
+    expect(at.flash).toBe(1);
+    const later = impactState(at.contactFrame + 12, 30, 240);
+    expect(later.approach).toBe(1);
+    expect(later.flash).toBe(0);
+    expect(later.shake).toBe(0);
+  });
+  it('makes contact within the first 1.2 s', () => {
+    expect(impactState(0, 30, 600).contactFrame).toBeLessThanOrEqual(36);
+  });
+});

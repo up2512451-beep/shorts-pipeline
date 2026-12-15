@@ -64,3 +64,12 @@ export function chapterLayout(i: number): { side: 'left' | 'right'; zoom: number
   ];
   return presets[i % presets.length];
 }
+
+/** Frames the chapter card covers before the visual underneath is clearly visible. */
+export const CARD_HOLD_FRAMES = 65;
+
+/** The clock a beat's visual animates on: chapter-opening beats wait for the chapter card to clear. */
+export function visualClock(local: number, duration: number, opensChapter: boolean): { frame: number; duration: number } {
+  if (!opensChapter) return { frame: local, duration };
+  return { frame: Math.max(0, local - CARD_HOLD_FRAMES), duration: Math.max(1, duration - CARD_HOLD_FRAMES) };
+}

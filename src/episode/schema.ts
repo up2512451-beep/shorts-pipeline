@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { POSES, PARTS } from '../video/visuals/figure';
 
 export const ColorSchema = z.enum(['ice', 'amber']);
 export type Color = z.infer<typeof ColorSchema>;
@@ -17,9 +18,12 @@ const base = {
   }),
   clock: z.object({ kind: z.literal('clock'), seconds: z.number().positive(), label: z.string() }),
   counter: z.object({ kind: z.literal('counter'), value: z.number(), unit: z.string(), label: z.string() }),
+  figure: z.object({ kind: z.literal('figure'), pose: z.enum(POSES), highlight: z.enum(PARTS).optional(), focus: z.boolean().optional(), label: z.string() }),
+  speedometer: z.object({ kind: z.literal('speedometer'), value: z.number().positive(), unit: z.string(), label: z.string(), max: z.number().positive().optional() }),
+  impact: z.object({ kind: z.literal('impact'), label: z.string(), value: z.number().positive().optional(), unit: z.string().optional() }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;

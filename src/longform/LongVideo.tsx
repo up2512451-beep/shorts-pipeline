@@ -7,7 +7,7 @@ import { Captions } from '../video/Captions';
 import { beatOpacity, FADE_FRAMES } from '../timing/transition';
 import type { Aligned } from '../timing/align';
 import type { BeatFrame } from '../timing/beats';
-import { chapterLayout, type LongEpisode, type ChapterStart } from './long';
+import { chapterLayout, visualClock, type LongEpisode, type ChapterStart } from './long';
 
 export const LONG = { width: 1920, height: 1080 } as const;
 export interface LongProps extends Record<string, unknown> {
@@ -35,6 +35,7 @@ export const LongVideo: React.FC<LongProps> = ({ episode, chapterStarts, beats, 
         const beat = allBeats.find((b) => b.id === bf.beatId)!;
         const ch = chapterOf(bf.beatId), lay = chapterLayout(ch);
         const local = frame - bf.from;
+        const vc = visualClock(local, bf.duration, chapterStarts.slice(1).some((c) => c.beatId === bf.beatId));
         const vx = lay.side === 'right' ? 860 : 60;
         const tx = lay.side === 'right' ? 120 : 1180;
         const zoom = lay.zoom * (1 + lay.drift * Math.min(1, local / Math.max(bf.duration, 1)));
@@ -43,7 +44,7 @@ export const LongVideo: React.FC<LongProps> = ({ episode, chapterStarts, beats, 
             <div style={{ position: 'absolute', inset: 0, opacity: beatOpacity(local, bf.duration, i === 0) }}>
               <div style={{ position: 'absolute', left: vx, top: 40, width: 1000, height: 963, transform: `scale(${zoom})`, transformOrigin: 'center' }}>
                 <div style={{ width: 1080, height: 1040, transform: 'scale(0.926)', transformOrigin: 'top left', position: 'relative' }}>
-                  {renderVisual(beat.visual, local, bf.duration, beat.visual.kind === 'title' ? episode.hook : beat.line)}
+                  {renderVisual(beat.visual, vc.frame, vc.duration, beat.visual.kind === 'title' ? episode.hook : beat.line)}
                 </div>
               </div>
               <div style={{ position: 'absolute', left: tx, top: 180, width: 620, fontFamily: theme.font.sans }}>

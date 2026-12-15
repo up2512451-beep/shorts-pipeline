@@ -7,7 +7,7 @@
  {
   "word": "seconds",
   "start": 0.4,
-  "end": 0.96
+  "end": 1.0
  },
  {
   "word": "that's",
@@ -35,9 +35,9 @@
   "end": 2.2
  },
  {
-  "word": "enn",
+  "word": "n",
   "start": 2.32,
-  "end": 2.6
+  "end": 2.48
  },
  {
   "word": "fell",
@@ -76,8 +76,8 @@
  },
  {
   "word": "the",
-  "start": 5.16,
-  "end": 5.28
+  "start": 5.2,
+  "end": 5.32
  },
  {
   "word": "size",
@@ -116,8 +116,8 @@
  },
  {
   "word": "and",
-  "start": 8.16,
-  "end": 8.28
+  "start": 8.2,
+  "end": 8.32
  },
  {
   "word": "get",
@@ -181,8 +181,8 @@
  },
  {
   "word": "how",
-  "start": 12.76,
-  "end": 12.88
+  "start": 12.8,
+  "end": 12.92
  },
  {
   "word": "they",
@@ -206,8 +206,8 @@
  },
  {
   "word": "how",
-  "start": 14.2,
-  "end": 14.32
+  "start": 14.24,
+  "end": 14.36
  },
  {
   "word": "hard",
@@ -221,7 +221,7 @@
  },
  {
   "word": "hit",
-  "start": 15.04,
+  "start": 15.08,
   "end": 15.32
  },
  {
@@ -257,7 +257,7 @@
  {
   "word": "start",
   "start": 18.28,
-  "end": 18.72
+  "end": 18.76
  },
  {
   "word": "with",
@@ -286,7 +286,7 @@
  },
  {
   "word": "thousand",
-  "start": 20.32,
+  "start": 20.36,
   "end": 20.72
  },
  {
@@ -356,7 +356,7 @@
  },
  {
   "word": "four",
-  "start": 25.12,
+  "start": 25.16,
   "end": 25.32
  },
  {
@@ -376,7 +376,7 @@
  },
  {
   "word": "seconds",
-  "start": 26.2,
+  "start": 26.24,
   "end": 26.8
  },
  {
@@ -405,283 +405,623 @@
   "end": 28.72
  },
  {
+  "word": "in",
+  "start": 29.6,
+  "end": 29.72
+ },
+ {
+  "word": "real",
+  "start": 30.04,
+  "end": 30.36
+ },
+ {
+  "word": "games",
+  "start": 30.4,
+  "end": 30.84
+ },
+ {
   "word": "the",
-  "start": 29.48,
-  "end": 29.6
+  "start": 30.88,
+  "end": 31.0
  },
  {
-  "word": "secret",
-  "start": 30.0,
-  "end": 30.52
+  "word": "fastest",
+  "start": 31.08,
+  "end": 31.48
  },
  {
-  "word": "is",
-  "start": 30.56,
-  "end": 30.68
+  "word": "speed",
+  "start": 31.56,
+  "end": 31.84
  },
  {
-  "word": "the",
-  "start": 30.76,
-  "end": 30.88
+  "word": "tract",
+  "start": 31.88,
+  "end": 32.24
  },
  {
-  "word": "first",
-  "start": 30.92,
-  "end": 31.04
+  "word": "since",
+  "start": 32.24,
+  "end": 32.36
  },
  {
-  "word": "few",
-  "start": 31.2,
-  "end": 31.52
+  "word": "two",
+  "start": 32.48,
+  "end": 32.6
  },
  {
-  "word": "steps",
-  "start": 31.52,
-  "end": 32.0
- },
- {
-  "word": "leaning",
-  "start": 32.32,
-  "end": 32.76
- },
- {
-  "word": "forward",
+  "word": "thousand",
   "start": 32.76,
-  "end": 33.08
- },
- {
-  "word": "aims",
-  "start": 33.16,
-  "end": 33.48
- },
- {
-  "word": "the",
-  "start": 33.48,
-  "end": 33.6
- },
- {
-  "word": "push",
-  "start": 33.64,
-  "end": 33.88
- },
- {
-  "word": "behind",
-  "start": 33.92,
-  "end": 34.28
- },
- {
-  "word": "you",
-  "start": 34.36,
-  "end": 34.48
+  "end": 33.12
  },
  {
   "word": "and",
-  "start": 34.6,
-  "end": 34.72
+  "start": 33.16,
+  "end": 33.28
  },
  {
-  "word": "the",
-  "start": 34.8,
-  "end": 34.92
+  "word": "sixteen",
+  "start": 33.36,
+  "end": 33.88
  },
  {
-  "word": "direction",
-  "start": 34.96,
-  "end": 35.48
+  "word": "is",
+  "start": 34.0,
+  "end": 34.12
  },
  {
-  "word": "of",
-  "start": 35.52,
-  "end": 35.6
+  "word": "tyry",
+  "start": 34.24,
+  "end": 34.52
  },
  {
-  "word": "that",
+  "word": "kills",
+  "start": 34.64,
+  "end": 35.08
+ },
+ {
+  "word": "twenty",
+  "start": 35.2,
+  "end": 35.56
+ },
+ {
+  "word": "three",
   "start": 35.6,
   "end": 35.72
  },
  {
-  "word": "push",
-  "start": 35.84,
-  "end": 36.12
+  "word": "point",
+  "start": 35.88,
+  "end": 36.0
  },
  {
-  "word": "predicts",
+  "word": "two",
   "start": 36.16,
-  "end": 36.64
+  "end": 36.28
  },
  {
-  "word": "acceleration",
+  "word": "four",
+  "start": 36.4,
+  "end": 36.56
+ },
+ {
+  "word": "miles",
   "start": 36.64,
-  "end": 37.24
+  "end": 36.96
  },
  {
-  "word": "better",
-  "start": 37.44,
-  "end": 37.56
+  "word": "per",
+  "start": 36.96,
+  "end": 37.08
  },
  {
-  "word": "than",
-  "start": 37.72,
-  "end": 37.84
+  "word": "hour",
+  "start": 37.2,
+  "end": 37.44
  },
  {
-  "word": "raw",
+  "word": "on",
+  "start": 37.6,
+  "end": 37.72
+ },
+ {
+  "word": "a",
+  "start": 37.76,
+  "end": 37.88
+ },
+ {
+  "word": "kick",
   "start": 37.92,
   "end": 38.16
  },
  {
-  "word": "strength",
-  "start": 38.24,
-  "end": 38.68
- },
- {
-  "word": "but",
-  "start": 39.24,
-  "end": 39.36
- },
- {
-  "word": "there's",
-  "start": 39.76,
-  "end": 40.2
- },
- {
-  "word": "a",
-  "start": 40.2,
-  "end": 40.32
- },
- {
-  "word": "ceiling",
-  "start": 40.36,
-  "end": 40.84
- },
- {
-  "word": "at",
-  "start": 41.12,
-  "end": 41.24
- },
- {
-  "word": "top",
-  "start": 41.36,
-  "end": 41.64
- },
- {
-  "word": "speed",
-  "start": 41.76,
-  "end": 42.08
- },
- {
-  "word": "each",
-  "start": 42.16,
-  "end": 42.28
- },
- {
-  "word": "foot",
-  "start": 42.44,
-  "end": 42.68
- },
- {
-  "word": "touches",
-  "start": 42.76,
-  "end": 43.2
+  "word": "return",
+  "start": 38.28,
+  "end": 38.4
  },
  {
   "word": "the",
-  "start": 43.2,
-  "end": 43.32
+  "start": 39.36,
+  "end": 39.48
  },
  {
-  "word": "turf",
-  "start": 43.32,
-  "end": 43.6
+  "word": "secret",
+  "start": 39.92,
+  "end": 40.44
  },
  {
-  "word": "for",
-  "start": 43.64,
-  "end": 43.76
+  "word": "is",
+  "start": 40.52,
+  "end": 40.64
  },
  {
-  "word": "less",
-  "start": 43.8,
-  "end": 43.96
+  "word": "the",
+  "start": 40.68,
+  "end": 40.8
  },
  {
-  "word": "than",
-  "start": 44.0,
-  "end": 44.12
+  "word": "first",
+  "start": 40.84,
+  "end": 40.96
  },
  {
-  "word": "a",
-  "start": 44.16,
-  "end": 44.28
+  "word": "few",
+  "start": 41.16,
+  "end": 41.44
  },
  {
-  "word": "tenth",
+  "word": "steps",
+  "start": 41.48,
+  "end": 41.92
+ },
+ {
+  "word": "leaning",
+  "start": 42.24,
+  "end": 42.68
+ },
+ {
+  "word": "forward",
+  "start": 42.68,
+  "end": 43.0
+ },
+ {
+  "word": "aims",
+  "start": 43.12,
+  "end": 43.4
+ },
+ {
+  "word": "the",
+  "start": 43.4,
+  "end": 43.52
+ },
+ {
+  "word": "push",
+  "start": 43.56,
+  "end": 43.8
+ },
+ {
+  "word": "behind",
+  "start": 43.84,
+  "end": 44.2
+ },
+ {
+  "word": "you",
   "start": 44.28,
-  "end": 44.56
+  "end": 44.4
  },
  {
-  "word": "of",
+  "word": "and",
   "start": 44.56,
   "end": 44.68
  },
  {
-  "word": "a",
+  "word": "the",
   "start": 44.72,
   "end": 44.84
  },
  {
-  "word": "second",
-  "start": 44.84,
-  "end": 45.24
+  "word": "direction",
+  "start": 44.92,
+  "end": 45.4
  },
  {
-  "word": "and",
-  "start": 45.36,
-  "end": 45.48
- },
- {
-  "word": "muscles",
-  "start": 45.6,
-  "end": 46.04
- },
- {
-  "word": "can",
-  "start": 46.08,
-  "end": 46.2
- },
- {
-  "word": "only",
-  "start": 46.24,
-  "end": 46.36
- },
- {
-  "word": "push",
-  "start": 46.48,
-  "end": 46.72
- },
- {
-  "word": "so",
-  "start": 46.76,
-  "end": 46.88
- },
- {
-  "word": "much",
-  "start": 46.92,
-  "end": 47.04
- },
- {
-  "word": "in",
-  "start": 47.16,
-  "end": 47.28
+  "word": "of",
+  "start": 45.44,
+  "end": 45.52
  },
  {
   "word": "that",
-  "start": 47.32,
-  "end": 47.44
+  "start": 45.52,
+  "end": 45.64
+ },
+ {
+  "word": "push",
+  "start": 45.76,
+  "end": 46.04
+ },
+ {
+  "word": "predicts",
+  "start": 46.12,
+  "end": 46.56
+ },
+ {
+  "word": "acceleration",
+  "start": 46.56,
+  "end": 47.2
+ },
+ {
+  "word": "better",
+  "start": 47.36,
+  "end": 47.48
+ },
+ {
+  "word": "than",
+  "start": 47.68,
+  "end": 47.8
+ },
+ {
+  "word": "raw",
+  "start": 47.84,
+  "end": 48.12
+ },
+ {
+  "word": "strength",
+  "start": 48.16,
+  "end": 48.6
+ },
+ {
+  "word": "but",
+  "start": 49.2,
+  "end": 49.32
+ },
+ {
+  "word": "there's",
+  "start": 49.68,
+  "end": 50.12
+ },
+ {
+  "word": "a",
+  "start": 50.12,
+  "end": 50.24
+ },
+ {
+  "word": "ceiling",
+  "start": 50.28,
+  "end": 50.76
+ },
+ {
+  "word": "at",
+  "start": 51.04,
+  "end": 51.16
+ },
+ {
+  "word": "top",
+  "start": 51.32,
+  "end": 51.6
+ },
+ {
+  "word": "speed",
+  "start": 51.68,
+  "end": 52.04
+ },
+ {
+  "word": "each",
+  "start": 52.08,
+  "end": 52.2
+ },
+ {
+  "word": "foot",
+  "start": 52.36,
+  "end": 52.64
+ },
+ {
+  "word": "touches",
+  "start": 52.68,
+  "end": 53.12
+ },
+ {
+  "word": "the",
+  "start": 53.12,
+  "end": 53.24
+ },
+ {
+  "word": "turf",
+  "start": 53.28,
+  "end": 53.52
+ },
+ {
+  "word": "for",
+  "start": 53.56,
+  "end": 53.68
+ },
+ {
+  "word": "less",
+  "start": 53.72,
+  "end": 53.88
+ },
+ {
+  "word": "than",
+  "start": 53.96,
+  "end": 54.08
+ },
+ {
+  "word": "a",
+  "start": 54.08,
+  "end": 54.2
+ },
+ {
+  "word": "tenth",
+  "start": 54.2,
+  "end": 54.52
+ },
+ {
+  "word": "of",
+  "start": 54.52,
+  "end": 54.64
+ },
+ {
+  "word": "a",
+  "start": 54.64,
+  "end": 54.76
+ },
+ {
+  "word": "second",
+  "start": 54.76,
+  "end": 55.16
+ },
+ {
+  "word": "and",
+  "start": 55.28,
+  "end": 55.4
+ },
+ {
+  "word": "muscles",
+  "start": 55.52,
+  "end": 56.0
+ },
+ {
+  "word": "can",
+  "start": 56.0,
+  "end": 56.12
+ },
+ {
+  "word": "only",
+  "start": 56.16,
+  "end": 56.28
+ },
+ {
+  "word": "push",
+  "start": 56.4,
+  "end": 56.64
+ },
+ {
+  "word": "so",
+  "start": 56.68,
+  "end": 56.8
+ },
+ {
+  "word": "much",
+  "start": 56.88,
+  "end": 57.0
+ },
+ {
+  "word": "in",
+  "start": 57.08,
+  "end": 57.2
+ },
+ {
+  "word": "that",
+  "start": 57.24,
+  "end": 57.36
  },
  {
   "word": "window",
-  "start": 47.52,
-  "end": 47.96
+  "start": 57.44,
+  "end": 57.88
+ },
+ {
+  "word": "now",
+  "start": 58.76,
+  "end": 58.88
+ },
+ {
+  "word": "the",
+  "start": 59.2,
+  "end": 59.32
+ },
+ {
+  "word": "hits",
+  "start": 59.48,
+  "end": 59.92
+ },
+ {
+  "word": "when",
+  "start": 60.0,
+  "end": 60.12
+ },
+ {
+  "word": "a",
+  "start": 60.2,
+  "end": 60.32
+ },
+ {
+  "word": "three",
+  "start": 60.36,
+  "end": 60.48
+ },
+ {
+  "word": "hundred",
+  "start": 60.56,
+  "end": 60.68
+ },
+ {
+  "word": "thirty",
+  "start": 60.88,
+  "end": 61.2
+ },
+ {
+  "word": "five",
+  "start": 61.28,
+  "end": 61.52
+ },
+ {
+  "word": "pound",
+  "start": 61.6,
+  "end": 61.84
+ },
+ {
+  "word": "lineman",
+  "start": 61.88,
+  "end": 62.28
+ },
+ {
+  "word": "sacks",
+  "start": 62.4,
+  "end": 62.76
+ },
+ {
+  "word": "a",
+  "start": 62.76,
+  "end": 62.88
+ },
+ {
+  "word": "quarter",
+  "start": 62.88,
+  "end": 63.16
+ },
+ {
+  "word": "back",
+  "start": 63.2,
+  "end": 63.32
+ },
+ {
+  "word": "a",
+  "start": 63.64,
+  "end": 63.76
+ },
+ {
+  "word": "simple",
+  "start": 63.84,
+  "end": 64.24
+ },
+ {
+  "word": "newton's",
+  "start": 64.32,
+  "end": 64.8
+ },
+ {
+  "word": "law",
+  "start": 64.8,
+  "end": 65.0
+ },
+ {
+  "word": "estimate",
+  "start": 65.04,
+  "end": 65.48
+ },
+ {
+  "word": "puts",
+  "start": 65.52,
+  "end": 65.84
+ },
+ {
+  "word": "the",
+  "start": 65.84,
+  "end": 65.96
+ },
+ {
+  "word": "force",
+  "start": 65.96,
+  "end": 66.24
+ },
+ {
+  "word": "near",
+  "start": 66.28,
+  "end": 66.52
+ },
+ {
+  "word": "seventeen",
+  "start": 66.56,
+  "end": 67.04
+ },
+ {
+  "word": "hundred",
+  "start": 67.12,
+  "end": 67.24
+ },
+ {
+  "word": "pounds",
+  "start": 67.48,
+  "end": 68.0
+ },
+ {
+  "word": "brace",
+  "start": 68.88,
+  "end": 69.28
+ },
+ {
+  "word": "for",
+  "start": 69.4,
+  "end": 69.52
+ },
+ {
+  "word": "it",
+  "start": 69.6,
+  "end": 69.72
+ },
+ {
+  "word": "and",
+  "start": 69.76,
+  "end": 69.88
+ },
+ {
+  "word": "that",
+  "start": 69.96,
+  "end": 70.08
+ },
+ {
+  "word": "load",
+  "start": 70.12,
+  "end": 70.44
+ },
+ {
+  "word": "runs",
+  "start": 70.48,
+  "end": 70.84
+ },
+ {
+  "word": "straight",
+  "start": 70.84,
+  "end": 71.16
+ },
+ {
+  "word": "through",
+  "start": 71.24,
+  "end": 71.36
+ },
+ {
+  "word": "the",
+  "start": 71.4,
+  "end": 71.52
+ },
+ {
+  "word": "shoulders",
+  "start": 71.56,
+  "end": 72.0
+ },
+ {
+  "word": "and",
+  "start": 72.2,
+  "end": 72.32
+ },
+ {
+  "word": "the",
+  "start": 72.4,
+  "end": 72.52
+ },
+ {
+  "word": "neck",
+  "start": 72.56,
+  "end": 72.92
  }
 ]

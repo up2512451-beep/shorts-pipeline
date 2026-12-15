@@ -27,3 +27,30 @@ export function decimalsOf(v: number): number {
   const i = s.indexOf('.');
   return i < 0 ? 0 : s.length - i - 1;
 }
+
+/** A round dial maximum with at least 10% headroom above the value. */
+export function niceMax(value: number): number {
+  const steps = [10, 20, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500, 1000];
+  return steps.find((m) => m >= value * 1.1) ?? Math.ceil((value * 1.1) / 1000) * 1000;
+}
+
+/** Needle position (0-1 of the dial): swings up over 0.8 s with a small overshoot, then rests on `target`. */
+export function gaugeFraction(localFrame: number, fps: number, target: number, seconds = 0.8): number {
+  const t = Math.min(1, Math.max(0, localFrame / (fps * seconds)));
+  if (t <= 0) return 0;
+  if (t >= 1) return target;
+  const c1 = 1.2, c3 = c1 + 1;
+  return target * (1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2));
+}
+
+export interface ImpactState { approach: number; flash: number; shake: number; contactFrame: number }
+
+/** Two bodies speed up into each other, stop dead at contact, then a flash and a short shake. */
+export function impactState(localFrame: number, fps: number, durationFrames: number): ImpactState {
+  const contactFrame = Math.max(8, Math.min(Math.round(1.2 * fps), Math.round(0.35 * durationFrames)));
+  const t = Math.min(1, Math.max(0, localFrame / contactFrame));
+  const since = localFrame - contactFrame;
+  const flash = since >= 0 && since < 12 ? 1 - since / 12 : 0;
+  const shake = since > 0 && since < 8 ? 16 * (1 - since / 8) * Math.sin(since * 2.7) : 0;
+  return { approach: t * t, flash, shake, contactFrame };
+}

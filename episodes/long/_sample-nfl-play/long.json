@@ -19,6 +19,16 @@
       "beatId": "speed-limit",
       "url": "https://www.sciencedaily.com/releases/2010/01/100122102843.htm",
       "note": "Weyand et al. 2010: foot contact under 0.1 s at top speed limits speed"
+    },
+    {
+      "beatId": "speed-top",
+      "url": "https://www.foxsports.com/stories/nfl/who-10-fastest-players-nfl-next-gen-stats-era",
+      "note": "Next Gen Stats: Tyreek Hill 23.24 mph on a 2016 kick return, fastest tracked"
+    },
+    {
+      "beatId": "hit-sack",
+      "url": "https://www.wgbh.org/news/2013-02-04/are-nfl-football-hits-getting-harder-and-more-dangerous",
+      "note": "NPR estimate: ~1,700 lb of force for a Haloti Ngata (335 lb) sack"
     }
   ],
   "chapters": [
@@ -63,14 +73,26 @@
           "claim": true
         },
         {
+          "id": "speed-top",
+          "line": "In real games, the fastest speed tracked since 2016 is Tyreek Hill's twenty-three point two four miles per hour, on a kick return.",
+          "subheader": "Game speed",
+          "visual": {
+            "kind": "speedometer",
+            "value": 23.24,
+            "unit": "mph",
+            "label": "Tyreek Hill, 2016"
+          },
+          "claim": true
+        },
+        {
           "id": "speed-push",
           "line": "The secret is the first few steps. Leaning forward aims the push behind you, and the direction of that push predicts acceleration better than raw strength.",
           "subheader": "Aim the push",
           "visual": {
-            "kind": "force",
-            "label": "Horizontal force",
-            "magnitude": 1,
-            "angleDeg": 0
+            "kind": "figure",
+            "pose": "sprint",
+            "highlight": "legs",
+            "label": "Push back"
           },
           "claim": true
         },
@@ -110,6 +132,36 @@
             "color": "ice"
           },
           "claim": true
+        }
+      ]
+    },
+    {
+      "title": "Hits",
+      "beats": [
+        {
+          "id": "hit-sack",
+          "line": "Now the hits. When a three hundred thirty five pound lineman sacks a quarterback, a simple Newton's law estimate puts the force near seventeen hundred pounds.",
+          "subheader": "The sack",
+          "visual": {
+            "kind": "impact",
+            "label": "Lineman sack (estimate)",
+            "value": 1700,
+            "unit": "lb"
+          },
+          "claim": true
+        },
+        {
+          "id": "hit-neck",
+          "line": "Brace for it, and that load runs straight through the shoulders and the neck.",
+          "subheader": "Where it lands",
+          "visual": {
+            "kind": "figure",
+            "pose": "tackle",
+            "highlight": "neck",
+            "focus": true,
+            "label": "Neck"
+          },
+          "claim": false
         }
       ]
     }

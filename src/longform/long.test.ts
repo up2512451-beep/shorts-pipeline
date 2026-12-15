@@ -34,3 +34,14 @@ describe('long-form episodes', () => {
     expect(new Set([0, 1, 2, 3].map((i) => JSON.stringify(chapterLayout(i)))).size).toBe(4);
   });
 });
+
+import { visualClock, CARD_HOLD_FRAMES } from './long';
+describe('visualClock', () => {
+  it('leaves ordinary beats alone', () => {
+    expect(visualClock(40, 300, false)).toEqual({ frame: 40, duration: 300 });
+  });
+  it('holds a chapter-opening visual at frame 0 until the chapter card has gone', () => {
+    expect(visualClock(30, 300, true).frame).toBe(0);
+    expect(visualClock(CARD_HOLD_FRAMES + 12, 300, true)).toEqual({ frame: 12, duration: 300 - CARD_HOLD_FRAMES });
+  });
+});
