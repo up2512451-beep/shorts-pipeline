@@ -61,8 +61,9 @@ describe('schema', () => {
 });
 
 describe('checkDuration', () => {
-  it('allows longer Instagram-only Reels (up to 90 s) but keeps Shorts at 45 s', () => {
-    expect(checkDuration(50)).not.toBeNull();
+  it('allows longer Instagram-only Reels (up to 90 s) and caps Shorts at 61 s', () => {
+    expect(checkDuration(58)).toBeNull();
+    expect(checkDuration(63)).not.toBeNull();
     expect(checkDuration(50, 90)).toBeNull();
     expect(checkDuration(95, 90)).not.toBeNull();
   });

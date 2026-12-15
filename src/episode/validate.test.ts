@@ -16,8 +16,8 @@ describe('validateEpisode', () => {
     const e = fixture(); e.beats = e.beats.slice(0, 2);
     expect(validateEpisode(e).join(' ')).toMatch(/words/);
   });
-  it('rejects script over 120 words', () => {
-    const e = fixture(); e.beats[1].line += ' extra'.repeat(30);
+  it('rejects script over 160 words', () => {
+    const e = fixture(); e.beats[1].line += ' extra'.repeat(70);
     expect(validateEpisode(e).join(' ')).toMatch(/words/);
   });
   it('rejects claim beat with no source', () => {
@@ -36,8 +36,26 @@ describe('validateEpisode', () => {
 
 import { maxWordsFor } from './validate';
 describe('maxWordsFor', () => {
-  it('keeps Shorts at 120 words and lets Instagram-only Reels run to 200', () => {
-    expect(maxWordsFor('all')).toBe(120);
+  it('aims Shorts at 51-60 s (125-160 words) and lets Instagram-only Reels run to 200', () => {
+    expect(maxWordsFor('all')).toBe(160);
     expect(maxWordsFor('instagram')).toBe(200);
+  });
+});
+
+describe('text layers (research 2026-12-15: at most 2 on screen at once)', () => {
+  it('allows captions plus one extra text layer per beat', () => {
+    const e = fixture(); (e.beats[1] as any).headline = 'Short claim';
+    expect(validateEpisode(e).join(' ')).not.toMatch(/text layers/);
+  });
+  it('rejects a beat that adds headline and stat line on top of captions', () => {
+    const e = fixture(); Object.assign(e.beats[1] as any, { headline: 'Short claim', stat: { text: '1.5x BW', color: 'amber' } });
+    expect(validateEpisode(e).join(' ')).toMatch(/text layers/);
+  });
+});
+describe('legacyLayers', () => {
+  it('lets an episode made before the 2-layer rule keep its layout', () => {
+    const e = fixture(); Object.assign(e.beats[1] as any, { headline: 'Short claim', stat: { text: '1.5x BW', color: 'amber' } });
+    (e as any).legacyLayers = true;
+    expect(validateEpisode(e).join(' ')).not.toMatch(/text layers/);
   });
 });

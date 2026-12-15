@@ -18,7 +18,8 @@ describe('beatFrames', () => {
 });
 
 describe('checkDuration', () => {
-  it('rejects 52 s', () => expect(checkDuration(52)).toMatch(/52/));
+  it('rejects 64 s', () => expect(checkDuration(64)).toMatch(/64/));
+  it('accepts 55 s (the 51-60 s target)', () => expect(checkDuration(55)).toBeNull());
   it('rejects 25 s', () => expect(checkDuration(25)).not.toBeNull());
   it('accepts 40 s', () => expect(checkDuration(40)).toBeNull());
 });

@@ -158,5 +158,6 @@
       "url": "https://www.aafp.org/pubs/afp/issues/1999/1101/p2035.html",
       "note": "Pain often resolves in one to two minutes"
     }
-  ]
+  ],
+  "legacyLayers": true
 }

@@ -35,11 +35,11 @@ describe('makeShort', () => {
     expect(synth).not.toHaveBeenCalled();
     expect(render).not.toHaveBeenCalled();
   });
-  it('refuses a voice track longer than 45 s and renders nothing', async () => {
+  it('refuses a voice track longer than 61 s and renders nothing', async () => {
     const render = vi.fn();
-    const res = await makeShort(tmpEpisode(fixture()), { synth: fakeSynth(52), render });
+    const res = await makeShort(tmpEpisode(fixture()), { synth: fakeSynth(64), render });
     expect(res.ok).toBe(false);
-    expect(res.errors.join(' ')).toMatch(/52/);
+    expect(res.errors.join(' ')).toMatch(/64/);
     expect(render).not.toHaveBeenCalled();
   });
   it('renders a valid episode with timed props', async () => {

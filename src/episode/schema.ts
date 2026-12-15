@@ -58,5 +58,6 @@ export const EpisodeSchema = z.object({
   ctaVariant: z.enum(['end', 'mid']).default('end'),
   spine: z.array(z.string()).max(5).optional(), // visible progress chips (e.g. Step 1-3)
   platform: z.enum(['all', 'instagram']).default('all'), // instagram-only Reels may run up to 90 s // A/B test (Tim, 2026-12-15): end card vs mid-video follow prompt
+  legacyLayers: z.boolean().optional(), // made before the 2-text-layer rule (2026-12-15); keeps its approved layout
 });
 export type Episode = z.infer<typeof EpisodeSchema>;
