@@ -9,7 +9,7 @@ You are a scheduled batch run of Tim's sport science Shorts pipeline. Work in th
 ## Part A — scripts for the batch
 
 Do steps 2–5 once per slot in the batch (different topics, mixing formats), naming each folder `<post-date>-<slot>-<slug>`. A topic already `status: "rendered"` or `"scripted"` for a date in the batch fills that slot. Then step 6 once: post ALL scripts in one message as a numbered list by date and slot.
-0. First do runbook/REVIEW.md (every batch). On Sunday also do runbook/WEEKLY.md (radar) after it, then this batch.
+0. Read project memory /channel_private/engagement-playbook.md, /channel_private/retention-playbook.md and /channel_private/video-craft-playbook.md and apply them to scripts and any renderer change (future Shorts only; never re-edit made/queued ones). Then do runbook/REVIEW.md (every batch). On Sunday also do runbook/WEEKLY.md (radar) after it, then this batch.
 1. Setup (fresh container): `npm ci`; if `voice/.venv` is missing: `pip install uv && uv venv -p 3.12 voice/.venv && VIRTUAL_ENV=voice/.venv uv pip install -r voice/requirements.txt` and `apt-get install -y espeak-ng`; then `voice/.venv/bin/python voice/fetch_models.py` (GitHub-hosted, checksum-pinned models; never Hugging Face).
 2. If a topic has `status: "scripted"` (written but not yet recorded), post that episode's script again instead of writing a new one and skip to step 6. Otherwise pick the top topic with `status: "new"` in `topics/backlog.json` whose `format` differs from at least one of the last 3 used topics.
 3. Research it on the open web. Open (not just search) at least 2 sources; at least one must be a journal, university, or sports governing body page. If a key claim can't be sourced, set the topic to `"dropped"` and pick the next one.
