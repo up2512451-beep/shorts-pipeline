@@ -51,3 +51,36 @@ describe('schema', () => {
     expect(VisualSchema.safeParse({ kind: 'figure', pose: 'moonwalk', label: 'x' }).success).toBe(false);
   });
 });
+
+import { kitLines } from './figure';
+describe('football kit', () => {
+  it('bulks up the shoulders, torso and head without changing the skeleton', () => {
+    const j = poseJoints('stance');
+    const plain = figureSegments(j), padded = figureSegments(j, 'football');
+    const r = (segs: typeof plain, part: string) => Math.max(...segs.filter((s) => s.parts.includes(part as never)).map((s) => s.r));
+    expect(r(padded, 'shoulders')).toBeGreaterThan(r(plain, 'shoulders') * 1.8);
+    expect(r(padded, 'torso')).toBeGreaterThan(r(plain, 'torso'));
+    expect(r(padded, 'head')).toBeGreaterThan(r(plain, 'head'));
+    expect(padded.map((s) => s.a)).toEqual(plain.map((s) => s.a));
+  });
+  it('adds a facemask in front of the helmet, and nothing for plain kit', () => {
+    const j = poseJoints('stand');
+    expect(kitLines(j, 'none')).toHaveLength(0);
+    const mask = kitLines(j, 'football').filter((l) => l.part === 'head');
+    expect(mask.length).toBeGreaterThanOrEqual(3);
+    // stand faces +x: every facemask point sits in front of the head centre
+    for (const line of mask) for (const p of line.pts) expect(p[0]).toBeGreaterThan(j.head[0]);
+  });
+  it('adds domed shoulder pads that rise above the shoulders', () => {
+    const j = poseJoints('stand');
+    const pads = kitLines(j, 'football').filter((l) => l.part === 'shoulders');
+    expect(pads.length).toBeGreaterThan(0);
+    const top = Math.min(...pads.flatMap((l) => l.pts.map((p) => p[1])));
+    expect(top).toBeLessThan(j.shoulderL[1] - 50); // screen y: smaller is higher
+  });
+  it('accepts kit on figure and impact visuals', () => {
+    expect(VisualSchema.safeParse({ kind: 'figure', pose: 'stance', kit: 'football', label: 'x' }).success).toBe(true);
+    expect(VisualSchema.safeParse({ kind: 'impact', label: 'x', kit: 'football' }).success).toBe(true);
+    expect(VisualSchema.safeParse({ kind: 'figure', pose: 'stand', kit: 'armour', label: 'x' }).success).toBe(false);
+  });
+});

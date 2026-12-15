@@ -92,7 +92,8 @@
             "kind": "figure",
             "pose": "sprint",
             "highlight": "legs",
-            "label": "Push back"
+            "label": "Push back",
+            "kit": "football"
           },
           "claim": true
         },
@@ -146,7 +147,8 @@
             "kind": "impact",
             "label": "Lineman sack (estimate)",
             "value": 1700,
-            "unit": "lb"
+            "unit": "lb",
+            "kit": "football"
           },
           "claim": true
         },
@@ -159,7 +161,8 @@
             "pose": "tackle",
             "highlight": "neck",
             "focus": true,
-            "label": "Neck"
+            "label": "Neck",
+            "kit": "football"
           },
           "claim": false
         }

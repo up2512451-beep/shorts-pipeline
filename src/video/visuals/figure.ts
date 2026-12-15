@@ -55,23 +55,71 @@ export function poseJoints(pose: PoseName): Joints {
   return out;
 }
 
-export interface Segment { a: P3; b: P3; r: number; parts: Part[]; sphere?: boolean }
+export interface Segment { bone: string; a: P3; b: P3; r: number; parts: Part[]; sphere?: boolean }
 
-export function figureSegments(j: Joints): Segment[] {
+export const KITS = ['none', 'football'] as const;
+export type Kit = (typeof KITS)[number];
+
+/** Football kit: helmet, shoulder pads and padded limbs. Same skeleton, bigger radii. */
+const PADDED: Record<string, number> = { torso: 98, shoulders: 74, hips: 54, neck: 34, head: 74, upperArm: 40, forearm: 28, thigh: 56, shin: 37, foot: 22 };
+
+export function figureSegments(j: Joints, kit: Kit = 'none'): Segment[] {
+  const segs = plainSegments(j);
+  if (kit === 'none') return segs;
+  return segs.map((s) => ({ ...s, r: PADDED[s.bone] ?? s.r }));
+}
+
+export interface KitLine { pts: P3[]; part: Part }
+
+/** Extra wire for a kit: the helmet facemask and domed shoulder pads. */
+export function kitLines(j: Joints, kit: Kit): KitLine[] {
+  if (kit !== 'football') return [];
+  const h = j.head, n = j.neck, R = PADDED.head;
+  const ul = Math.hypot(h[0] - n[0], h[1] - n[1]) || 1;
+  const u = [(h[0] - n[0]) / ul, (h[1] - n[1]) / ul, 0]; // up along the neck (screen y down)
+  const f = [-u[1], u[0], 0]; // forward: +x when standing
+  const z = [0, 0, 1];
+  const pt = (along: number, ang: number, rr: number): P3 => [0, 1, 2].map((i) =>
+    h[i] + u[i] * along + rr * (Math.cos(ang) * f[i] + Math.sin(ang) * z[i])) as P3;
+  const bars: P3[][] = [-0.45, -0.15, 0.15].map((along) =>
+    Array.from({ length: 13 }, (_, k) => pt(along * R, -1.0 + (2.0 * k) / 12, R * 1.12)));
+  bars.push(Array.from({ length: 7 }, (_, k) => pt((-0.55 + (0.75 * k) / 6) * R, 0, R * 1.14)));
+  const out: KitLine[] = bars.map((pts) => ({ pts, part: 'head' }));
+  // Shoulder pads: a dome (upper half-ellipsoid along the spine) over each shoulder.
+  const P = 112;
+  for (const sh of [j.shoulderL, j.shoulderR]) {
+    const c = [0, 1, 2].map((i) => sh[i] + u[i] * 8);
+    const at = (h: number, th: number): P3 => {
+      const rr = P * Math.sqrt(Math.max(0, 1 - h * h));
+      return [0, 1, 2].map((i) => c[i] + u[i] * h * P * 0.75 + rr * (Math.cos(th) * f[i] + Math.sin(th) * z[i])) as P3;
+    };
+    for (const h of [0, 0.35, 0.7]) out.push({ part: 'shoulders', pts: Array.from({ length: 25 }, (_, k) => at(h, (k / 24) * Math.PI * 2)) });
+    for (let m = 0; m < 4; m++) {
+      const th = (m / 4) * Math.PI;
+      out.push({ part: 'shoulders', pts: Array.from({ length: 13 }, (_, k) => {
+        const a = -Math.PI / 2 + (k / 12) * Math.PI; // across the top of the dome
+        return at(Math.cos(a), th + (a > 0 ? Math.PI : 0));
+      }) });
+    }
+  }
+  return out;
+}
+
+function plainSegments(j: Joints): Segment[] {
   const segs: Segment[] = [
-    { a: j.pelvis, b: j.neck, r: 78, parts: ['torso'] },
-    { a: j.shoulderL, b: j.shoulderR, r: 30, parts: ['shoulders'] },
-    { a: j.hipL, b: j.hipR, r: 42, parts: ['hips'] },
-    { a: j.neck, b: j.head, r: 26, parts: ['neck'] },
-    { a: j.head, b: j.head, r: 58, parts: ['head'], sphere: true },
+    { bone: 'torso', a: j.pelvis, b: j.neck, r: 78, parts: ['torso'] },
+    { bone: 'shoulders', a: j.shoulderL, b: j.shoulderR, r: 30, parts: ['shoulders'] },
+    { bone: 'hips', a: j.hipL, b: j.hipR, r: 42, parts: ['hips'] },
+    { bone: 'neck', a: j.neck, b: j.head, r: 26, parts: ['neck'] },
+    { bone: 'head', a: j.head, b: j.head, r: 58, parts: ['head'], sphere: true },
   ];
   for (const s of ['L', 'R']) {
     segs.push(
-      { a: j[`shoulder${s}`], b: j[`elbow${s}`], r: 30, parts: ['arms', 'shoulders'] },
-      { a: j[`elbow${s}`], b: j[`wrist${s}`], r: 24, parts: ['arms'] },
-      { a: j[`hip${s}`], b: j[`knee${s}`], r: 44, parts: ['legs', 'hips'] },
-      { a: j[`knee${s}`], b: j[`ankle${s}`], r: 32, parts: ['legs', 'knees'] },
-      { a: j[`ankle${s}`], b: j[`toe${s}`], r: 18, parts: ['feet'] },
+      { bone: 'upperArm', a: j[`shoulder${s}`], b: j[`elbow${s}`], r: 30, parts: ['arms', 'shoulders'] },
+      { bone: 'forearm', a: j[`elbow${s}`], b: j[`wrist${s}`], r: 24, parts: ['arms'] },
+      { bone: 'thigh', a: j[`hip${s}`], b: j[`knee${s}`], r: 44, parts: ['legs', 'hips'] },
+      { bone: 'shin', a: j[`knee${s}`], b: j[`ankle${s}`], r: 32, parts: ['legs', 'knees'] },
+      { bone: 'foot', a: j[`ankle${s}`], b: j[`toe${s}`], r: 18, parts: ['feet'] },
     );
   }
   return segs;

@@ -2,14 +2,15 @@ import React from 'react';
 import { Stage, Label, C, CX } from './parts';
 import { buildIn } from './wire';
 import { Athlete } from './Athlete';
+import type { Kit } from './figure';
 import { impactState } from './timers';
 import { theme } from '../theme';
 import type { VisualProps } from './index';
 
 /** Two wireframe players drive into each other, stop dead, and the hit flashes; optional force number pops. */
-export const Impact: React.FC<VisualProps & { label: string; value?: number; unit?: string }> = ({ localFrame, duration, label, value, unit }) => {
+export const Impact: React.FC<VisualProps & { label: string; value?: number; unit?: string; kit?: Kit }> = ({ localFrame, duration, label, value, unit, kit }) => {
   const s = impactState(localFrame, theme.fps, duration);
-  const groundY = 900, scale = 0.72, gap = 190 + 400 * (1 - s.approach);
+  const groundY = 900, scale = 0.86, gap = 215 + 380 * (1 - s.approach);
   const hitX = CX, hitY = 470;
   const since = localFrame - s.contactFrame;
   const pop = since < 0 ? 0 : since < 4 ? (1.25 * since) / 4 : since < 8 ? 1.25 - (0.25 * (since - 4)) / 4 : 1;
@@ -25,8 +26,8 @@ export const Impact: React.FC<VisualProps & { label: string; value?: number; uni
       </defs>
       <g transform={`translate(${s.shake} ${s.shake * 0.6})`} opacity={build}>
         <line x1={120} y1={groundY + 4} x2={960} y2={groundY + 4} stroke={C.grid} strokeWidth={2} />
-        <Athlete pose="tackle" yaw={-0.25} pitch={0.1} cx={CX - gap} groundY={groundY} scale={scale} highlight={since >= 0 ? 'shoulders' : undefined} />
-        <Athlete pose="tackle" yaw={Math.PI + 0.25} pitch={0.1} cx={CX + gap} groundY={groundY} scale={scale} highlight={since >= 0 ? 'shoulders' : undefined} />
+        <Athlete pose="tackle" yaw={-0.25} pitch={0.1} cx={CX - gap} groundY={groundY} scale={scale} highlight={since >= 0 ? 'shoulders' : undefined} kit={kit} />
+        <Athlete pose="tackle" yaw={Math.PI + 0.25} pitch={0.1} cx={CX + gap} groundY={groundY} scale={scale} highlight={since >= 0 ? 'shoulders' : undefined} kit={kit} />
         {s.flash > 0 && (
           <g>
             <circle cx={hitX} cy={hitY} r={60 + 260 * (1 - s.flash)} fill="url(#hitflash)" opacity={s.flash} />
