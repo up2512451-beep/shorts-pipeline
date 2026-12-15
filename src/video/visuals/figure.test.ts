@@ -138,3 +138,46 @@ describe('schema view/trace', () => {
     expect(VisualSchema.safeParse({ kind: 'figure', pose: 'stand', highlight: 'neck', view: 'closeup', trace: 'arm', label: 'x' }).success).toBe(true);
   });
 });
+
+describe('poses from sports-science measurements (see brain-sync/anatomy-reference.md)', () => {
+  const deg = (r: number) => (r * 180) / Math.PI;
+  /** Forward lean of a segment from vertical (screen y down, +x forward). */
+  const lean = (from: number[], to: number[]) => deg(Math.atan2(to[0] - from[0], from[1] - to[1]));
+  const trunk = (p: PoseName) => { const j = poseJoints(p); return lean(j.pelvis, j.neck); };
+  it('uses Winter segment proportions (upper arm 0.76 of thigh, trunk 1.18, shin = thigh)', () => {
+    const j = poseJoints('stand');
+    const thigh = dist(j.hipL, j.kneeL);
+    expect(dist(j.shoulderL, j.elbowL) / thigh).toBeCloseTo(0.76, 1);
+    expect(dist(j.pelvis, j.neck) / thigh).toBeCloseTo(1.18, 1);
+    expect(dist(j.kneeL, j.ankleL) / thigh).toBeCloseTo(1.0, 1);
+  });
+  it('runs upright at top speed (trunk 5-12°) with the front thigh lifted 65-76°', () => {
+    expect(trunk('sprint')).toBeGreaterThanOrEqual(5); expect(trunk('sprint')).toBeLessThanOrEqual(12);
+    const j = poseJoints('sprint');
+    const thighs = [lean(j.kneeL, j.hipL), lean(j.kneeR, j.hipR)].map((a) => -a);
+    expect(Math.max(...thighs)).toBeGreaterThanOrEqual(65); expect(Math.max(...thighs)).toBeLessThanOrEqual(76);
+  });
+  it('drives out of the start leaning 45-52° (first step)', () => {
+    expect(trunk('drive')).toBeGreaterThanOrEqual(45); expect(trunk('drive')).toBeLessThanOrEqual(52);
+  });
+  it('holds a flat back in the three-point stance: hips level with shoulders, down hand on the ground', () => {
+    expect(trunk('stance')).toBeGreaterThanOrEqual(80);
+    const j = poseJoints('stance');
+    expect(Math.abs(j.neck[1] - j.pelvis[1])).toBeLessThan(30);
+    expect(Math.max(j.wristL[1], j.wristR[1])).toBeGreaterThan(-15);
+  });
+  it('tackles with the trunk at 50-60° and the head up', () => {
+    expect(trunk('tackle')).toBeGreaterThanOrEqual(50); expect(trunk('tackle')).toBeLessThanOrEqual(60);
+    const j = poseJoints('tackle');
+    expect(trunk('tackle') - lean(j.neck, j.head)).toBeGreaterThanOrEqual(25);
+  });
+  it('takes off upright with straight knees and arms overhead', () => {
+    expect(trunk('jump')).toBeLessThanOrEqual(6);
+    const j = poseJoints('jump');
+    expect(Math.min(j.wristL[1], j.wristR[1])).toBeLessThan(j.head[1]);
+    for (const s of ['L', 'R']) {
+      const a = lean(j[`knee${s}`], j[`hip${s}`]), b = lean(j[`ankle${s}`], j[`knee${s}`]);
+      expect(Math.abs(a - b)).toBeLessThanOrEqual(10);
+    }
+  });
+});

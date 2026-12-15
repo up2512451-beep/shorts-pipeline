@@ -4,23 +4,34 @@
  */
 import { depthOf, type P3 } from './wire';
 
-export const POSES = ['stand', 'sprint', 'stance', 'tackle', 'jump'] as const;
+export const POSES = ['stand', 'sprint', 'drive', 'stance', 'tackle', 'jump'] as const;
 export type PoseName = (typeof POSES)[number];
 export const PARTS = ['head', 'neck', 'shoulders', 'arms', 'torso', 'hips', 'legs', 'knees', 'feet'] as const;
 export type Part = (typeof PARTS)[number];
 
-const BONE = { torso: 250, neck: 80, upperArm: 150, forearm: 140, thigh: 230, shin: 225, foot: 70, shoulderW: 95, hipW: 55 };
+/**
+ * Segment lengths in px for a ~940 px athlete, from Winter's anthropometric fractions of height H
+ * (thigh 0.245H, shank 0.246H, shoulder-to-hip 0.288H, upper arm 0.186H, forearm 0.146H;
+ * neck = shoulder line to head centre ~0.117H; hip joint centres ~0.096H apart). See brain-sync/anatomy-reference.md.
+ */
+const BONE = { torso: 270, neck: 110, upperArm: 175, forearm: 137, thigh: 230, shin: 231, foot: 75, shoulderW: 95, hipW: 45 };
 
-interface Side { hip: number; knee: number; shoulder: number; elbow: number }
-interface Angles { lean: number; L: Side; R: Side }
+interface Side { hip: number; knee: number; shoulder: number; elbow: number; ankle?: number }
+/** lean = trunk from vertical; neck = head tipped back (up) from the trunk line; ankle = plantarflexion (+, on the toes). */
+interface Angles { lean: number; neck?: number; L: Side; R: Side }
 
-/** Degrees. Limb angles are from straight down, positive = forward; knees bend back, elbows bend forward. */
+/**
+ * Degrees. Limb angles are absolute, from straight down, positive = forward; knee = flexion; elbow bends forward.
+ * Sources: max-velocity sprint (Miyashiro 2019; Clark 2025), first step (Walker 2021), three-point stance
+ * (USA Football / Human Kinetics coaching: flat back), tackle (Edwards 2021 review), jump (McErlain-Naylor 2014).
+ */
 const ANGLES: Record<PoseName, Angles> = {
   stand: { lean: 0, L: { hip: 0, knee: 5, shoulder: 6, elbow: 15 }, R: { hip: 0, knee: 5, shoulder: -6, elbow: 15 } },
-  sprint: { lean: 35, L: { hip: 70, knee: 100, shoulder: -70, elbow: 30 }, R: { hip: -35, knee: 15, shoulder: 45, elbow: 60 } },
-  stance: { lean: 72, L: { hip: 95, knee: 115, shoulder: 25, elbow: 45 }, R: { hip: 55, knee: 105, shoulder: 0, elbow: 0 } },
-  tackle: { lean: 50, L: { hip: 75, knee: 80, shoulder: 85, elbow: 25 }, R: { hip: -25, knee: 35, shoulder: 70, elbow: 40 } },
-  jump: { lean: 5, L: { hip: 15, knee: 25, shoulder: 165, elbow: 10 }, R: { hip: 35, knee: 70, shoulder: 150, elbow: 20 } },
+  sprint: { lean: 8, L: { hip: 72, knee: 105, shoulder: -45, elbow: 60 }, R: { hip: -29, knee: 25, shoulder: 65, elbow: 80, ankle: 30 } },
+  drive: { lean: 49, neck: 10, L: { hip: 62, knee: 100, shoulder: -50, elbow: 60 }, R: { hip: -40, knee: 24, shoulder: 70, elbow: 90, ankle: 30 } },
+  stance: { lean: 93, neck: 45, L: { hip: 68, knee: 93, shoulder: -60, elbow: 60, ankle: -15 }, R: { hip: 62, knee: 92, shoulder: 5, elbow: 5, ankle: -15 } },
+  tackle: { lean: 55, neck: 35, L: { hip: 30, knee: 55, shoulder: 80, elbow: 50 }, R: { hip: -5, knee: 60, shoulder: 70, elbow: 60, ankle: 25 } },
+  jump: { lean: 3, L: { hip: 4, knee: 6, shoulder: 155, elbow: 10, ankle: 45 }, R: { hip: 6, knee: 8, shoulder: 150, elbow: 12, ankle: 45 } },
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -36,14 +47,15 @@ export function poseJoints(pose: PoseName): Joints {
   j.pelvis = [0, 0, 0];
   const up: [number, number] = [Math.sin(rad(a.lean)), Math.cos(rad(a.lean))];
   j.neck = add(j.pelvis, up, BONE.torso);
-  j.head = add(j.neck, up, BONE.neck);
+  const hd = a.lean - (a.neck ?? 0);
+  j.head = add(j.neck, [Math.sin(rad(hd)), Math.cos(rad(hd))], BONE.neck);
   for (const s of ['L', 'R'] as const) {
     const z = s === 'L' ? 1 : -1, g = a[s];
     j[`hip${s}`] = [0, 0, z * BONE.hipW];
     j[`knee${s}`] = add(j[`hip${s}`], limb(g.hip), BONE.thigh);
     const shin = g.hip - g.knee;
     j[`ankle${s}`] = add(j[`knee${s}`], limb(shin), BONE.shin);
-    j[`toe${s}`] = add(j[`ankle${s}`], limb(shin + 90), BONE.foot);
+    j[`toe${s}`] = add(j[`ankle${s}`], limb(shin + 90 - (g.ankle ?? 0)), BONE.foot);
     j[`shoulder${s}`] = [j.neck[0], j.neck[1], z * BONE.shoulderW];
     j[`elbow${s}`] = add(j[`shoulder${s}`], limb(g.shoulder), BONE.upperArm);
     j[`wrist${s}`] = add(j[`elbow${s}`], limb(g.shoulder + g.elbow), BONE.forearm);
@@ -61,7 +73,7 @@ export const KITS = ['none', 'football'] as const;
 export type Kit = (typeof KITS)[number];
 
 /** Football kit: helmet, shoulder pads and padded limbs. Same skeleton, bigger radii. */
-const PADDED: Record<string, number> = { torso: 98, shoulders: 74, hips: 54, neck: 34, head: 74, upperArm: 40, forearm: 28, thigh: 56, shin: 37, foot: 22 };
+const PADDED: Record<string, number> = { torso: 98, shoulders: 74, hips: 54, neck: 34, head: 76, upperArm: 40, forearm: 28, thigh: 56, shin: 37, foot: 22 };
 
 export function figureSegments(j: Joints, kit: Kit = 'none'): Segment[] {
   const segs = plainSegments(j);
@@ -111,7 +123,7 @@ function plainSegments(j: Joints): Segment[] {
     { bone: 'shoulders', a: j.shoulderL, b: j.shoulderR, r: 30, parts: ['shoulders'] },
     { bone: 'hips', a: j.hipL, b: j.hipR, r: 42, parts: ['hips'] },
     { bone: 'neck', a: j.neck, b: j.head, r: 26, parts: ['neck'] },
-    { bone: 'head', a: j.head, b: j.head, r: 58, parts: ['head'], sphere: true },
+    { bone: 'head', a: j.head, b: j.head, r: 54, parts: ['head'], sphere: true },
   ];
   for (const s of ['L', 'R']) {
     segs.push(

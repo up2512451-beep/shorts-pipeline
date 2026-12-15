@@ -10,7 +10,8 @@ import type { VisualProps } from './index';
 /** Two wireframe players drive into each other, stop dead, and the hit flashes; optional force number pops. */
 export const Impact: React.FC<VisualProps & { label: string; value?: number; unit?: string; kit?: Kit }> = ({ localFrame, duration, label, value, unit, kit }) => {
   const s = impactState(localFrame, theme.fps, duration);
-  const groundY = 900, scale = 0.86, gap = 215 + 380 * (1 - s.approach);
+  // Tackle pose reaches ~500 px forward and ~230 px back of the hips: keep both players fully on screen from frame 0.
+  const groundY = 900, scale = 0.78, gap = 205 + 110 * (1 - s.approach);
   const hitX = CX, hitY = 470;
   const since = localFrame - s.contactFrame;
   const pop = since < 0 ? 0 : since < 4 ? (1.25 * since) / 4 : since < 8 ? 1.25 - (0.25 * (since - 4)) / 4 : 1;
