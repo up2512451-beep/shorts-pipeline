@@ -64,7 +64,7 @@ const defaultDeps: Deps = {
     const { bundle } = await import('@remotion/bundler');
     const { renderMedia, selectComposition } = await import('@remotion/renderer');
     const { browserExecutable } = await import('../video/browser');
-    for (const f of ['ambient.wav', 'tick.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
+    for (const f of ['music-bed.wav', 'tick.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
     const serveUrl = await bundle({ entryPoint: join(ROOT, 'src/video/index.ts'), publicDir: dir });
     const chrome = { browserExecutable: browserExecutable(), chromiumOptions: { gl: 'swangle' as const } };
     const composition = await selectComposition({ serveUrl, id: 'Short', inputProps: props, ...chrome });

@@ -24,3 +24,18 @@ describe('loadFonts', () => {
     await expect(loadFonts([() => Promise.resolve()])).resolves.toBeUndefined();
   });
 });
+
+describe('platform safe zone (TikTok / Reels overlays)', () => {
+  // TikTok and Reels draw the post caption, username and buttons over the bottom ~480 px and right ~120 px.
+  const SAFE_BOTTOM = theme.height - 480, SAFE_RIGHT = theme.width - 120;
+  it('keeps burned-in captions and callouts above the bottom overlay', () => {
+    expect(theme.layout.captionBottom).toBeLessThanOrEqual(SAFE_BOTTOM);
+    expect(theme.layout.calloutY + theme.mono.size + 10).toBeLessThanOrEqual(SAFE_BOTTOM);
+  });
+  it('keeps captions clear of the right-hand button column', () => {
+    expect((theme.width + theme.caption.maxWidth) / 2).toBeLessThanOrEqual(SAFE_RIGHT);
+  });
+  it('keeps the visual area above the captions', () => {
+    expect(theme.layout.visualBottom).toBeLessThanOrEqual(theme.layout.captionTop);
+  });
+});
