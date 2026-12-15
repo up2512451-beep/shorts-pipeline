@@ -1,6 +1,6 @@
 # Long-form deep dive — every 2nd Sunday batch (first: Sun 3 Jan 2027 → publish Sat 9 Jan)
 
-Tim (2026-12-15): one 16:9 YouTube video every two weeks, ~8 min, to build watch hours for YPP (see /mnt/project-files/brain-sync/monetisation-playbook.md). Voice: Fable for now. Schedule: 9 Jan (physics of one NFL play), 23 Jan, 6 Feb (Super Bowl week), then every 2nd Saturday ~6 PM UK.
+Tim (2026-12-15): one 16:9 YouTube video every two weeks, ~8 min, to build watch hours for YPP (see /mnt/project-files/brain-sync/monetisation-playbook.md). Voice: am_adam (Tim picked it 2026-12-15; was Fable). Schedule: 9 Jan (physics of one NFL play), 23 Jan, 6 Feb (Super Bowl week), then every 2nd Saturday ~6 PM UK.
 
 1. Topic: from /channel_private/us-topic-bank.md (US men 18-34), ideally one that expands 2-4 of our Shorts. Read the engagement, retention and video-craft playbooks first.
 2. Research: open real sources for every claim (journal, university, league or governing body where possible).

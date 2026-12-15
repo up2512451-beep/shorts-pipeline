@@ -2,7 +2,7 @@ import type { Beat, Episode } from './schema';
 export * from './schema';
 
 export const MIN_WORDS = 90;
-/** About 160 wpm (Fable 0.88): 125-160 words = 51-60 s, the Shorts target since 2026-12-15. */
+/** About 160 wpm (am_adam 1.0, same pace as Fable 0.88): 125-160 words = 51-60 s, the Shorts target since 2026-12-15. */
 export const MAX_WORDS = 160;
 /** Captions plus at most one more text layer per beat (research 2026-12-15: max 2 on screen at once). */
 export const MAX_TEXT_LAYERS = 2;

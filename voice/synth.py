@@ -88,8 +88,8 @@ def transcribe_words(wav: Path) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True, type=Path, help="episode directory holding episode.json")
-    ap.add_argument("--voice", default="bm_fable")
-    ap.add_argument("--speed", type=float, default=0.88)
+    ap.add_argument("--voice", default="am_adam")
+    ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--recording", type=Path, help="use this human recording instead of the AI voice")
     args = ap.parse_args()
     episode = json.loads((args.episode / "episode.json").read_text())

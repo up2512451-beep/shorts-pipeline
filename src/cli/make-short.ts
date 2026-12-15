@@ -8,8 +8,8 @@ import { beatFrames, checkDuration } from '../timing/beats';
 import type { ShortProps } from '../video/props';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../../..');
-export const VOICE = process.env.SHORTS_VOICE ?? 'bm_fable';
-export const VOICE_SPEED = process.env.SHORTS_VOICE_SPEED ?? '0.88'; // measured documentary pace (Tim, 2026-12-14)
+export const VOICE = process.env.SHORTS_VOICE ?? 'am_adam'; // Tim picked am_adam (US male) 2026-12-15; was bm_fable
+export const VOICE_SPEED = process.env.SHORTS_VOICE_SPEED ?? '1.0'; // am_adam at 1.0 runs about Fable 0.88's pace
 const TAIL = 0.25;
 
 export interface Deps {
