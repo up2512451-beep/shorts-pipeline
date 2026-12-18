@@ -25,15 +25,21 @@ describe('loadFonts', () => {
   });
 });
 
-describe('platform safe zone (TikTok / Reels overlays)', () => {
-  // TikTok and Reels draw the post caption, username and buttons over the bottom ~480 px and right ~120 px.
-  const SAFE_BOTTOM = theme.height - 480, SAFE_RIGHT = theme.width - 120;
+describe('platform safe zone (YT Shorts / TikTok / Reels overlays, research 2026-12-18)', () => {
+  // Top bars, the right-hand button column and the bottom caption/handle stack cover these edges; IG's profile grid crops to 3:4 (y 240-1680).
+  const SAFE_TOP = theme.safe.top, SAFE_BOTTOM = theme.height - theme.safe.bottom, SAFE_RIGHT = theme.width - theme.safe.right;
+  it('uses the agreed safe box', () => {
+    expect(theme.safe).toEqual({ top: 240, bottom: 450, left: 60, right: 180 });
+  });
   it('keeps burned-in captions and callouts above the bottom overlay', () => {
     expect(theme.layout.captionBottom).toBeLessThanOrEqual(SAFE_BOTTOM);
     expect(theme.layout.calloutY + theme.mono.size + 10).toBeLessThanOrEqual(SAFE_BOTTOM);
   });
   it('keeps captions clear of the right-hand button column', () => {
     expect((theme.width + theme.caption.maxWidth) / 2).toBeLessThanOrEqual(SAFE_RIGHT);
+  });
+  it('keeps top text below the app top bar and inside the IG grid crop', () => {
+    expect(theme.layout.subheaderY).toBeGreaterThanOrEqual(SAFE_TOP);
   });
   it('keeps the visual area above the captions', () => {
     expect(theme.layout.visualBottom).toBeLessThanOrEqual(theme.layout.captionTop);
