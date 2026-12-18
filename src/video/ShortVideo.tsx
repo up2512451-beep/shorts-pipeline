@@ -16,7 +16,7 @@ import { impactState } from './visuals/timers';
 
 const Subheader: React.FC<{ text: string; localFrame: number }> = ({ text, localFrame }) => (
   <div style={{
-    position: 'absolute', top: theme.layout.subheaderY, left: theme.layout.padX, right: theme.layout.padX,
+    position: 'absolute', top: theme.layout.subheaderY, left: theme.layout.padX, right: theme.safe.right,
     fontFamily: theme.font.sans, fontWeight: theme.subheader.weight, fontSize: theme.subheader.size,
     letterSpacing: theme.subheader.letterSpacing, textTransform: theme.subheader.textTransform, color: theme.color.quiet,
     opacity: interpolate(localFrame, [0, 6], [0, 1], { extrapolateRight: 'clamp' }),
