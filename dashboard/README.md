@@ -21,30 +21,25 @@ age on the same platform (`public/model.js`). Until a platform has 3 Shorts
 at least 12 hours old it uses a new-channel benchmark, then blends in your own
 numbers, trusting them more as Shorts pile up.
 
-## One-off setup (about 30 minutes)
+## One-off setup
 
-Every key goes into **GitHub → shorts-pipeline → Settings → Secrets and
-variables → Actions → New repository secret**. Never paste keys in chat.
+Secrets (passcode, client secrets) go into **Cloudflare → Workers & Pages →
+kinetic-lab-dashboard → Settings → Variables and secrets → Add → type
+Secret**. Never paste keys in chat.
 
-### 1. Cloudflare (hosting, free)
-1. Sign up at dash.cloudflare.com (free plan).
-2. My Profile → API Tokens → Create Token → template **Edit Cloudflare
-   Workers** → create. Save it as secret `CLOUDFLARE_API_TOKEN`.
-3. Copy your **Account ID** (Workers & Pages overview, right side). Save it as
-   `CLOUDFLARE_ACCOUNT_ID`.
-4. Pick a passcode for the app. Save it as `APP_PASSCODE`.
-5. Tell Claude the secrets are in; it pushes a commit on
-   `claude/project-thread-ofd4sd`, which runs **Deploy analytics dashboard**
-   (GitHub only shows a Run button for workflows on `main`). The log ends with the app's address,
-   like `https://kinetic-lab-dashboard.<you>.workers.dev`. That address is
-   `APP_URL` below.
+### 1. Cloudflare (hosting, free) — done 19 Dec 2026
+The Worker `kinetic-lab-dashboard` is connected to this repo with Workers
+Builds: root directory `/dashboard`, production branch
+`claude/project-thread-ofd4sd`, deploy command `npx wrangler deploy`. Every
+push to that branch redeploys. Add secret `APP_PASSCODE` (your choice).
+`APP_URL` below is the Worker's workers.dev address (Settings → Domains).
 
 ### 2. YouTube (Google Cloud project you already have)
 1. console.cloud.google.com → APIs & Services → Library → enable **YouTube
    Analytics API** (YouTube Data API v3 is already on).
 2. Credentials → Create credentials → OAuth client ID → **Web application**.
    Authorised redirect URI: `APP_URL/connect/youtube/callback`.
-3. Save the client ID and secret as `YT_CLIENT_ID` and `YT_CLIENT_SECRET`.
+3. Add them as Cloudflare secrets `YT_CLIENT_ID` and `YT_CLIENT_SECRET`.
 4. OAuth consent screen: your app is in *Testing*, where Google ends sign-ins
    after 7 days. Either press **Publish app** (you'll see an "unverified app"
    warning when you connect, which is fine for your own account), or reconnect
@@ -57,8 +52,8 @@ variables → Actions → New repository secret**. Never paste keys in chat.
    a tester (App roles → Roles → Instagram Testers), then accept the invite in
    Instagram (Settings → Website permissions → Tester invites).
 3. Business login settings → redirect URL `APP_URL/connect/instagram/callback`.
-4. Save the **Instagram app ID** and **Instagram app secret** as `IG_APP_ID`
-   and `IG_APP_SECRET`.
+4. Add the **Instagram app ID** and **Instagram app secret** as Cloudflare
+   secrets `IG_APP_ID` and `IG_APP_SECRET`.
 
 ### 4. TikTok
 1. developers.tiktok.com → Manage apps → Connect an app.
@@ -66,19 +61,19 @@ variables → Actions → New repository secret**. Never paste keys in chat.
    `video.list`. Redirect URI: `APP_URL/connect/tiktok/callback`.
 3. Use **Sandbox** and add @kineticlabsci as a target user (no review needed
    for your own account), or submit for review.
-4. Save the client key and secret as `TIKTOK_CLIENT_KEY` and
-   `TIKTOK_CLIENT_SECRET`. TikTok's public API has no watch time, so that
+4. Add the client key and secret as Cloudflare secrets `TIKTOK_CLIENT_KEY`
+   and `TIKTOK_CLIENT_SECRET`. TikTok's public API has no watch time, so that
    stays blank for TikTok.
 
 ### 5. Next-video card (optional)
 Create a fine-grained GitHub token (github.com → Settings → Developer
 settings → Fine-grained tokens) with **read-only Contents** on
-`shorts-pipeline` only. Save it as `STATS_GITHUB_TOKEN`. The app then reads
+`shorts-pipeline` only. Add it as Cloudflare secret `GITHUB_TOKEN`. The app then reads
 the newest `dashboard/schedule.json` on any branch, so each batch run updates
 the card. Without it the card shows the copy deployed with the app.
 
 ### 6. Finish
-Ask Claude to redeploy (it copies the new secrets to the app), open
+Open
 `APP_URL`, enter the passcode, Settings → **Connect** each platform.
 Install it: iPhone Safari → Share → Add to Home Screen; Android Chrome →
 Install app; Windows Edge/Chrome → install icon in the address bar.
