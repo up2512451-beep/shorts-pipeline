@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { fetchYouTube } from '../src/youtube.js';
-import { fetchInstagram } from '../src/instagram.js';
+import { fetchInstagram, exchangeCode, authUrl } from '../src/instagram.js';
 import { fetchTikTok } from '../src/tiktok.js';
 import { downsample } from '../src/worker.js';
 
@@ -64,6 +64,30 @@ describe('fetchInstagram', () => {
     expect(r.videos[0]).toMatchObject({ id: 'r1', title: 'Why can\'t anyone shoot over Wemby?', views: 1469, avgViewSec: 9, likes: 9 });
     expect(r.account).toMatchObject({ followers: 40, views: 1469, name: '@kineticlabsci' });
     expect(calls.filter((c) => c.includes('/insights')).length).toBe(2);
+  });
+});
+
+describe('Instagram unified login', () => {
+  const env = { IG_APP_ID: 'app', IG_APP_SECRET: 'sec', IG_CONFIG_ID: 'cfg' };
+  it('builds a Facebook Login for Business URL with the config id', () => {
+    const u = new URL(authUrl(env, 'https://x/cb', 's1'));
+    expect(u.host).toBe('www.facebook.com');
+    expect(u.searchParams.get('config_id')).toBe('cfg');
+    expect(u.searchParams.get('scope')).toBe(null);
+  });
+  it('exchanges the code, finds the account from granular scopes, and reads it on graph.facebook.com', async () => {
+    const calls = route([
+      [/graph\.facebook\.com\/v24\.0\/oauth\/access_token/, () => reply({ access_token: 'SUAT' })],
+      [/debug_token/, () => reply({ data: { granular_scopes: [{ scope: 'instagram_basic', target_ids: ['17841'] }] } })],
+      [/\/17841\?fields/, () => reply({ username: 'kineticlabsci', followers_count: 41, media_count: 1 })],
+      [/\/17841\/media/, () => reply({ data: [{ id: 'r1', caption: 'Moon', media_product_type: 'REELS', timestamp: new Date().toISOString(), permalink: 'p' }] })],
+      [/r1\/insights/, () => reply({ data: [{ name: 'views', values: [{ value: 1494 }] }] })],
+    ]);
+    const tok = await exchangeCode(env, 'c', 'https://x/cb');
+    expect(tok).toMatchObject({ access_token: 'SUAT', igId: '17841', unified: true });
+    const r = await fetchInstagram(env, tok, null);
+    expect(r.account).toMatchObject({ followers: 41, views: 1494 });
+    expect(calls.every((c) => c.startsWith('https://graph.facebook.com/'))).toBe(true);
   });
 });
 

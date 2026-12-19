@@ -1,22 +1,66 @@
-// Instagram: Instagram API with Instagram Login (no Facebook Page needed).
+// Instagram, two ways in:
+// - Unified login (Meta apps made from late 2026 on): Facebook Login for
+//   Business with a configuration id (IG_CONFIG_ID). It gives a system-user
+//   token that never expires, used on graph.facebook.com.
+// - Instagram Login (older apps): instagram.com OAuth, 60-day tokens on
+//   graph.instagram.com, refreshed weekly.
 import { getJson, postForm } from './http.js';
 
 export const IG_VERSION = 'v24.0';
-const G = `https://graph.instagram.com/${IG_VERSION}`;
+const IG_HOST = `https://graph.instagram.com/${IG_VERSION}`;
+const FB_HOST = `https://graph.facebook.com/${IG_VERSION}`;
+const unified = (env) => !!env.IG_CONFIG_ID;
 
 export function authUrl(env, redirectUri, state) {
+  if (unified(env)) {
+    const q = new URLSearchParams({ client_id: env.IG_APP_ID, config_id: env.IG_CONFIG_ID, redirect_uri: redirectUri, response_type: 'code', override_default_response_type: 'true', state });
+    return `https://www.facebook.com/${IG_VERSION}/dialog/oauth?${q}`;
+  }
   const q = new URLSearchParams({ client_id: env.IG_APP_ID, redirect_uri: redirectUri, response_type: 'code', scope: 'instagram_business_basic,instagram_business_manage_insights', state });
   return `https://www.instagram.com/oauth/authorize?${q}`;
 }
 
 export async function exchangeCode(env, code, redirectUri) {
+  if (unified(env)) {
+    const q = new URLSearchParams({ client_id: env.IG_APP_ID, client_secret: env.IG_APP_SECRET, redirect_uri: redirectUri, code });
+    const r = await getJson(`${FB_HOST}/oauth/access_token?${q}`);
+    const igId = await findAccount(env, r.access_token);
+    return { access_token: r.access_token, igId, unified: true, refreshedAt: Date.now() };
+  }
   const short = await postForm('https://api.instagram.com/oauth/access_token', { client_id: env.IG_APP_ID, client_secret: env.IG_APP_SECRET, grant_type: 'authorization_code', redirect_uri: redirectUri, code });
   const long = await getJson(`https://graph.instagram.com/access_token?grant_type=ig_exchange_token&client_secret=${encodeURIComponent(env.IG_APP_SECRET)}&access_token=${encodeURIComponent(short.access_token)}`);
   return { access_token: long.access_token, expiresAt: Date.now() + (long.expires_in || 5184000) * 1000, refreshedAt: Date.now() };
 }
 
-// Long-lived tokens last 60 days; refresh weekly. Returns a new token object or null.
+// Which Instagram account the person picked in the login dialog. The token's
+// granular scopes list it; the other two lookups are fallbacks.
+export async function findAccount(env, token) {
+  const t = encodeURIComponent(token);
+  const tries = [
+    async () => {
+      const r = await getJson(`${FB_HOST}/debug_token?input_token=${t}&access_token=${encodeURIComponent(env.IG_APP_ID + '|' + env.IG_APP_SECRET)}`);
+      const g = ((r.data && r.data.granular_scopes) || []).find((x) => /^instagram_/.test(x.scope) && x.target_ids && x.target_ids.length);
+      return g && g.target_ids[0];
+    },
+    async () => {
+      const r = await getJson(`${FB_HOST}/me/assigned_instagram_accounts?fields=id&access_token=${t}`);
+      return r.data && r.data[0] && r.data[0].id;
+    },
+    async () => {
+      const r = await getJson(`${FB_HOST}/me/accounts?fields=instagram_business_account&access_token=${t}`);
+      const pg = (r.data || []).find((x) => x.instagram_business_account);
+      return pg && pg.instagram_business_account.id;
+    },
+  ];
+  for (const f of tries) {
+    try { const id = await f(); if (id) return String(id); } catch (e) { /* next */ }
+  }
+  throw new Error('Connected, but no Instagram account came back. Reconnect and tick your Instagram account.');
+}
+
+// Instagram Login tokens last 60 days; refresh weekly. Unified tokens never expire.
 export async function maybeRefresh(tok) {
+  if (tok.unified) return null;
   if (Date.now() - (tok.refreshedAt || 0) < 7 * 86400e3) return null;
   const r = await getJson(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(tok.access_token)}`);
   return { access_token: r.access_token, expiresAt: Date.now() + (r.expires_in || 5184000) * 1000, refreshedAt: Date.now() };
@@ -26,7 +70,7 @@ const FULL = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'ig_reel
 const CORE = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'ig_reels_avg_watch_time'];
 
 // `st.level` remembers which metric set worked, so a failing set is tried once per run.
-async function insights(id, token, st) {
+async function insights(G, id, token, st) {
   const sets = [FULL, CORE, ['views']];
   for (let i = st.level; i < sets.length; i++) {
     const set = sets[i];
@@ -49,9 +93,11 @@ const MAX_INSIGHTS = 15;
 
 export async function fetchInstagram(env, tok, prev) {
   const t = encodeURIComponent(tok.access_token);
-  const me = await getJson(`${G}/me?fields=user_id,username,followers_count,media_count&access_token=${t}`);
+  const G = tok.unified ? FB_HOST : IG_HOST;
+  const who = tok.unified ? tok.igId : 'me';
+  const me = await getJson(`${G}/${who}?fields=username,followers_count,media_count&access_token=${t}`);
   const media = [];
-  let url = `${G}/me/media?fields=id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count&limit=50&access_token=${t}`;
+  let url = `${G}/${who}/media?fields=id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count&limit=50&access_token=${t}`;
   for (let i = 0; i < 3 && url; i++) {
     const r = await getJson(url);
     media.push(...(r.data || []));
@@ -76,7 +122,7 @@ export async function fetchInstagram(env, tok, prev) {
       if (Number.isFinite(old.watchMinutes)) { watchMs += old.watchMinutes * 60000; haveWatch = true; }
       continue;
     }
-    const ins = await insights(m.id, tok.access_token, st);
+    const ins = await insights(G, m.id, tok.access_token, st);
     if (Number.isFinite(ins.ig_reels_video_view_total_time)) { watchMs += ins.ig_reels_video_view_total_time; haveWatch = true; }
     videos.push({
       insightsAt: now,

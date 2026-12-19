@@ -13,5 +13,6 @@
   "triggers": {
     "crons": ["0,30 * * * *", "10,40 * * * *", "20,50 * * * *", "5,25,45 * * * *"]
   },
-  "vars": { "GITHUB_REPO": "up2512451-beep/shorts-pipeline" }
+  // IG_CONFIG_ID: the Facebook Login for Business configuration for Instagram (not a secret).
+  "vars": { "GITHUB_REPO": "up2512451-beep/shorts-pipeline", "IG_CONFIG_ID": "1103767406015829" }
 }

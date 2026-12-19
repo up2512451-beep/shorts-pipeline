@@ -46,14 +46,21 @@ push to that branch redeploys. Add secret `APP_PASSCODE` (your choice).
    YouTube in the app once a week.
 
 ### 3. Instagram (needs a Professional account: Creator or Business)
+Meta apps made since late 2026 only offer "API setup with Unified login"
+(Facebook Login for Business). The app uses that when `IG_CONFIG_ID` is set
+(it is, in `wrangler.jsonc`); without it, it falls back to the older
+Instagram Login.
 1. developers.facebook.com → My Apps → Create app → use case **Manage
-   messaging & content on Instagram**.
-2. Instagram → API setup with Instagram login → add your Instagram account as
-   a tester (App roles → Roles → Instagram Testers), then accept the invite in
-   Instagram (Settings → Website permissions → Tester invites).
-3. Business login settings → redirect URL `APP_URL/connect/instagram/callback`.
-4. Add the **Instagram app ID** and **Instagram app secret** as Cloudflare
+   messaging & content on Instagram**, and link a business portfolio
+   (no verification needed for your own account).
+2. Use case → Permissions and features → add `instagram_manage_insights`.
+3. API setup with Unified login → create a configuration (system-user token,
+   never expires, asset: Instagram accounts, permissions `instagram_basic` +
+   `instagram_manage_insights`). Put its configuration ID in `IG_CONFIG_ID`.
+4. Register the redirect URL `APP_URL/connect/instagram/callback`.
+5. App settings → Basic: add the **App ID** and **App secret** as Cloudflare
    secrets `IG_APP_ID` and `IG_APP_SECRET`.
+6. In the app: Settings → Connect Instagram, and tick your Instagram account.
 
 ### 4. TikTok
 1. developers.tiktok.com → Manage apps → Connect an app.
