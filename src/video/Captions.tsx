@@ -11,11 +11,12 @@ const SHORT_BOX: CaptionBox = { top: theme.layout.captionTop, height: theme.layo
 export const Captions: React.FC<{ aligned: Aligned[]; hideBeats: string[]; box?: CaptionBox }> = ({ aligned, hideBeats, box = SHORT_BOX }) => {
   const frame = useCurrentFrame();
   const chunks = useMemo(() => chunkCaptions(aligned, theme.fps), [aligned]);
-  const c = chunks.find((x) => frame >= x.from && frame < x.to);
+  // Frame 0 must read on mute: show the first caption from frame 0, fully on, instead of waiting for the first word.
+  const c = chunks.find((x) => frame >= x.from && frame < x.to) ?? (chunks.length > 0 && frame < chunks[0].from ? chunks[0] : undefined);
   if (!c || hideBeats.includes(c.words[0].beatId)) return null;
   const longest = c.words.reduce((a, w) => (w.word.length > a.length ? w.word : a), '');
   const size = fitFontSize(longest, box.width, box.size);
-  const opacity = interpolate(frame - c.from, [0, 4], [0, 1], { extrapolateRight: 'clamp' });
+  const opacity = c === chunks[0] ? 1 : interpolate(frame - c.from, [0, 4], [0, 1], { extrapolateRight: 'clamp' });
   return (
     <div style={{
       position: 'absolute', top: box.top, left: (box.frameWidth - box.width) / 2, width: box.width,

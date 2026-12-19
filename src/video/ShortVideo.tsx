@@ -50,7 +50,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
             {beat.headline ? <Headline text={beat.headline} stat={beat.stat} localFrame={i === 0 ? local + 16 : local} /> : null}
             <div style={{ position: 'absolute', top: box.top, left: 0, width: theme.width, height: box.height, overflow: 'visible' }}>
               <div style={{ position: 'absolute', left: (theme.width - 1080 * box.scale) / 2, top: box.offsetY, width: 1080, height: 1040, transform: `scale(${box.scale})`, transformOrigin: 'top left' }}>
-                {renderVisual(beat.visual, local, bf.duration, beat.line)}
+                {renderVisual(beat.visual, i === 0 ? local + 24 : local, bf.duration, beat.line)}
               </div>
             </div>
             {beat.citation ? <Citation {...beat.citation} localFrame={local} /> : null}
