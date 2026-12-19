@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-19T00:30:00Z",
+  "cadence": { "perDay": 2, "slotsUk": ["13:00", "18:00"] },
+  "statuses": ["planned", "scripted", "voiced", "rendered", "approved", "scheduled", "posted"],
+  "items": [
+    {
+      "title": "Why are NFL players faster than ever?",
+      "episode": "2026-12-17-A-nfl-faster",
+      "slot": null,
+      "status": "rendered",
+      "platforms": { "youtube": "not posted", "instagram": "not posted", "tiktok": "not posted" },
+      "note": "Made 17 Dec (Fable voice, CTA mid). Not posted yet: pick a slot."
+    },
+    {
+      "kind": "batch",
+      "title": "Sunday batch: performance review, trend scan, 8 scripts for Mon to Thu",
+      "slot": "2026-12-20T18:37:00Z",
+      "status": "planned",
+      "note": "You record the batch afterwards, then the Shorts are made for your approval."
+    }
+  ]
+}
