@@ -25,9 +25,11 @@ export async function maybeRefresh(env, tok) {
 
 export async function fetchTikTok(env, tok) {
   const h = { Authorization: `Bearer ${tok.access_token}` };
-  const u = await getJson('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,username,profile_deep_link,follower_count,likes_count,video_count', h);
+  const u = await getJson('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,follower_count,likes_count,video_count', h);
   if (u.error && u.error.code !== 'ok') throw new Error(u.error.message || u.error.code);
   const user = u.data.user;
+  // username and profile link need the user.info.profile scope; the handle is set in wrangler.jsonc instead.
+  const handle = env.TIKTOK_HANDLE || '';
   const videos = [];
   let cursor;
   for (let i = 0; i < 5; i++) {
@@ -52,12 +54,12 @@ export async function fetchTikTok(env, tok) {
   }
   return {
     account: {
-      name: '@' + (user.username || user.display_name),
+      name: handle ? '@' + handle : user.display_name,
       followers: +user.follower_count || 0,
       views: videos.reduce((a, v) => a + v.views, 0),
       videos: +user.video_count || videos.length,
       watchHours: null,
-      url: user.profile_deep_link || null,
+      url: handle ? `https://www.tiktok.com/@${handle}` : null,
     },
     videos,
     notes: ['TikTok does not share watch time through its public API.'],
