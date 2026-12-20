@@ -153,11 +153,10 @@ function renderHome(D, now) {
       last24(D)));
 
   const tiles = el('section', { class: 'grid g3' }, PLATFORMS.map((p) => platformTile(p, D[p])));
-  const growth = growthCard('Growth: actual vs estimated', PLATFORMS, D, now, 'all');
   const recent = el('section', { class: 'grid g3' }, PLATFORMS.map((p) => recentCard(p, D[p], now)));
   const out = [hero];
   if (anySeed) out.push(el('div', { class: 'warnbox' }, 'Some platforms show saved numbers, not live ones, until they are connected. ', el('a', { href: '#settings' }, 'Connect accounts')));
-  out.push(tiles, growth, el('h2', { class: 'section' }, 'Latest post on each platform'), recent);
+  out.push(tiles, el('h2', { class: 'section' }, 'Latest post on each platform'), recent);
   return out;
 }
 
