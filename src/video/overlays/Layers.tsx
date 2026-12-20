@@ -1,7 +1,7 @@
 import React from 'react';
 import { interpolate } from 'remotion';
 import { theme } from '../theme';
-import type { StepState } from './layout';
+import { HEADLINE_TOP, type StepState } from './layout';
 
 const C = theme.color;
 const RED = '#EF4444', GREEN = '#22C55E';
@@ -11,9 +11,9 @@ const fadeUp = (f: number, start: number) => ({
 });
 
 /** Big white beat headline (1-2 lines) + accent stat line, under the chapter tag. */
-export const Headline: React.FC<{ text: string; stat?: { text: string; color: 'ice' | 'amber' }; localFrame: number }> = ({ text, stat, localFrame }) => (
-  <div style={{ position: 'absolute', top: 175, left: theme.layout.padX, right: theme.layout.padX + 60 }}>
-    <div style={{ fontFamily: theme.font.sans, fontWeight: 800, fontSize: 76, lineHeight: 1.05, letterSpacing: '-0.02em', color: C.white, ...fadeUp(localFrame, 0) }}>{text}</div>
+export const Headline: React.FC<{ text: string; stat?: { text: string; color: 'ice' | 'amber' }; localFrame: number; big?: boolean }> = ({ text, stat, localFrame, big }) => (
+  <div style={{ position: 'absolute', top: big ? HEADLINE_TOP - 20 : HEADLINE_TOP, left: theme.layout.padX, right: theme.safe.right }}>
+    <div style={{ fontFamily: theme.font.sans, fontWeight: 800, fontSize: big ? 96 : 76, lineHeight: 1.05, letterSpacing: '-0.02em', color: C.white, ...fadeUp(localFrame, 0) }}>{text}</div>
     {stat ? (
       <div style={{ marginTop: 22, fontFamily: theme.font.mono, fontSize: 46, letterSpacing: '0.02em', textTransform: 'uppercase',
         color: stat.color === 'ice' ? C.ice : C.amber, ...fadeUp(localFrame, 8) }}>{stat.text}</div>
@@ -51,7 +51,7 @@ export const Citation: React.FC<{ source: string; year: number; detail?: string;
 
 /** Progress spine: numbered chips that unlock as the script reaches each step. */
 export const Spine: React.FC<{ labels: string[]; states: StepState[] }> = ({ labels, states }) => (
-  <div style={{ position: 'absolute', top: 1118, left: theme.layout.padX + 60, right: theme.layout.padX + 120, display: 'flex', gap: 14 }}>
+  <div style={{ position: 'absolute', top: theme.layout.visualBottom - 52, left: theme.layout.padX + 60, right: theme.layout.padX + 120, display: 'flex', gap: 14 }}>
     {labels.map((l, i) => {
       const s = states[i];
       const color = s === 'done' ? C.ice : s === 'active' ? C.amber : C.quiet;

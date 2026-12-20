@@ -1,0 +1,114 @@
+{
+  "id": "_demo-cold-open",
+  "opener": "closeup",
+  "length": "short",
+  "title": "DEMO (not for posting): cold open + 30-40 s length test",
+  "hook": "One shot to the chin. Lights out.",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "spine": [
+    "The lever",
+    "The spin",
+    "The fix"
+  ],
+  "description": "Demo render of the 20 Dec cold-open opener and the short-length variant, reusing the chin knockout topic.",
+  "pinnedComment": "Power puncher or fast puncher: who scares you more?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "One clean shot to the *chin* switches off a UFC fighter. It's not power. It's a lever.",
+      "headline": "One shot. Lights out.",
+      "visual": {
+        "kind": "figure",
+        "pose": "stand",
+        "highlight": "head",
+        "label": "Chin"
+      },
+      "claim": false
+    },
+    {
+      "id": "lever",
+      "line": "Your head pivots on your neck. The chin sits far from that pivot, like the end of a long *wrench*.",
+      "subheader": "Step 01 · The lever",
+      "headline": "The chin is a wrench",
+      "visual": {
+        "kind": "lever",
+        "pivot": "Neck",
+        "dEffort": 3,
+        "dLoad": 1
+      },
+      "claim": false,
+      "step": 1
+    },
+    {
+      "id": "spin",
+      "line": "Knockout hits spun the head almost *twice* as fast as hits that didn't.",
+      "subheader": "Step 02 · The spin",
+      "citation": {
+        "source": "Lota et al., Br Med Bull",
+        "year": 2022,
+        "detail": "11,280 vs 6,146 rad/s²"
+      },
+      "visual": {
+        "kind": "compare",
+        "a": {
+          "label": "No KO",
+          "value": 6146
+        },
+        "b": {
+          "label": "KO",
+          "value": 11280
+        },
+        "unit": "rad/s² · head spin"
+      },
+      "claim": true,
+      "step": 2
+    },
+    {
+      "id": "brain",
+      "line": "Your brain floats inside your skull. Spin the head fast enough and the brain twists too. Lights *out*.",
+      "subheader": "Inside the head",
+      "headline": "The brain twists",
+      "visual": {
+        "kind": "anatomy",
+        "region": "neck-arm",
+        "action": "stretch",
+        "label": "Head whips"
+      },
+      "claim": true,
+      "step": 2
+    },
+    {
+      "id": "payoff",
+      "line": "That's why fighters tuck the chin and train the neck. Every extra pound of neck strength cut concussion odds by five percent. It's not how hard. It's where. The *chin*.",
+      "subheader": "Step 03 · The fix",
+      "headline": "Train the neck",
+      "visual": {
+        "kind": "figure",
+        "pose": "stand",
+        "highlight": "neck",
+        "focus": true,
+        "label": "Tuck + brace"
+      },
+      "claim": true,
+      "step": 3
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "spin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351374",
+      "note": "Lota et al. 2022 systematic review: hooks/jabs causing loss of consciousness averaged 11,279.5 rad/s² vs 6,145.5 rad/s² without (1.8x)"
+    },
+    {
+      "beatId": "brain",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351374",
+      "note": "Same review: rotational head acceleration is the key mechanism of traumatic brain injury / LOC in combat sports"
+    },
+    {
+      "beatId": "payoff",
+      "url": "https://read.qxmd.com/read/24930131/neck-strength-a-protective-factor-reducing-risk-for-concussion-in-high-school-sports",
+      "note": "Collins et al. 2014, J Prim Prev, 6,704 high school athletes: each 1 lb of neck strength, concussion odds -5% (OR 0.95)"
+    }
+  ]
+}
