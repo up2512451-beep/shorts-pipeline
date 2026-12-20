@@ -14,6 +14,7 @@ import { Figure } from './Figure';
 import { Speedometer } from './Speedometer';
 import { Impact } from './Impact';
 import { Anatomy } from './Anatomy';
+import { Scene } from './Scene';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
@@ -33,6 +34,8 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
     case 'speedometer': return <Speedometer {...base} value={v.value} unit={v.unit} label={v.label} max={v.max} />;
     case 'impact': return <Impact {...base} label={v.label} value={v.value} unit={v.unit} kit={v.kit} />;
     case 'anatomy': return <Anatomy {...base} region={v.region} action={v.action} label={v.label} />;
+    case 'scene': return <Scene {...base} setting={v.setting} pose={v.pose} kit={v.kit} highlight={v.highlight} shots={v.shots} ruler={v.ruler}
+      distance={v.distance} compare={v.compare} estimate={v.estimate} label={v.label} />;
     case 'hero': return <Hero clip={v.clip} />; // make-short swaps in the fallback when the clip is missing
   }
 }

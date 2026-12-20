@@ -27,8 +27,9 @@ export function validateEpisode(e: Episode): string[] {
   for (const b of e.beats) if (b.claim && !sourced.has(b.id)) errors.push(`beat "${b.id}" makes a claim with no source`);
   for (const b of e.legacyLayers ? [] : e.beats) {
     const x = b as Beat & { headline?: string; stat?: unknown; citation?: unknown };
-    const layers = 1 + [x.headline, x.stat, x.citation].filter(Boolean).length;
-    if (layers > MAX_TEXT_LAYERS) errors.push(`beat "${b.id}" has ${layers} text layers (max ${MAX_TEXT_LAYERS}: captions + one of headline, stat, citation)`);
+    const estimate = b.visual.kind === 'scene' && b.visual.estimate;
+    const layers = 1 + [x.headline, x.stat, x.citation, estimate].filter(Boolean).length;
+    if (layers > MAX_TEXT_LAYERS) errors.push(`beat "${b.id}" has ${layers} text layers (max ${MAX_TEXT_LAYERS}: captions + one of headline, stat, citation, estimate card)`);
   }
   const ids = e.beats.map((b) => b.id);
   if (new Set(ids).size !== ids.length) errors.push('beat ids must be unique');

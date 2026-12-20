@@ -59,3 +59,10 @@ describe('legacyLayers', () => {
     expect(validateEpisode(e).join(' ')).not.toMatch(/text layers/);
   });
 });
+describe('scene estimate card', () => {
+  it('counts a "model estimate" card as a text layer', () => {
+    const e = fixture();
+    Object.assign(e.beats[1] as any, { headline: 'Short claim', visual: { kind: 'scene', setting: 'track', pose: 'sprint', estimate: '27 mph', label: 'x' } });
+    expect(validateEpisode(e).join(' ')).toMatch(/text layers/);
+  });
+});
