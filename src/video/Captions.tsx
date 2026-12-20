@@ -22,7 +22,7 @@ export const Captions: React.FC<{ aligned: Aligned[]; hideBeats: string[]; box?:
       position: 'absolute', top: box.top, left: (box.frameWidth - box.width) / 2, width: box.width,
       height: box.height, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
       fontFamily: theme.font.sans, fontWeight: theme.caption.weight, fontSize: size, lineHeight: theme.caption.lineHeight,
-      letterSpacing: theme.caption.letterSpacing, color: theme.color.white, opacity,
+      letterSpacing: theme.caption.letterSpacing, color: theme.color.white, opacity, textShadow: '0 4px 18px rgba(0,0,0,0.9)',
     }}>
       <span>{c.words.map((w, i) => (
         <span key={i} style={{ color: w.key ? theme.color.ice : undefined }}>{(i ? ' ' : '') + w.word}</span>

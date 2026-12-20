@@ -11,9 +11,9 @@ const fadeUp = (f: number, start: number) => ({
 });
 
 /** Big white beat headline (1-2 lines) + accent stat line, under the chapter tag. */
-export const Headline: React.FC<{ text: string; stat?: { text: string; color: 'ice' | 'amber' }; localFrame: number }> = ({ text, stat, localFrame }) => (
-  <div style={{ position: 'absolute', top: HEADLINE_TOP, left: theme.layout.padX, right: theme.safe.right }}>
-    <div style={{ fontFamily: theme.font.sans, fontWeight: 800, fontSize: 76, lineHeight: 1.05, letterSpacing: '-0.02em', color: C.white, ...fadeUp(localFrame, 0) }}>{text}</div>
+export const Headline: React.FC<{ text: string; stat?: { text: string; color: 'ice' | 'amber' }; localFrame: number; big?: boolean }> = ({ text, stat, localFrame, big }) => (
+  <div style={{ position: 'absolute', top: big ? HEADLINE_TOP - 20 : HEADLINE_TOP, left: theme.layout.padX, right: theme.safe.right }}>
+    <div style={{ fontFamily: theme.font.sans, fontWeight: 800, fontSize: big ? 96 : 76, lineHeight: 1.05, letterSpacing: '-0.02em', color: C.white, ...fadeUp(localFrame, 0) }}>{text}</div>
     {stat ? (
       <div style={{ marginTop: 22, fontFamily: theme.font.mono, fontSize: 46, letterSpacing: '0.02em', textTransform: 'uppercase',
         color: stat.color === 'ice' ? C.ice : C.amber, ...fadeUp(localFrame, 8) }}>{stat.text}</div>

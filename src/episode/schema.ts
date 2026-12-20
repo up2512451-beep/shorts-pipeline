@@ -69,5 +69,10 @@ export const EpisodeSchema = z.object({
   spine: z.array(z.string()).max(5).optional(), // visible progress chips (e.g. Step 1-3)
   platform: z.enum(['all', 'instagram']).default('all'), // instagram-only Reels may run up to 90 s // A/B test (Tim, 2026-12-15): end card vs mid-video follow prompt
   legacyLayers: z.boolean().optional(), // made before the 2-text-layer rule (2026-12-15); keeps its approved layout
+  // 2026-12-20 (Tim): ~1k-view plateau = viewers gone by 3-5 s. 'closeup' = cold open: the hook visual fills the frame,
+  // moves from frame 0, no chapter tag / spine for the hook beat. 'classic' = the layout every Short up to 19 Dec used.
+  opener: z.enum(['classic', 'closeup']).default('closeup'),
+  // 2026-12-20 (Tim): length A/B test. 'short' = 30-40 s (75-105 words), 'long' = 51-60 s (125-160 words).
+  length: z.enum(['short', 'long']).default('long'),
 });
 export type Episode = z.infer<typeof EpisodeSchema>;

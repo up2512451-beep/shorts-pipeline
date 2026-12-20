@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { EpisodeSchema, validateEpisode, type Visual, type Episode } from '../episode/validate';
 import { alignWords, type Heard } from '../timing/align';
-import { beatFrames, checkDuration } from '../timing/beats';
+import { beatFrames, checkDuration, SHORT_MAX_SECONDS } from '../timing/beats';
 import type { ShortProps } from '../video/props';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../../..');
@@ -42,7 +42,7 @@ export async function makeShort(dir: string, deps: Deps = defaultDeps): Promise<
   const heard: Heard[] = JSON.parse(readFileSync(join(dir, 'words.json'), 'utf8'));
   if (!heard.length) return { ok: false, errors: ['speech-to-text heard no words'] };
   const totalSec = heard.at(-1)!.end + TAIL;
-  const dur = checkDuration(totalSec, episode.platform === 'instagram' ? 90 : undefined);
+  const dur = checkDuration(totalSec, episode.platform === 'instagram' ? 90 : episode.length === 'short' ? SHORT_MAX_SECONDS : undefined);
   if (dur) return { ok: false, errors: [dur] };
 
   const ep = { ...episode, beats: episode.beats.map((b) => ({ ...b, visual: resolveHero(b.visual, dir) })) };
