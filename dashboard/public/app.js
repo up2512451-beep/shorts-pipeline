@@ -104,11 +104,10 @@ function renderHome(D, now) {
 
   const tiles = el('section', { class: 'grid g3' }, PLATFORMS.map((p) => platformTile(p, D[p])));
   const growth = growthCard('Growth: actual vs estimated', PLATFORMS, D, now, 'all');
-  const next = nextUpCard(D, now);
   const recent = el('section', { class: 'grid g3' }, PLATFORMS.map((p) => recentCard(p, D[p], now)));
   const out = [hero];
   if (anySeed) out.push(el('div', { class: 'warnbox' }, 'Some platforms show saved numbers, not live ones, until they are connected. ', el('a', { href: '#settings' }, 'Connect accounts')));
-  out.push(tiles, el('div', { class: 'grid g2' }, growth, next), el('h2', {}, 'Latest post on each platform'), recent);
+  out.push(tiles, growth, el('h2', {}, 'Latest post on each platform'), recent);
   return out;
 }
 
@@ -274,49 +273,6 @@ function lineChart(box, { series, from, to, now, height = 210 }) {
 }
 
 // ---------- next up ----------
-const STEPS = ['planned', 'scripted', 'voiced', 'rendered', 'approved', 'scheduled', 'posted'];
-function nextUpCard(D, now) {
-  const s = state.data.schedule || { items: [] };
-  const titles = PLATFORMS.map((p) => [p, D[p].videos.map((v) => (v.title || '').toLowerCase())]);
-  const items = (s.items || []).map((it) => {
-    const key = (it.title || '').toLowerCase().slice(0, 24);
-    const posted = {};
-    for (const [p, ts] of titles) if (key && ts.some((t) => t.includes(key))) posted[p] = true;
-    const allPosted = it.kind !== 'batch' && PLATFORMS.every((p) => posted[p]);
-    return { ...it, posted, status: allPosted ? 'posted' : it.status, t: it.slot ? Date.parse(it.slot) : null };
-  });
-  const open = items.filter((it) => it.status !== 'posted' && !(it.t && it.t < now - 2 * HOUR && it.kind === 'batch'));
-  const videos = open.filter((it) => it.kind !== 'batch').sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity));
-  const nextVid = videos[0];
-  const batches = open.filter((it) => it.kind === 'batch' && it.t).sort((a, b) => a.t - b.t);
-  const slot = futureSlots(now, (s.cadence && s.cadence.slotsUk) || ['13:00', '18:00'], 2)[0];
-  const card = el('section', { class: 'card next' }, el('div', { class: 'card-head' }, el('h2', {}, 'Next video'), el('span', { class: 'note' }, s.source && s.source.committedAt ? `Plan updated ${dayFmt(s.source.committedAt)}` : '')));
-  if (!nextVid) {
-    card.append(el('div', { class: 'empty' }, 'Nothing queued. The next batch fills this in.'));
-  } else {
-    const idx = Math.max(0, STEPS.indexOf(nextVid.status));
-    const t = nextVid.t;
-    card.append(
-      el('div', { class: 'vtitle', style: 'font-size:16px' }, nextVid.title),
-      el('div', { class: 'when' }, t ? when(t) : 'No slot yet'),
-      el('div', { class: 'count', 'data-count': t || '' }, t ? countdown(t - now) : `Next open slot: ${when(slot)}`),
-      el('div', { class: 'steps', role: 'img', 'aria-label': `Status: ${STEPS[idx]}` }, STEPS.map((st, i) => el('span', { class: i < idx ? 'done' : i === idx ? 'cur' : '' }))),
-      el('div', { class: 'step-names' }, STEPS.map((st, i) => el('span', { class: i === idx ? 'cur' : '' }, st))),
-      el('div', { class: 'pstat' }, PLATFORMS.map((p) => el('span', {}, el('i', { class: `dot ${CLS[p]}` }), `${NAMES[p]}: ${nextVid.posted[p] ? 'posted' : (nextVid.platforms && nextVid.platforms[p]) || 'not posted'}`))),
-      nextVid.note ? el('p', { class: 'note' }, nextVid.note) : null);
-  }
-  const later = [...videos.slice(1, 4), ...batches.slice(0, 2)];
-  if (later.length) card.append(el('div', { class: 'later' }, later.map((it) => el('div', {}, el('b', {}, it.t ? when(it.t) : 'No slot'), ' · ', it.title, it.kind === 'batch' ? '' : ` (${it.status})`))));
-  return card;
-}
-function countdown(ms) {
-  if (ms <= 0) return 'Due now';
-  const d = Math.floor(ms / DAY), h = Math.floor((ms % DAY) / HOUR), m = Math.floor((ms % HOUR) / 60e3), s = Math.floor((ms % 60e3) / 1000);
-  return `in ${d ? d + 'd ' : ''}${h}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
-}
-setInterval(() => { for (const c of document.querySelectorAll('[data-count]')) if (c.dataset.count) c.textContent = countdown(+c.dataset.count - Date.now()); }, 1000);
-
-// ---------- platform ----------
 function renderPlatform(p, D, now) {
   const P = D[p];
   const head = el('section', {},
