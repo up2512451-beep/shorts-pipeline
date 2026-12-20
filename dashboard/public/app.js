@@ -26,6 +26,45 @@ const el = (tag, attrs = {}, ...kids) => {
   return e;
 };
 const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : null);
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Odometer: each digit is a strip of 0-9 that rolls to its value. `from` is the last value shown.
+const lastShown = {};
+function roll(key, n, cls = 'num') {
+  const text = fmt(n);
+  const prev = lastShown[key] != null ? fmt(lastShown[key]) : null;
+  lastShown[key] = n;
+  const start = prev && prev.length === text.length ? prev : text.replace(/\d/g, '0');
+  const strips = [];
+  const box = el('span', { class: cls, 'aria-label': text, role: 'text' });
+  [...text].forEach((ch, i) => {
+    if (!/\d/.test(ch)) { box.append(el('span', { class: 'sep', 'aria-hidden': 'true' }, ch)); return; }
+    const strip = el('span', {}, Array.from({ length: 10 }, (_, d) => el('span', {}, String(d))));
+    const from = +start[i];
+    strip.style.transform = `translateY(-${from * 10}%)`;
+    strip.style.transitionDelay = `${(text.length - i) * 45}ms`;
+    strips.push([strip, +ch]);
+    box.append(el('span', { class: 'dg', 'aria-hidden': 'true' }, strip));
+  });
+  const go = () => strips.forEach(([st, d]) => { st.style.transform = `translateY(-${d * 10}%)`; });
+  if (reduced()) go(); else requestAnimationFrame(() => requestAnimationFrame(go));
+  return box;
+}
+
+// Sliding pill behind the active tab (top tabs on desktop, bottom nav on phones).
+function moveIndicators(h) {
+  const top = document.querySelector('.tabs');
+  const on = top.querySelector(`[data-tab="${h}"]`);
+  const ti = top.querySelector('.ind');
+  if (on) { ti.style.opacity = 1; ti.style.width = on.offsetWidth + 'px'; ti.style.transform = `translateX(${on.offsetLeft}px)`; } else ti.style.opacity = 0;
+  const bn = document.querySelector('.bottom-nav');
+  const links = [...bn.querySelectorAll('[data-tab]')];
+  const idx = links.findIndex((a) => a.dataset.tab === h);
+  const bi = bn.querySelector('.ind');
+  bi.style.opacity = idx < 0 ? 0 : 1;
+  if (idx >= 0) { bi.style.setProperty('--i', idx); bi.style.setProperty('--c', getComputedStyle(links[idx]).getPropertyValue('--c')); }
+}
+window.addEventListener('resize', () => moveIndicators((location.hash.slice(1) || 'home').split('?')[0]));
 
 // ---------- data ----------
 async function load(force = false) {
@@ -70,19 +109,25 @@ function derive(now) {
 
 // ---------- routing ----------
 window.addEventListener('hashchange', route);
+let lastView = null;
 function route() {
   const h = (location.hash.slice(1) || 'home').split('?')[0];
   for (const a of document.querySelectorAll('[data-tab]')) a.classList.toggle('on', a.dataset.tab === h);
+  moveIndicators(h);
   closeSheet();
   if (!state.data) return;
   document.getElementById('updated').textContent = state.at ? `Updated ${new Date(state.at).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' })}` : '';
   const now = Date.now();
   const D = derive(now);
+  const fresh = lastView !== h;
+  lastView = h;
+  $app.classList.toggle('enter', fresh);
+  $app.classList.toggle('still', !fresh);
   const view = PLATFORMS.includes(h) ? renderPlatform(h, D, now) : h === 'settings' ? renderSettings(D) : renderHome(D, now);
   const kids = [];
   if (state.error) kids.push(el('div', { class: 'errbox' }, `Last refresh failed: ${state.error}. Showing the last numbers.`));
   $app.replaceChildren(...[...kids, ...view].filter(Boolean));
-  window.scrollTo({ top: 0 });
+  if (fresh) window.scrollTo({ top: 0 });
 }
 
 // ---------- home ----------
@@ -91,15 +136,20 @@ function renderHome(D, now) {
   const watchKnown = PLATFORMS.filter((p) => Number.isFinite(D[p].account.watchHours));
   const anySeed = PLATFORMS.some((p) => !D[p].live);
   const totalViews = acc('views');
+  const bar = el('div', { class: 'lane-bar', role: 'img', 'aria-label': PLATFORMS.map((p) => `${NAMES[p]} ${fmt(D[p].account.views)}`).join(', ') },
+    PLATFORMS.map((p) => el('i', { class: CLS[p], 'data-share': totalViews ? (D[p].account.views || 0) / totalViews : 0 })));
+  const fill = () => bar.querySelectorAll('i').forEach((i) => { i.style.flexBasis = `calc(${(+i.dataset.share * 100).toFixed(2)}% - 2px)`; });
+  if ($app.classList.contains('still')) fill(); else requestAnimationFrame(() => requestAnimationFrame(fill));
   const hero = el('section', { class: 'hero' },
     el('div', {},
-      el('div', { class: 'kicker' }, 'All platforms · total views'),
-      el('div', { class: 'hero-total' }, fmt(totalViews)),
-      el('div', { class: 'split' }, PLATFORMS.map((p) => el('span', {}, el('i', { class: `dot ${CLS[p]}` }), `${NAMES[p]} ${short(D[p].account.views)}`)))),
+      el('div', { class: 'kicker' }, 'Views across all three platforms'),
+      roll('total', totalViews, 'hero-total')),
+    el('div', { class: 'lanes' }, bar,
+      el('div', { class: 'lane-keys' }, PLATFORMS.map((p) => el('span', {}, el('i', { class: `dot ${CLS[p]}` }), NAMES[p], el('b', {}, short(D[p].account.views)))))),
     el('div', { class: 'stats' },
-      stat('Watch time', hrs(acc('watchHours')), watchKnown.length < 3 ? `${watchKnown.map((p) => NAMES[p]).join(' + ') || 'None'} only` : 'All platforms'),
-      stat('Followers', fmt(acc('followers')), PLATFORMS.map((p) => `${ABBR[p]} ${fmt(D[p].account.followers)}`).join(' · ')),
-      stat('Videos', fmt(acc('videos')), PLATFORMS.map((p) => `${ABBR[p]} ${fmt(D[p].account.videos)}`).join(' · ')),
+      stat('Watch time', hrs(acc('watchHours')), watchKnown.length < 3 ? `${watchKnown.map((p) => NAMES[p]).join(' and ') || 'None'} only` : 'All platforms'),
+      stat('Followers', fmt(acc('followers')), PLATFORMS.map((p) => `${ABBR[p]} ${fmt(D[p].account.followers)}`).join(', ')),
+      stat('Videos', fmt(acc('videos')), PLATFORMS.map((p) => `${ABBR[p]} ${fmt(D[p].account.videos)}`).join(', ')),
       last24(D)));
 
   const tiles = el('section', { class: 'grid g3' }, PLATFORMS.map((p) => platformTile(p, D[p])));
@@ -107,7 +157,7 @@ function renderHome(D, now) {
   const recent = el('section', { class: 'grid g3' }, PLATFORMS.map((p) => recentCard(p, D[p], now)));
   const out = [hero];
   if (anySeed) out.push(el('div', { class: 'warnbox' }, 'Some platforms show saved numbers, not live ones, until they are connected. ', el('a', { href: '#settings' }, 'Connect accounts')));
-  out.push(tiles, growth, el('h2', {}, 'Latest post on each platform'), recent);
+  out.push(tiles, growth, el('h2', { class: 'section' }, 'Latest post on each platform'), recent);
   return out;
 }
 
@@ -124,21 +174,21 @@ function last24(D) {
       covered++;
     }
   }
-  return covered ? stat('Last 24 hours', '+' + fmt(gained), 'Views gained, all platforms') : stat('Last 24 hours', '—', 'Shows once a day of history is saved');
+  return covered ? stat('Last 24 hours', '+' + fmt(gained), 'Views gained, all platforms', gained > 0 ? 'up' : '') : stat('Last 24 hours', '—', 'Shows once a day of history is saved');
 }
 
-function stat(k, v, s) { return el('div', { class: 'stat' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), s ? el('div', { class: 's' }, s) : null); }
+function stat(k, v, s, cls = '') { return el('div', { class: 'stat' }, el('div', { class: 'k' }, k), el('div', { class: `v ${cls}` }, v), s ? el('div', { class: 's' }, s) : null); }
 
 function srcBadge(P) {
   if (P.d && P.d.error && P.connected) return el('span', { class: 'badge-src err', title: P.d.error }, 'Error');
-  if (P.live) return el('span', { class: 'badge-src live' }, '● Live');
+  if (P.live) return el('span', { class: 'badge-src live' }, el('i'), 'Live');
   return el('span', { class: 'badge-src' }, P.d && P.d.updatedAt ? `Saved ${dayFmt(P.d.updatedAt)}` : 'Not connected');
 }
 
 function platformTile(p, P) {
   return el('a', { class: `card ptile ${CLS[p]}`, href: `#${p}` },
-    el('div', { class: 'row' }, el('h2', {}, NAMES[p]), srcBadge(P)),
-    el('div', { class: 'row', style: 'margin-top:8px' }, el('div', {}, el('div', { class: 'big' }, fmt(P.account.views)), el('div', { class: 'sub' }, 'views'))),
+    el('div', { class: 'row' }, el('h2', {}, el('i', { class: `dot ${CLS[p]}` }), NAMES[p]), srcBadge(P)),
+    roll(`tile-${p}`, P.account.views, 'big'), el('div', { class: 'sub' }, 'views'),
     el('div', { class: 'mini' },
       el('div', {}, el('b', {}, fmt(P.account.followers)), FOLLOW[p]),
       el('div', {}, el('b', {}, hrs(P.account.watchHours)), 'Watch time'),
@@ -148,7 +198,7 @@ function platformTile(p, P) {
 function recentCard(p, P, now) {
   const vids = P.videos.slice(0, 1);
   return el('section', { class: `card ${CLS[p]}` },
-    el('div', { class: 'card-head' }, el('h2', {}, NAMES[p]), el('a', { href: `#${p}`, class: 'note' }, `All ${P.videos.length} posts →`)),
+    el('div', { class: 'card-head' }, el('h2', {}, NAMES[p]), el('a', { href: `#${p}`, class: 'more' }, `See all ${P.videos.length}`)),
     vids.length ? el('div', { class: 'vlist' }, vids.map((v) => videoRow(p, v, P, P.asOf))) : el('div', { class: 'empty' }, 'No posts yet.'));
 }
 
@@ -201,10 +251,11 @@ function growthCard(title, platforms, D, now, colorKey) {
   const box = el('div', { class: 'chart' });
   const card = el('section', { class: 'card' },
     el('div', { class: 'card-head' }, el('div', {}, el('h2', {}, title), el('p', { class: 'sub' },
-      ratio == null ? 'Not enough data yet.' : `${fmt(actNow)} views now vs ${fmt(estNow)} estimated, ${ratio >= 1 ? `${ratio.toFixed(2)}x ahead` : `${Math.round(ratio * 100)}% of the estimate`}.`))),
+      ratio == null ? 'Not enough data yet.' : [`${fmt(actNow)} views now against ${fmt(estNow)} estimated, `, el('span', { class: 'ratio' }, ratio >= 1 ? `${ratio.toFixed(2)}x ahead` : `${Math.round(ratio * 100)}% of the estimate`), '.']))),
     el('div', { class: 'legend' }, el('span', {}, el('i', { style: `--c:${COLOR[colorKey]}` }), 'Actual'), el('span', {}, el('i', { class: 'dash', style: '--c:var(--slate)' }), 'Estimated (2 posts a day continue)')),
     box,
     el('p', { class: 'note' }, 'Estimate = every Short following its own topic estimate (open a post to see why), summed. Planned posts use the platform starting point. The actual line starts when tracking began.'));
+  if ($app.classList.contains('still')) box.dataset.drawn = '1';
   requestAnimationFrame(() => lineChart(box, {
     from: g.from, to: g.to, now,
     series: [{ name: 'Estimated', color: 'var(--slate)', dashed: true, points: g.est }, { name: 'Actual', color: COLOR[colorKey], points: g.act, dots: true }],
@@ -223,7 +274,7 @@ function lineChart(box, { series, from, to, now, height = 210 }) {
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
     svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', series.map((s) => s.name).join(' and ') + ' views over time');
-    const add = (tag, a, parent = svg) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); parent.append(n); return n; };
+    const add = (tag, a, parent = svg) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) if (v != null && v !== "") n.setAttribute(k, v); parent.append(n); return n; };
     const g = add('g', { class: 'grid' });
     for (let i = 0; i <= 3; i++) {
       const v = (ymax / 1.08) * (i / 3);
@@ -236,17 +287,35 @@ function lineChart(box, { series, from, to, now, height = 210 }) {
       const tx = add('text', { x: x(t), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === ticks ? 'end' : 'middle' }); tx.textContent = dayFmt(t);
     }
     if (now > from && now < to) {
-      add('line', { x1: x(now), x2: x(now), y1: m.t, y2: H - m.b, stroke: 'var(--line)', 'stroke-dasharray': '2 3' });
+      add('line', { x1: x(now), x2: x(now), y1: m.t, y2: H - m.b, style: 'stroke:var(--hair-2)', 'stroke-dasharray': '2 3' });
       const nt = add('text', { x: x(now) + 4, y: m.t + 10 }); nt.textContent = 'now';
     }
     for (const s of series) {
       if (!s.points.length) continue;
       const d = s.points.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
-      add('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.dashed ? 1.6 : 2.4, 'stroke-dasharray': s.dashed ? '5 4' : 'none', 'stroke-linejoin': 'round' });
-      if (s.dots) for (const p of s.points.length <= 40 ? s.points : [s.points[s.points.length - 1]]) add('circle', { cx: x(p[0]), cy: y(p[1]), r: 3, fill: s.color });
+      const anim = box.dataset.drawn ? '' : ' draw';
+      if (!s.dashed) {
+        const gid = 'g' + Math.random().toString(36).slice(2, 8);
+        const defs = add('defs', {});
+        const lg = add('linearGradient', { id: gid, x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
+        add('stop', { offset: 0, style: `stop-color:${s.color};stop-opacity:.22` }, lg);
+        add('stop', { offset: 1, style: `stop-color:${s.color};stop-opacity:0` }, lg);
+        const last = s.points[s.points.length - 1];
+        add('path', { class: anim ? 'area' : '', d: `${d}L${x(last[0]).toFixed(1)},${y(0)}L${x(s.points[0][0]).toFixed(1)},${y(0)}Z`, fill: `url(#${gid})` });
+      }
+      add('path', { class: (s.dashed ? 'dashed' : '') + anim, pathLength: s.dashed ? null : 1, d, fill: 'none', style: `stroke:${s.color}`, 'stroke-width': s.dashed ? 1.6 : 2.6, 'stroke-dasharray': s.dashed ? '5 4' : null, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+      if (s.dots) {
+        const dg = add('g', { class: anim ? 'dots' : '' });
+        const pts = s.points.length <= 40 ? s.points.slice(0, -1) : [];
+        for (const p of pts) add('circle', { cx: x(p[0]), cy: y(p[1]), r: 2.5, style: `fill:${s.color}` }, dg);
+        const l = s.points[s.points.length - 1];
+        add('circle', { class: anim ? 'now-dot' : '', cx: x(l[0]), cy: y(l[1]), r: 7, style: `fill:${s.color};opacity:.25` });
+        add('circle', { cx: x(l[0]), cy: y(l[1]), r: 3.5, style: `fill:${s.color}`, class: anim ? 'now-dot' : '' });
+      }
     }
-    const cross = add('line', { y1: m.t, y2: H - m.b, stroke: 'var(--slate)', 'stroke-width': 1, opacity: 0 });
+    const cross = add('line', { class: 'cross', y1: m.t, y2: H - m.b, style: 'stroke:var(--slate)', 'stroke-width': 1, opacity: 0 });
     box.replaceChildren(svg);
+    box.dataset.drawn = '1';
     const tip = document.getElementById('tip');
     const move = (ev) => {
       const r = svg.getBoundingClientRect();
@@ -275,18 +344,19 @@ function lineChart(box, { series, from, to, now, height = 210 }) {
 // ---------- next up ----------
 function renderPlatform(p, D, now) {
   const P = D[p];
-  const head = el('section', {},
-    el('div', { style: 'display:flex;align-items:center;gap:10px;justify-content:space-between' },
-      el('div', {}, el('div', { class: 'kicker' }, P.account.name || NAMES[p]), el('h1', {}, NAMES[p])), srcBadge(P)),
+  const head = el('section', { class: `phead ${CLS[p]}` },
+    el('div', { class: 'row' },
+      el('div', {}, el('h1', {}, el('i', { class: 'dot' }), NAMES[p]), el('div', { class: 'sub' }, P.account.name || '')), srcBadge(P)),
+    el('div', {}, el('div', { class: 'kicker' }, 'Total views'), roll(`page-${p}`, P.account.views, 'hero-total')),
     P.d.error && P.connected ? el('div', { class: 'errbox', style: 'margin-top:10px' }, `Last refresh failed: ${P.d.error}`) : null,
     !P.connected ? el('div', { class: 'warnbox', style: 'margin-top:10px' }, `Showing saved numbers. `, el('a', { href: '#settings' }, `Connect ${NAMES[p]}`), ' for live stats.') : null);
   const stats = el('div', { class: 'stats' },
-    stat('Views', fmt(P.account.views), 'All time'),
     stat('Watch time', hrs(P.account.watchHours), p === 'tiktok' ? 'Not in TikTok\'s API' : p === 'youtube' ? 'Lags ~2 days' : 'Reels'),
     stat(FOLLOW[p], fmt(P.account.followers), ''),
-    stat('Videos', fmt(P.account.videos), `Starting point: ${fmt(P.base.value)} views by 30 days, adjusted per topic`));
+    stat('Videos', fmt(P.account.videos), ''),
+    stat('Estimate start', fmt(P.base.value), 'Views by 30 days, then adjusted per topic'));
   const growth = growthCard(`${NAMES[p]} growth: actual vs estimated`, [p], D, now, p);
-  const list = el('section', { class: `card ${CLS[p]}` }, el('div', { class: 'card-head' }, el('h2', {}, 'Every post'), el('span', { class: 'note' }, 'Tap one for its trend')),
+  const list = el('section', { class: `card ${CLS[p]}` }, el('div', { class: 'card-head' }, el('h2', {}, 'Every post'), el('span', { class: 'note' }, 'Tap a post for its trend')),
     P.videos.length ? el('div', { class: 'vlist' }, P.videos.map((v) => videoRow(p, v, P, P.asOf))) : el('div', { class: 'empty' }, 'No posts yet.'));
   const notes = (P.d.notes || []).map((n) => el('p', { class: 'note' }, n));
   return [head, stats, growth, list, ...notes];
@@ -324,18 +394,21 @@ function openVideo(p, id) {
   sheet.replaceChildren(...[
     el('div', { class: 'grab' }),
     el('button', { class: 'icon-btn close', 'aria-label': 'Close', onclick: closeSheet }, '✕'),
-    el('div', { class: 'kicker' }, `${NAMES[p]} · posted ${when(pub)}`),
+    el('div', { class: `kicker ${CLS[p]}` }, el('i', { class: 'dot' }), `${NAMES[p]}, posted ${when(pub)}`),
     P.live ? null : el('p', { class: 'note' }, `Saved numbers from ${when(at)}. Connect ${NAMES[p]} in Settings for live ones.`),
     el('h2', { id: 'sheet-title' }, v.title),
-    el('div', { class: 'explain' }, el('div', { class: 'phase' }, `${tr.phase} · ${tr.estimate.label}`), el('div', {}, tr.text)),
+    el('div', { class: `explain ${CLS[p]}` }, el('div', { class: 'phase' }, `${tr.phase}, ${tr.estimate.label.charAt(0).toLowerCase()}${tr.estimate.label.slice(1)}`), el('div', {}, tr.text)),
     estimateWhy(p, v),
     el('div', { class: 'legend' }, el('span', {}, el('i', { style: `--c:${COLOR[p]}` }), 'Actual'), el('span', {}, el('i', { class: 'dash', style: '--c:var(--slate)' }), 'Estimate for this topic')),
     box,
     el('div', { class: 'metrics' }, m),
-    link ? el('a', { class: 'btn', href: link, target: '_blank', rel: 'noopener' }, `Open on ${NAMES[p]} ↗`) : null].filter(Boolean));
-  document.getElementById('sheet-backdrop').hidden = false;
-  sheet.hidden = false;
-  sheet.querySelector('.close').focus();
+    link ? el('a', { class: 'btn', href: link, target: '_blank', rel: 'noopener' }, `Open on ${NAMES[p]}`) : null].filter(Boolean));
+  const bd = document.getElementById('sheet-backdrop');
+  clearTimeout(sheetTimer);
+  bd.hidden = false; sheet.hidden = false;
+  void sheet.offsetHeight;
+  bd.classList.add('open'); sheet.classList.add('open');
+  sheet.querySelector('.close').focus({ preventScroll: true });
   requestAnimationFrame(() => lineChart(box, { from: pub, to, now: at, height: 190, series: [{ name: 'Typical', color: 'var(--slate)', dashed: true, points: expPts }, { name: 'Actual', color: COLOR[p], points: actPts, dots: true }] }));
 }
 // Why this video's estimate is what it is: starting point × each topic factor.
@@ -347,10 +420,14 @@ function estimateWhy(p, v) {
   return el('details', { class: 'why' }, el('summary', {}, `Topic estimate: ${fmt(e.value)} views by 30 days`), el('ul', {}, rows));
 }
 
+let sheetTimer;
 function closeSheet() {
-  document.getElementById('sheet').hidden = true;
-  document.getElementById('sheet-backdrop').hidden = true;
+  const sheet = document.getElementById('sheet'), bd = document.getElementById('sheet-backdrop');
   document.getElementById('tip').hidden = true;
+  if (sheet.hidden) return;
+  sheet.classList.remove('open'); bd.classList.remove('open');
+  clearTimeout(sheetTimer);
+  sheetTimer = setTimeout(() => { sheet.hidden = true; bd.hidden = true; }, reduced() ? 0 : 320);
 }
 document.getElementById('sheet-backdrop').addEventListener('click', closeSheet);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
@@ -361,7 +438,7 @@ function renderSettings(D) {
   const msg = q.get('connected') ? el('div', { class: 'warnbox' }, `${NAMES[q.get('connected')] || 'Account'} connected. Its numbers appear within a minute.`) : q.get('error') ? el('div', { class: 'errbox' }, `Couldn't connect: ${q.get('error').replace(/-/g, ' ')}`) : null;
   const rows = PLATFORMS.map((p) => {
     const P = D[p];
-    const status = !P.configured ? 'Needs setting up first (see the setup guide)' : P.connected ? (P.d.error ? `Connected, last refresh failed: ${P.d.error}` : `Connected · updated ${P.d.updatedAt ? when(P.d.updatedAt) : 'soon'}`) : 'Not connected';
+    const status = !P.configured ? 'Needs setting up first (see the setup guide)' : P.connected ? (P.d.error ? `Connected, last refresh failed: ${P.d.error}` : `Connected, updated ${P.d.updatedAt ? when(P.d.updatedAt) : 'soon'}`) : 'Not connected';
     return el('div', { class: 'conn' },
       el('div', {}, el('div', { style: 'font-weight:600;color:var(--white)' }, NAMES[p]), el('div', { class: 'note' }, status)),
       P.connected ? el('button', { class: 'btn danger', onclick: async () => { await fetch(`/api/disconnect?p=${p}`, { method: 'POST' }); load(); } }, 'Disconnect')
@@ -373,9 +450,9 @@ function renderSettings(D) {
   return [
     el('h1', {}, 'Settings'), msg,
     el('section', { class: 'card' }, el('h2', {}, 'Accounts'), el('p', { class: 'sub' }, 'Stats refresh every 30 minutes, and when you open the app.'), ...rows),
-    el('section', { class: 'card' }, el('h2', {}, 'How estimates work'), el('div', { class: 'later', style: 'border:0;padding:0' }, base),
+    el('section', { class: 'card' }, el('h2', {}, 'How estimates work'), el('div', { class: 'later' }, base),
       el('p', { class: 'note' }, 'Each Short gets its own estimate from what it is about, not from how your earlier videos did: the starting point above, adjusted for each topic factor below (plus any extra notes, like a news peg). Views are expected to rise fast in the first day, then flatten. The trend text compares the last 24 hours with the 24 hours before.'), rules),
-    el('section', { class: 'card' }, el('h2', {}, 'Install on your phone'), el('p', { class: 'sub' }, 'iPhone: Safari → Share → Add to Home Screen. Android: Chrome menu → Install app. Windows: the install icon in the Edge or Chrome address bar.')),
+    el('section', { class: 'card' }, el('h2', {}, 'Install on your phone'), el('p', { class: 'sub' }, 'iPhone: in Safari, tap Share, then Add to Home Screen. Android: open the Chrome menu and tap Install app. Windows: click the install icon in the Edge or Chrome address bar.')),
     el('a', { class: 'btn', href: '/logout' }, 'Sign out'),
   ];
 }
