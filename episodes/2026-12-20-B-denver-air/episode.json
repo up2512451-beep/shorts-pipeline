@@ -33,12 +33,15 @@
       "subheader": "Step 01 · Thin air",
       "headline": "Less oxygen in",
       "visual": {
-        "kind": "figure",
+        "kind": "scene",
+        "setting": "field",
         "pose": "stand",
         "kit": "football",
         "highlight": "torso",
-        "view": "closeup",
-        "focus": true,
+        "shots": [
+          "wide",
+          "xray"
+        ],
         "label": "Oxygen in"
       },
       "claim": false,
@@ -92,8 +95,19 @@
       "subheader": "Step 03 · The twist",
       "headline": "Punts fly farther",
       "visual": {
-        "kind": "trajectory",
-        "angleDeg": 50,
+        "kind": "scene",
+        "setting": "field",
+        "pose": "stand",
+        "kit": "football",
+        "highlight": "legs",
+        "shots": [
+          "wide",
+          "topdown"
+        ],
+        "distance": {
+          "value": 5,
+          "unit": "yd"
+        },
         "label": "+5 yd punt"
       },
       "claim": true,
