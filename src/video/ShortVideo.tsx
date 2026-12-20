@@ -16,7 +16,7 @@ import { impactState } from './visuals/timers';
 
 const Subheader: React.FC<{ text: string; localFrame: number }> = ({ text, localFrame }) => (
   <div style={{
-    position: 'absolute', top: theme.layout.subheaderY, left: theme.layout.padX, right: theme.layout.padX,
+    position: 'absolute', top: theme.layout.subheaderY, left: theme.layout.padX, right: theme.safe.right,
     fontFamily: theme.font.sans, fontWeight: theme.subheader.weight, fontSize: theme.subheader.size,
     letterSpacing: theme.subheader.letterSpacing, textTransform: theme.subheader.textTransform, color: theme.color.quiet,
     opacity: interpolate(localFrame, [0, 6], [0, 1], { extrapolateRight: 'clamp' }),
@@ -50,7 +50,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
             {beat.headline ? <Headline text={beat.headline} stat={beat.stat} localFrame={i === 0 ? local + 16 : local} /> : null}
             <div style={{ position: 'absolute', top: box.top, left: 0, width: theme.width, height: box.height, overflow: 'visible' }}>
               <div style={{ position: 'absolute', left: (theme.width - 1080 * box.scale) / 2, top: box.offsetY, width: 1080, height: 1040, transform: `scale(${box.scale})`, transformOrigin: 'top left' }}>
-                {renderVisual(beat.visual, local, bf.duration, beat.line)}
+                {renderVisual(beat.visual, i === 0 ? local + 24 : local, bf.duration, beat.line)}
               </div>
             </div>
             {beat.citation ? <Citation {...beat.citation} localFrame={local} /> : null}

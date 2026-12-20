@@ -34,6 +34,6 @@ export function chunkCaptions(aligned: Aligned[], fps: number, maxWords = 4, max
 /** Rough width of Inter ExtraBold text: ~0.58 em per character. */
 export const estimateWidth = (text: string, sizePx: number) => text.length * 0.58 * sizePx;
 
-export function fitFontSize(text: string, maxWidthPx = 960, basePx = 88): number {
+export function fitFontSize(text: string, maxWidthPx = 720, basePx = 88): number {
   return Math.min(basePx, Math.floor(maxWidthPx / (text.length * 0.58)));
 }

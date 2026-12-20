@@ -21,7 +21,7 @@ export const Compare: React.FC<VisualProps & { a: { label: string; value: number
         return (
           <g key={v.label}>
             {box(200, Math.max(h, 1), 200).map((pts, i) => <Wire key={i} pts={pts} yaw={-0.6} pitch={0.35} cx={x} cy={base} color={color} width={2.5} />)}
-            <Label x={x} y={base + 110} anchor="middle" color={C.quiet}>{v.label.toUpperCase()}</Label>
+            <Label x={x} y={base - h - 130} anchor="middle" color={C.quiet} opacity={g}>{v.label.toUpperCase()}</Label>{/* above the number: the bottom row is the spine strip + citation card */}
             <Label x={x} y={base - h - 70} anchor="middle" color={color} size={44} opacity={g}>{formatValue(v.value)}</Label>
           </g>
         );

@@ -1,0 +1,135 @@
+{
+  "id": "2026-12-19-B-cold-football",
+  "title": "Why do NFL footballs go soft in freezing games?",
+  "hook": "In freezing games, the football goes soft",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "spine": [
+    "The rule",
+    "The cold",
+    "The twist"
+  ],
+  "description": "In a freezing NFL game the football loses air pressure without anyone touching it. Refs check balls at 12.5 to 13.5 psi in a warm locker room; cool the air inside to 20°F and a 12.5 psi ball drops to about 10 psi (ideal gas law).\nSources:\nhttps://operations.nfl.com/updates/the-game/preparing-the-footballs-for-nfl-games\nhttps://www.cmu.edu/physics/news-events/news-archive/2015/deflate-gate.html\n#sportscience #physics #nfl",
+  "pinnedComment": "Cold ball or cold hands: which hurts a QB more?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "In a freezing NFL game, the *football* itself goes soft. Nobody touches it. Sport science says the cold steals its air.",
+      "subheader": "NFL · sport science",
+      "headline": "The ball goes soft",
+      "visual": {
+        "kind": "figure",
+        "pose": "stance",
+        "kit": "football",
+        "highlight": "arms",
+        "label": "Cold ball"
+      },
+      "claim": false
+    },
+    {
+      "id": "rule",
+      "line": "By the rules, every game ball is pumped to twelve and a half to thirteen and a half *psi*. Refs check them in a warm locker room, about seventy two degrees.",
+      "subheader": "Step 01 · The rule",
+      "citation": {
+        "source": "NFL Football Operations",
+        "year": 2024,
+        "detail": "Game balls approved at 12.5 to 13.5 PSI"
+      },
+      "visual": {
+        "kind": "counter",
+        "value": 12.5,
+        "decimals": 1,
+        "unit": "psi",
+        "label": "Legal minimum"
+      },
+      "claim": true,
+      "step": 1
+    },
+    {
+      "id": "cold",
+      "line": "But that air is just tiny molecules hitting the inside of the ball. Cool them down and they slow, hit softer, and the *pressure* drops. Like car tires on a cold morning.",
+      "subheader": "Step 02 · The cold",
+      "headline": "Colder air pushes less",
+      "visual": {
+        "kind": "graph",
+        "points": [[0, 8.8], [20, 9.9], [32, 10.5], [50, 11.4], [72, 12.5]],
+        "xLabel": "Field temp °F",
+        "yLabel": "Ball psi"
+      },
+      "claim": true,
+      "step": 2
+    },
+    {
+      "id": "buffalo",
+      "line": "So carry a twelve and a half psi ball out into a twenty degree night in Buffalo. It falls to about *ten*. Same ball. Same air.",
+      "subheader": "Step 02 · The cold",
+      "citation": {
+        "source": "CMU Physics, ideal gas law",
+        "year": 2015,
+        "detail": "72°F to 20°F: 12.5 → ~9.9 psi"
+      },
+      "visual": {
+        "kind": "compare",
+        "a": { "label": "Locker room", "value": 12.5 },
+        "b": { "label": "20°F field", "value": 9.9 },
+        "unit": "psi"
+      },
+      "claim": true,
+      "step": 2
+    },
+    {
+      "id": "twist",
+      "line": "Here's the twist. That means in a freezing game, almost every ball on the field ends up *under* the legal limit. Physicists said the cold explains part of Deflategate.",
+      "subheader": "Step 03 · The twist",
+      "visual": {
+        "kind": "counter",
+        "value": 2.6,
+        "decimals": 1,
+        "unit": "psi",
+        "label": "Lost to the cold"
+      },
+      "claim": true,
+      "step": 3,
+      "headline": "Legal ball, low psi"
+    },
+    {
+      "id": "payoff",
+      "line": "So when a quarterback misses in the snow, it's not just his frozen hands. The ball he practiced with went *soft*.",
+      "subheader": "Step 03 · The twist",
+      "headline": "The ball changed",
+      "visual": {
+        "kind": "figure",
+        "pose": "stance",
+        "kit": "football",
+        "highlight": "arms",
+        "view": "closeup",
+        "focus": true,
+        "label": "Softer ball"
+      },
+      "claim": false,
+      "step": 3
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "rule",
+      "url": "https://operations.nfl.com/updates/the-game/preparing-the-footballs-for-nfl-games",
+      "note": "NFL Football Operations: game balls within 12.5 to 13.5 PSI are approved; out-of-range balls reset to 13.0; inspected in the Officials' Locker Room before kickoff"
+    },
+    {
+      "beatId": "cold",
+      "url": "https://www.cmu.edu/physics/news-events/news-archive/2015/deflate-gate.html",
+      "note": "CMU Physics (2015): gauge + ~14.5 psi atmosphere = ~27 psi absolute; pressure scales with absolute temperature (ideal gas law); 72°F room to mid-40s outside drops a 12.5 psi ball to ~11 psi"
+    },
+    {
+      "beatId": "buffalo",
+      "url": "https://www.cmu.edu/physics/news-events/news-archive/2015/deflate-gate.html",
+      "note": "Our calc with CMU's method: 27 psia × (20+459.67)/(72+459.67) = 24.4 psia → ~9.9 psi gauge (−2.6 psi). Graph points from the same formula."
+    },
+    {
+      "beatId": "twist",
+      "url": "https://www.cmu.edu/physics/news-events/news-archive/2015/deflate-gate.html",
+      "note": "CMU: temperature alone may explain some, not all, of the ~2 psi drop reported in Deflategate"
+    }
+  ]
+}
