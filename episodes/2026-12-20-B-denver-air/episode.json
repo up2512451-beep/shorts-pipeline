@@ -1,0 +1,120 @@
+{
+  "id": "2026-12-20-B-denver-air",
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why do NFL teams gasp for air in Denver?",
+  "hook": "In Denver, every breath comes up short",
+  "heroShot": false,
+  "ctaVariant": "end",
+  "spine": [
+    "Thin air",
+    "Smaller engine",
+    "The twist"
+  ],
+  "description": "On Christmas the Bills play in Denver, a mile up. The air there is about 20% thinner, so every breath brings less oxygen, and a lab study found aerobic capacity drops about 6% per 1,000 m of altitude. Sport science of the Mile High edge.\nSources:\nhttps://www.aps.org/apsnews/2026/02/physics-mile-high-city\nhttps://link.springer.com/doi/10.1007/s00421-005-0081-9\nhttps://www.nbcnewyork.com/news/sports/nfl/nfl-christmas-schedule-games-2026-rams-seahawks/\n#sportscience #nfl #broncos",
+  "pinnedComment": "Denver air or Green Bay cold: which is harder?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "On Christmas, the Bills play in *Denver*. A mile up, every breath you take holds about twenty percent less air.",
+      "headline": "20% less air",
+      "visual": {
+        "kind": "figure",
+        "pose": "sprint",
+        "kit": "football",
+        "highlight": "torso",
+        "label": "Lungs"
+      },
+      "claim": true
+    },
+    {
+      "id": "oxygen",
+      "line": "Less air means less *oxygen* reaching your muscles. Your lungs work just as hard and get less back.",
+      "subheader": "Step 01 · Thin air",
+      "headline": "Less oxygen in",
+      "visual": {
+        "kind": "figure",
+        "pose": "stand",
+        "kit": "football",
+        "highlight": "torso",
+        "view": "closeup",
+        "focus": true,
+        "label": "Oxygen in"
+      },
+      "claim": false,
+      "step": 1
+    },
+    {
+      "id": "study",
+      "line": "In a lab, athletes lost about six percent of their aerobic *engine* for every thousand meters up. At Denver's height, that's about eight percent.",
+      "subheader": "Step 02 · Smaller engine",
+      "citation": {
+        "source": "Wehrlin & Hallén, Eur J Appl Physiol",
+        "year": 2006,
+        "detail": "VO2max −6.3% per 1,000 m"
+      },
+      "visual": {
+        "kind": "counter",
+        "value": 8,
+        "unit": "%",
+        "label": "Engine lost"
+      },
+      "claim": true,
+      "step": 2
+    },
+    {
+      "id": "refill",
+      "line": "Football is sprint, rest, sprint. That engine refills your legs between plays. Smaller engine, slower *refill*.",
+      "subheader": "Step 02 · Smaller engine",
+      "headline": "Slower refill",
+      "visual": {
+        "kind": "scene",
+        "setting": "field",
+        "pose": "drive",
+        "kit": "football",
+        "highlight": "legs",
+        "shots": [
+          "track",
+          "wide"
+        ],
+        "distance": {
+          "value": 40,
+          "unit": "yd"
+        },
+        "label": "Sprint, rest, sprint"
+      },
+      "claim": false,
+      "step": 2
+    },
+    {
+      "id": "twist",
+      "line": "The twist? Thin air helps one guy. Punts fly about five *yards* farther. In Denver, only the punter breathes easy.",
+      "subheader": "Step 03 · The twist",
+      "headline": "Punts fly farther",
+      "visual": {
+        "kind": "trajectory",
+        "angleDeg": 50,
+        "label": "+5 yd punt"
+      },
+      "claim": true,
+      "step": 3
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://www.aps.org/apsnews/2026/02/physics-mile-high-city",
+      "note": "APS News (2026): Denver at 5,280 ft; air pressure and density about 20% less than at sea level. Christmas game Bills at Broncos: NBC (https://www.nbcnewyork.com/news/sports/nfl/nfl-christmas-schedule-games-2026-rams-seahawks/)"
+    },
+    {
+      "beatId": "study",
+      "url": "https://link.springer.com/doi/10.1007/s00421-005-0081-9",
+      "note": "Wehrlin & Hallén 2006, Eur J Appl Physiol: 8 endurance athletes, 300-2,800 m simulated; VO2max fell 6.3% per 1,000 m. Our estimate: Denver 1,609 m - 300 m = 1.3 km × 6.3% ≈ 8%."
+    },
+    {
+      "beatId": "twist",
+      "url": "https://www.aps.org/apsnews/2026/02/physics-mile-high-city",
+      "note": "APS News: punters can send a football around five yards farther in Denver than at sea-level stadiums."
+    }
+  ]
+}
