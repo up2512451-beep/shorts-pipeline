@@ -1,0 +1,8 @@
+{
+  "_about": "Extra per-video analysis on top of the topic rules in public/model.js (TOPIC_FACTORS). match = regex on the post title/caption; m = multiplier; platforms optional. Add one when a Short has a news peg or a title problem the rules can't see.",
+  "notes": [
+    { "match": "wemby|wembanyama", "m": 1.3, "why": "Timely: Wembanyama's 46-point game (13 Dec) was all over US sports feeds that week" },
+    { "match": "nfl footballs? go(es)? soft|ball goes soft|soft in (the )?(cold|freezing)", "m": 1.25, "why": "Timely: late-December cold-weather NFL games make this a live question" },
+    { "match": "one jump changed the sport", "platforms": ["youtube"], "m": 0.8, "why": "The title hides the topic (no searchable words like 'high jump' or 'Fosbury')" }
+  ]
+}

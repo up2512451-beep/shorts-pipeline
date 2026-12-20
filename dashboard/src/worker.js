@@ -6,6 +6,7 @@ import * as tt from './tiktok.js';
 import { fetchSchedule } from './schedule.js';
 import seed from '../seed/seed.json';
 import bundledSchedule from '../schedule.json';
+import estimates from '../estimates.json';
 
 const PLATFORMS = ['youtube', 'instagram', 'tiktok'];
 const STALE_MS = 10 * 60e3;
@@ -147,7 +148,7 @@ async function refreshSchedule(env) {
 }
 
 async function data(env, ctx, force) {
-  const out = { now: new Date().toISOString(), platforms: {}, schedule: null };
+  const out = { now: new Date().toISOString(), platforms: {}, schedule: null, estimateNotes: estimates.notes || [] };
   const jobs = [];
   for (const p of PLATFORMS) {
     const tok = await env.KV.get(`tok:${p}`);

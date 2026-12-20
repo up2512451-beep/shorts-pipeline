@@ -115,7 +115,7 @@ export function trend(video, series, ctx, now) {
     lines.push(l);
   }
   if (est.ratio != null) {
-    const who = ctx.baseSource === 'own' ? 'a typical Kinetic Lab Short' : 'a typical new channel\'s Short';
+    const who = ctx.baseSource === 'topic' ? 'its topic estimate' : ctx.baseSource === 'own' ? 'a typical Kinetic Lab Short' : 'a typical new channel\'s Short';
     if (est.ratio >= 1.1) lines.push(`Running ${est.ratio.toFixed(1)}x ahead of ${who} at ${ageLabel(ageH)} old (about ${fmt(est.expected)} expected).`);
     else if (est.ratio <= 0.9) lines.push(`Running at ${pct(est.ratio * 100)} of ${who} at ${ageLabel(ageH)} old (about ${fmt(est.expected)} expected).`);
     else lines.push(`In line with ${who} at ${ageLabel(ageH)} old.`);
@@ -185,4 +185,66 @@ export function ukOffsetHours(t) {
 // Account total views over time from per-video histories: [[t, total], ...].
 export function accountSeries(histories, times) {
   return times.map((t) => [t, histories.reduce((a, s) => a + (viewsAt(s, t) ?? 0), 0)]);
+}
+
+// ---------- topic-based estimates ----------
+// Each video's 30-day estimate comes from what it is about, not from how the
+// channel's earlier videos did: a platform starting point (BENCHMARK_30D) times
+// a multiplier for each topic factor found in its title or caption.
+// Multipliers are [YouTube, Instagram, TikTok], from the performance review and
+// audience research (US men 18-34, sport-science Shorts).
+export const TOPIC_FACTORS = [
+  { id: 'star', re: /\b(bolt|wemby|wembanyama|lebron|curry|mahomes|messi|ronaldo|jordan|kobe|phelps|biles|ohtani|tyson|mcgregor|giannis|jokic|kelce|haaland|mbapp|judge|brady|ali)\b/i,
+    m: [1.4, 1.4, 1.3], why: 'Names a famous athlete people already search for' },
+  { id: 'us', re: /\b(nfl|nba|mlb|nhl|ufc|mma|boxing|boxer|fighters?|knock ?outs?|punch|super bowl|quarterback|touchdown|stinger|dunks?|basketball|baseball|pitchers?|linebackers?)\b|football player|🏈/i,
+    m: [1.3, 1.3, 1.2], why: 'US sport, the main audience (US men 18 to 34)' },
+  { id: 'limit', re: /why (can'?t|can ?not)|\bcan'?t\b|fastest|strongest|\blimits?\b|world record|any faster/i,
+    m: [1.25, 1.1, 1.1], why: 'A "why can\'t…" human-limit question, the format that holds viewers best' },
+  { id: 'fiction', re: /naruto|anime|rock lee|goku|marvel|superhero|what if|what happens if|\bmoon\b/i,
+    m: [0.55, 1.25, 1.0], why: 'What-if / fiction physics: few searches on YouTube, but shares well on Reels' },
+  { id: 'gym', re: /creatine|steroids?|protein|supplements?|\bgym\b|squat|bench press|deadlift/i,
+    m: [0.9, 1.15, 1.0], why: 'Gym and supplement topic: crowded on YouTube, saved a lot on Reels' },
+];
+const PIDX = { youtube: 0, instagram: 1, tiktok: 2 };
+
+// UK posting hour matters on YouTube: evening UK is lunchtime in the US.
+function slotFactor(platform, publishedAt) {
+  if (platform !== 'youtube' || !publishedAt) return null;
+  const t = Date.parse(publishedAt);
+  const h = (new Date(t).getUTCHours() + ukOffsetHours(t)) % 24;
+  if (h >= 16 && h <= 21) return { id: 'slot', m: 1.2, why: 'Posted in the UK evening slot (lunchtime in the US)' };
+  if (h >= 10 && h <= 15) return { id: 'slot', m: 0.85, why: 'Posted at UK midday (early morning in the US)' };
+  return null;
+}
+
+// notes: extra analysis per video (dashboard/estimates.json), e.g. a news peg.
+// Each: { match: "regex", platforms?: ["youtube"], m: 1.3, why: "..." }
+export function topicEstimate(platform, video, notes = []) {
+  const text = `${video.title || ''} ${video.caption || ''}`;
+  const base = BENCHMARK_30D[platform] ?? 500;
+  const factors = [];
+  for (const f of TOPIC_FACTORS) if (f.re.test(text)) factors.push({ id: f.id, m: f.m[PIDX[platform]], why: f.why });
+  const s = slotFactor(platform, video.publishedAt);
+  if (s) factors.push(s);
+  for (const n of notes || []) {
+    if (n.platforms && !n.platforms.includes(platform)) continue;
+    let re;
+    try { re = new RegExp(n.match, 'i'); } catch (e) { continue; }
+    if (re.test(text) && Number.isFinite(n.m)) factors.push({ id: 'note', m: n.m, why: n.why });
+  }
+  const mult = Math.min(3, Math.max(0.35, factors.reduce((a, f) => a * f.m, 1)));
+  return { value: base * mult, base, mult, factors: factors.filter((f) => f.m !== 1) };
+}
+
+// Estimated account views over time from per-video estimates:
+// items = [{ t: publish time ms, v: 30-day estimate }]. Returns [[t, views], ...].
+export function estimatedCurveItems(items, from, to, steps = 60) {
+  const out = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = from + ((to - from) * i) / steps;
+    let sum = 0;
+    for (const it of items) if (it.t <= t) sum += it.v * growthShape((t - it.t) / HOUR);
+    out.push([t, sum]);
+  }
+  return out;
 }

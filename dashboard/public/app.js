@@ -1,4 +1,4 @@
-import { PLATFORMS, HOUR, DAY, baseline, vsEstimate, trend, estimatedCurve, futureSlots, viewsAt, median, growthShape, ageLabel } from './model.js';
+import { PLATFORMS, HOUR, DAY, BENCHMARK_30D, vsEstimate, trend, estimatedCurveItems, futureSlots, viewsAt, median, growthShape, ageLabel, topicEstimate, TOPIC_FACTORS } from './model.js';
 
 const NAMES = { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok' };
 const ABBR = { youtube: 'YT', instagram: 'IG', tiktok: 'TT' };
@@ -58,7 +58,10 @@ function derive(now) {
     const live = P.connected && !P.seeded && !d.error;
     // Saved (not live) numbers are read at the time they were saved, not now.
     const asOf = live || !d.updatedAt ? now : Math.min(now, Date.parse(d.updatedAt));
-    const base = baseline(p, videos, asOf);
+    // Each video's estimate comes from its topic (see topicEstimate in model.js).
+    const notes = state.data.estimateNotes || [];
+    for (const v of videos) v._est = topicEstimate(p, v, notes);
+    const base = { value: BENCHMARK_30D[p], source: 'topic' };
     const medians = { avgViewPct: median(videos.map((v) => v.avgViewPct)), skipPct: median(videos.map((v) => v.skipPct)) };
     out[p] = { ...P, d, account: d.account || {}, videos, base, medians, history: P.history || {}, live, asOf };
   }
@@ -105,7 +108,7 @@ function renderHome(D, now) {
   const recent = el('section', { class: 'grid g3' }, PLATFORMS.map((p) => recentCard(p, D[p], now)));
   const out = [hero];
   if (anySeed) out.push(el('div', { class: 'warnbox' }, 'Some platforms show saved numbers, not live ones, until they are connected. ', el('a', { href: '#settings' }, 'Connect accounts')));
-  out.push(tiles, el('div', { class: 'grid g2' }, growth, next), el('h2', {}, 'Latest posts'), recent);
+  out.push(tiles, el('div', { class: 'grid g2' }, growth, next), el('h2', {}, 'Latest post on each platform'), recent);
   return out;
 }
 
@@ -144,14 +147,14 @@ function platformTile(p, P) {
 }
 
 function recentCard(p, P, now) {
-  const vids = P.videos.slice(0, 3);
+  const vids = P.videos.slice(0, 1);
   return el('section', { class: `card ${CLS[p]}` },
-    el('div', { class: 'card-head' }, el('h2', {}, NAMES[p]), el('a', { href: `#${p}`, class: 'note' }, 'All posts →')),
+    el('div', { class: 'card-head' }, el('h2', {}, NAMES[p]), el('a', { href: `#${p}`, class: 'note' }, `All ${P.videos.length} posts →`)),
     vids.length ? el('div', { class: 'vlist' }, vids.map((v) => videoRow(p, v, P, P.asOf))) : el('div', { class: 'empty' }, 'No posts yet.'));
 }
 
 function videoRow(p, v, P, now) {
-  const est = vsEstimate(v, P.base.value, now);
+  const est = vsEstimate(v, v._est.value, now);
   const scale = Math.max(v.views, est.expected, 1) * 1.15;
   const label = est.ratio == null ? est.label : est.ratio >= 1 ? `${est.ratio.toFixed(1)}x est.` : `${Math.round(est.ratio * 100)}% of est.`;
   return el('button', { class: `vrow ${CLS[p]}`, onclick: () => openVideo(p, v.id), 'aria-label': `${v.title}: ${fmt(v.views)} views, ${est.label}` },
@@ -174,7 +177,9 @@ function growthSeries(platforms, D, now, daysAhead = 14) {
   const est = [];
   for (let i = 0; i <= steps; i++) est.push([from + ((to - from) * i) / steps, 0]);
   for (const p of platforms) {
-    const c = estimatedCurve(D[p].base.value, D[p].videos.map((v) => v.publishedAt), from, to, steps, fut);
+    // Posted videos use their topic estimate; planned ones the platform starting point.
+    const items = D[p].videos.map((v) => ({ t: Date.parse(v.publishedAt), v: v._est.value })).concat(fut.map((t) => ({ t, v: BENCHMARK_30D[p] })));
+    const c = estimatedCurveItems(items, from, to, steps);
     c.forEach((pt, i) => { est[i][1] += pt[1]; });
   }
   // actual: sum of per-video histories at each snapshot time
@@ -195,13 +200,12 @@ function growthCard(title, platforms, D, now, colorKey) {
   const actNow = g.act[g.act.length - 1][1];
   const ratio = estNow > 0 ? actNow / estNow : null;
   const box = el('div', { class: 'chart' });
-  const own = platforms.every((p) => D[p].base.source === 'own');
   const card = el('section', { class: 'card' },
     el('div', { class: 'card-head' }, el('div', {}, el('h2', {}, title), el('p', { class: 'sub' },
       ratio == null ? 'Not enough data yet.' : `${fmt(actNow)} views now vs ${fmt(estNow)} estimated, ${ratio >= 1 ? `${ratio.toFixed(2)}x ahead` : `${Math.round(ratio * 100)}% of the estimate`}.`))),
     el('div', { class: 'legend' }, el('span', {}, el('i', { style: `--c:${COLOR[colorKey]}` }), 'Actual'), el('span', {}, el('i', { class: 'dash', style: '--c:var(--slate)' }), 'Estimated (2 posts a day continue)')),
     box,
-    el('p', { class: 'note' }, own ? 'Estimate = each Short following a typical Kinetic Lab Short\'s curve on that platform, summed.' : 'Estimate uses a new-channel benchmark where a platform has fewer than 3 Shorts at least 12 hours old, then switches to your own typical Short.', ' The actual line starts when tracking began.'));
+    el('p', { class: 'note' }, 'Estimate = every Short following its own topic estimate (open a post to see why), summed. Planned posts use the platform starting point. The actual line starts when tracking began.'));
   requestAnimationFrame(() => lineChart(box, {
     from: g.from, to: g.to, now,
     series: [{ name: 'Estimated', color: 'var(--slate)', dashed: true, points: g.est }, { name: 'Actual', color: COLOR[colorKey], points: g.act, dots: true }],
@@ -324,7 +328,7 @@ function renderPlatform(p, D, now) {
     stat('Views', fmt(P.account.views), 'All time'),
     stat('Watch time', hrs(P.account.watchHours), p === 'tiktok' ? 'Not in TikTok\'s API' : p === 'youtube' ? 'Lags ~2 days' : 'Reels'),
     stat(FOLLOW[p], fmt(P.account.followers), ''),
-    stat('Videos', fmt(P.account.videos), `Typical Short: ${fmt(P.base.value)} by 30 days`));
+    stat('Videos', fmt(P.account.videos), `Starting point: ${fmt(P.base.value)} views by 30 days, adjusted per topic`));
   const growth = growthCard(`${NAMES[p]} growth: actual vs estimated`, [p], D, now, p);
   const list = el('section', { class: `card ${CLS[p]}` }, el('div', { class: 'card-head' }, el('h2', {}, 'Every post'), el('span', { class: 'note' }, 'Tap one for its trend')),
     P.videos.length ? el('div', { class: 'vlist' }, P.videos.map((v) => videoRow(p, v, P, P.asOf))) : el('div', { class: 'empty' }, 'No posts yet.'));
@@ -341,10 +345,10 @@ function openVideo(p, id) {
   if (!v) return;
   const series = P.history[id] || [];
   const at = P.asOf;
-  const tr = trend(v, series, { platform: p, base30: P.base.value, baseSource: P.base.source, medians: P.medians }, at);
+  const tr = trend(v, series, { platform: p, base30: v._est.value, baseSource: 'topic', medians: P.medians }, at);
   const pub = Date.parse(v.publishedAt);
   const to = Math.max(now + 2 * DAY, pub + 7 * DAY);
-  const expPts = Array.from({ length: 61 }, (_, i) => { const t = pub + ((to - pub) * i) / 60; return [t, P.base.value * growthShape((t - pub) / HOUR)]; });
+  const expPts = Array.from({ length: 61 }, (_, i) => { const t = pub + ((to - pub) * i) / 60; return [t, v._est.value * growthShape((t - pub) / HOUR)]; });
   const actPts = [[pub, 0], ...series.filter((pt) => pt[0] > pub)];
   if (at - actPts[actPts.length - 1][0] > 5 * 60e3) actPts.push([at, v.views]);
   const box = el('div', { class: 'chart' });
@@ -368,7 +372,8 @@ function openVideo(p, id) {
     P.live ? null : el('p', { class: 'note' }, `Saved numbers from ${when(at)}. Connect ${NAMES[p]} in Settings for live ones.`),
     el('h2', { id: 'sheet-title' }, v.title),
     el('div', { class: 'explain' }, el('div', { class: 'phase' }, `${tr.phase} · ${tr.estimate.label}`), el('div', {}, tr.text)),
-    el('div', { class: 'legend' }, el('span', {}, el('i', { style: `--c:${COLOR[p]}` }), 'Actual'), el('span', {}, el('i', { class: 'dash', style: '--c:var(--slate)' }), 'Typical Short on ' + NAMES[p])),
+    estimateWhy(p, v),
+    el('div', { class: 'legend' }, el('span', {}, el('i', { style: `--c:${COLOR[p]}` }), 'Actual'), el('span', {}, el('i', { class: 'dash', style: '--c:var(--slate)' }), 'Estimate for this topic')),
     box,
     el('div', { class: 'metrics' }, m),
     link ? el('a', { class: 'btn', href: link, target: '_blank', rel: 'noopener' }, `Open on ${NAMES[p]} ↗`) : null].filter(Boolean));
@@ -377,6 +382,15 @@ function openVideo(p, id) {
   sheet.querySelector('.close').focus();
   requestAnimationFrame(() => lineChart(box, { from: pub, to, now: at, height: 190, series: [{ name: 'Typical', color: 'var(--slate)', dashed: true, points: expPts }, { name: 'Actual', color: COLOR[p], points: actPts, dots: true }] }));
 }
+// Why this video's estimate is what it is: starting point × each topic factor.
+function estimateWhy(p, v) {
+  const e = v._est;
+  const rows = [el('li', {}, `Starting point for a new channel's Short on ${NAMES[p]}: ${fmt(e.base)} views by 30 days`)];
+  for (const f of e.factors) rows.push(el('li', {}, el('b', {}, `${f.m >= 1 ? '+' : '−'}${Math.round(Math.abs(f.m - 1) * 100)}% `), f.why));
+  if (!e.factors.length) rows.push(el('li', {}, 'No topic factors found, so it stays at the starting point'));
+  return el('details', { class: 'why' }, el('summary', {}, `Topic estimate: ${fmt(e.value)} views by 30 days`), el('ul', {}, rows));
+}
+
 function closeSheet() {
   document.getElementById('sheet').hidden = true;
   document.getElementById('sheet-backdrop').hidden = true;
@@ -397,12 +411,14 @@ function renderSettings(D) {
       P.connected ? el('button', { class: 'btn danger', onclick: async () => { await fetch(`/api/disconnect?p=${p}`, { method: 'POST' }); load(); } }, 'Disconnect')
         : el('a', { class: 'btn primary', href: P.configured ? `/connect/${p}` : null, 'aria-disabled': P.configured ? null : 'true', style: P.configured ? '' : 'opacity:.5;pointer-events:none' }, 'Connect'));
   });
-  const base = PLATFORMS.map((p) => el('div', {}, el('b', {}, NAMES[p]), `: typical Short reaches ${fmt(D[p].base.value)} views by 30 days (${D[p].base.source === 'own' ? `from your last ${D[p].base.n} Shorts` : 'new-channel benchmark until 3 Shorts are 12 h old'}).`));
+  const base = PLATFORMS.map((p) => el('div', {}, el('b', {}, NAMES[p]), `: starting point ${fmt(D[p].base.value)} views by 30 days for a new channel's Short.`));
+  const rules = el('ul', { class: 'note' }, TOPIC_FACTORS.map((f) => el('li', {}, `${f.why}: YouTube ×${f.m[0]}, Instagram ×${f.m[1]}, TikTok ×${f.m[2]}`)),
+    el('li', {}, 'YouTube only: UK evening slot ×1.2, UK midday ×0.85'));
   return [
     el('h1', {}, 'Settings'), msg,
     el('section', { class: 'card' }, el('h2', {}, 'Accounts'), el('p', { class: 'sub' }, 'Stats refresh every 30 minutes, and when you open the app.'), ...rows),
     el('section', { class: 'card' }, el('h2', {}, 'How estimates work'), el('div', { class: 'later', style: 'border:0;padding:0' }, base),
-      el('p', { class: 'note' }, 'Each Short is compared with a typical Short of the same age on the same platform. Views rise fast in the first day, then flatten. The trend text compares the last 24 hours with the 24 hours before.')),
+      el('p', { class: 'note' }, 'Each Short gets its own estimate from what it is about, not from how your earlier videos did: the starting point above, adjusted for each topic factor below (plus any extra notes, like a news peg). Views are expected to rise fast in the first day, then flatten. The trend text compares the last 24 hours with the 24 hours before.'), rules),
     el('section', { class: 'card' }, el('h2', {}, 'Install on your phone'), el('p', { class: 'sub' }, 'iPhone: Safari → Share → Add to Home Screen. Android: Chrome menu → Install app. Windows: the install icon in the Edge or Chrome address bar.')),
     el('a', { class: 'btn', href: '/logout' }, 'Sign out'),
   ];

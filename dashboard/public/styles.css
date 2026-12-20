@@ -157,3 +157,9 @@ h2 { font-size: 17px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .icon-btn.spin svg { animation: none; } }
 
 @media (max-width: 560px) { .step-names span:not(.cur) { display: none; } .step-names { justify-content: flex-start; } }
+
+/* topic estimate breakdown in the video sheet */
+details.why { margin: 10px 0 4px; border: 1px solid var(--grid, #1E293B); border-radius: 10px; padding: 8px 12px; background: rgba(11, 18, 32, .6); }
+details.why summary { cursor: pointer; color: var(--white, #fff); font-weight: 600; }
+details.why ul { margin: 8px 0 2px; padding-left: 18px; color: var(--bone, #CBD5E1); font-size: 14px; line-height: 1.5; }
+details.why b { color: var(--ice, #38BDF8); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; }
