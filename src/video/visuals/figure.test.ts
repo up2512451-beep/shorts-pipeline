@@ -28,6 +28,11 @@ describe('poseJoints', () => {
     expect(lean('sprint')).toBeGreaterThan(lean('stand') + 20);
     expect(lean('stance')).toBeGreaterThan(lean('sprint'));
   });
+  it('crouches in the dip: hips well below standing hips, knees forward of the ankles', () => {
+    const d = poseJoints('dip'), s = poseJoints('stand');
+    expect(d.pelvis[1] - s.pelvis[1]).toBeGreaterThan(150); // y up is negative: hips lower
+    expect(d.kneeL[0]).toBeGreaterThan(d.ankleL[0]);
+  });
 });
 
 describe('figureSegments', () => {

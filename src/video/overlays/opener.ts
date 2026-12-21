@@ -52,7 +52,13 @@ export function openerZoom(localFrame: number, duration: number): number {
 }
 
 /** CSS transform that scales the 1080x1040 stage about `focus` and puts that point on OPENER_TARGET. */
-export function openerTransform(localFrame: number, duration: number, focus: [number, number]): { x: number; y: number; zoom: number } {
-  const zoom = openerZoom(localFrame, duration);
+export function openerTransform(localFrame: number, duration: number, focus: [number, number], zoomScale = 1): { x: number; y: number; zoom: number } {
+  const zoom = openerZoom(localFrame, duration) * zoomScale;
   return { x: OPENER_TARGET[0] - focus[0] * zoom, y: OPENER_TARGET[1] - focus[1] * zoom, zoom };
+}
+
+/** A jumping scene (rise) needs the whole jump in frame: the cold open punches in much less (zoom ~1.0-1.2, still moving). */
+export function openerZoomScale(v: Visual): number {
+  const base = v.kind === 'hero' ? v.fallback : v;
+  return base.kind === 'scene' && base.rise ? 0.55 : 1;
 }

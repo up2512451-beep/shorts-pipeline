@@ -1,0 +1,181 @@
+{
+  "id": "2026-12-21-B-four-foot-jump",
+  "opener": "closeup",
+  "length": "long",
+  "title": "Why has no NFL player ever jumped 4 feet?",
+  "hook": "Nobody at the Combine has jumped four feet",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "spine": [
+    "The wall",
+    "Takeoff speed",
+    "The spring"
+  ],
+  "description": "The NFL Combine vertical record is 46 inches (Gerald Sensabaugh, 2005). Eli Stowers got within half an inch in 2026. Nobody has hit 4 feet, because jump height is set by takeoff speed, muscles lose force the faster they shorten, and the dip only helps if you don't pause. Sport science of the vertical jump.\nSources:\nhttps://en.wikipedia.org/wiki/Gerald_Sensabaugh\nhttps://www.aol.com/articles/nfl-draft-star-smashes-record-163151945.html\nhttps://doi.org/10.1098/rspb.1938.0050\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC2290252\nhttps://pubmed.ncbi.nlm.nih.gov/8933491/\n#sportscience #verticaljump #nfl",
+  "pinnedComment": "Heavier and stronger or lighter and springier: who hits 4 feet first?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Nobody at the NFL Combine has ever jumped four *feet*. Not once.",
+      "headline": "The 4-foot wall",
+      "visual": {
+        "kind": "scene",
+        "setting": "field",
+        "pose": "jump",
+        "shots": [
+          "wide"
+        ],
+        "ruler": {
+          "value": 48,
+          "unit": "in"
+        },
+        "rise": {
+          "value": 46,
+          "unit": "in"
+        },
+        "label": "Vertical jump",
+        "highlight": "legs"
+      },
+      "claim": true
+    },
+    {
+      "id": "stowers",
+      "line": "In February, tight end Eli Stowers jumped forty-five and a half *inches*. The record, forty-six, has stood since 2005.",
+      "subheader": "Step 01 · The wall",
+      "visual": {
+        "kind": "counter",
+        "value": 45.5,
+        "unit": "in",
+        "label": "Eli Stowers, 2026",
+        "decimals": 1
+      },
+      "claim": true,
+      "step": 1
+    },
+    {
+      "id": "speed",
+      "line": "Height comes down to one number: how fast you leave the floor. Forty-six inches takes ten point seven miles an *hour*. Four feet, ten point nine.",
+      "subheader": "Step 02 · Takeoff speed",
+      "stat": {
+        "text": "h = v² ÷ 2g",
+        "color": "amber"
+      },
+      "visual": {
+        "kind": "speedometer",
+        "value": 10.9,
+        "unit": "mph",
+        "label": "Takeoff speed",
+        "max": 15
+      },
+      "claim": false,
+      "step": 2
+    },
+    {
+      "id": "trap",
+      "line": "Here's the thing though. That's two percent more speed, and nobody finds it. The faster a muscle *shortens*, the less force it makes.",
+      "subheader": "Step 02 · Takeoff speed",
+      "headline": "Faster push, less force",
+      "visual": {
+        "kind": "figure",
+        "pose": "dip",
+        "highlight": "legs",
+        "label": "Legs"
+      },
+      "claim": true,
+      "step": 2
+    },
+    {
+      "id": "spring",
+      "line": "So great jumpers cheat with the *dip*. Drop fast, and the Achilles stretches while your calf holds still. Then it snaps back like a catapult.",
+      "subheader": "Step 03 · The spring",
+      "citation": {
+        "source": "Kawakami et al., J Physiol",
+        "year": 2002,
+        "detail": "Tendon recoil: calf power +49%"
+      },
+      "visual": {
+        "kind": "scene",
+        "setting": "field",
+        "pose": "dip",
+        "highlight": "feet",
+        "shots": [
+          "xray",
+          "closeup"
+        ],
+        "label": "Achilles"
+      },
+      "claim": true,
+      "step": 3
+    },
+    {
+      "id": "pause",
+      "line": "Pause at the bottom and you lose that *edge*. Volleyball players jumped higher with a dip than from a held squat.",
+      "subheader": "Step 03 · The spring",
+      "citation": {
+        "source": "Bobbert et al., Med Sci Sports Exerc",
+        "year": 1996,
+        "detail": "Dip jump +3.4 cm"
+      },
+      "visual": {
+        "kind": "counter",
+        "value": 1.3,
+        "unit": "in",
+        "label": "Dip vs held squat",
+        "decimals": 1
+      },
+      "claim": true,
+      "step": 3
+    },
+    {
+      "id": "payoff",
+      "line": "So the four-foot wall isn't weak legs. It's muscle *speed*, and a spring you only get to load once.",
+      "headline": "Not weak legs",
+      "visual": {
+        "kind": "scene",
+        "setting": "field",
+        "pose": "jump",
+        "shots": [
+          "wide"
+        ],
+        "ruler": {
+          "value": 48,
+          "unit": "in"
+        },
+        "rise": {
+          "value": 46,
+          "unit": "in"
+        },
+        "label": "Vertical jump",
+        "highlight": "legs"
+      },
+      "claim": false
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://en.wikipedia.org/wiki/Gerald_Sensabaugh",
+      "note": "Combine vertical record 46.0 in, Gerald Sensabaugh, 2005. No one has reached 48 in at the Combine."
+    },
+    {
+      "beatId": "stowers",
+      "url": "https://www.aol.com/articles/nfl-draft-star-smashes-record-163151945.html",
+      "note": "Eli Stowers (Vanderbilt TE) 45.5 in at the 2026 Combine (28 Feb 2026), second-highest ever, biggest since 2005. Also https://www.si.com/college/vanderbilt/football/eli-stowers-breaks-records-at-nfl-combine"
+    },
+    {
+      "beatId": "trap",
+      "url": "https://doi.org/10.1098/rspb.1938.0050",
+      "note": "Hill 1938, Proc R Soc B: force-velocity relation, muscle force falls as shortening speed rises. Takeoff speeds are our ballistic estimate v = sqrt(2gh): 46 in = 4.79 m/s = 10.7 mph, 48 in = 4.89 m/s = 10.9 mph (+2.1%)."
+    },
+    {
+      "beatId": "spring",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2290252",
+      "note": "Kawakami et al. 2002 J Physiol: with a countermovement, gastrocnemius fascicles stay near-isometric while the tendon lengthens, then recoils ('catapult'); mean power 235.6 vs 157.9 W (+49%). Ankle plantarflexion task, n = 6."
+    },
+    {
+      "beatId": "pause",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8933491/",
+      "note": "Bobbert et al. 1996 MSSE: volleyball players, countermovement jump 3.4 cm higher than squat jump from a held position. Authors credit higher muscle active state at push-off more than elastic energy, so the voice says 'edge', not 'stored energy'."
+    }
+  ]
+}

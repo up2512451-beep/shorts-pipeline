@@ -16,8 +16,8 @@ export type Unit = (typeof UNITS)[number];
 export type LineKind = 'lane' | 'tick' | 'yard' | 'hash' | 'bar' | 'standard' | 'mat' | 'plate' | 'platform' | 'rack' | 'context';
 export interface SceneLine { kind: LineKind; pts: P3[] }
 
-const PER: Record<Unit, number> = { m: 1, cm: 0.01, ft: 0.3048, in: 0.0254, yd: 0.9144 };
-export const toPx = (value: number, unit: Unit): number => value * PER[unit] * PX_PER_M;
+export const PER_UNIT: Record<Unit, number> = { m: 1, cm: 0.01, ft: 0.3048, in: 0.0254, yd: 0.9144 };
+export const toPx = (value: number, unit: Unit): number => value * PER_UNIT[unit] * PX_PER_M;
 
 const seg = (kind: LineKind, a: P3, b: P3): SceneLine => ({ kind, pts: [a, b] });
 const wrap = (v: number, m: number) => ((v % m) + m) % m;
@@ -116,3 +116,18 @@ export function cameraState(camera: Camera, f: number, len: number): CameraState
 }
 
 export const DEFAULT_SHOTS: Record<Setting, Camera[]> = { track: ['track', 'closeup'], field: ['wide', 'topdown'], pit: ['wide', 'closeup'], gym: ['wide', 'xray'] };
+
+/**
+ * Vertical-jump loop for the `rise` prop: height (world px, >= 0) the athlete's feet are off the ground at `frame`.
+ * Flight follows real ballistics (flight time = 2 * sqrt(2h / g)), then ~0.7 s on the ground in the dip. Frame 24 (the
+ * cold open's first shown frame, see ShortVideo) is just before the apex, so a hook opens with the athlete near the top.
+ */
+export function jumpLift(frame: number, riseM: number, fps: number): number {
+  const flight = 2 * Math.sqrt((2 * riseM) / 9.81) * fps;
+  const ground = 0.7 * fps;
+  const period = flight + ground;
+  const t = (((frame - 24 + flight / 2 - 3) % period) + period) % period;
+  if (t >= flight) return 0;
+  const u = (t - flight / 2) / (flight / 2);
+  return riseM * PX_PER_M * (1 - u * u);
+}

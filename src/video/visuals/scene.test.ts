@@ -79,3 +79,17 @@ describe('schema', () => {
     expect(VisualSchema.safeParse({ kind: 'scene', setting: 'moon', pose: 'sprint', label: 'x' }).success).toBe(false);
   });
 });
+
+import { jumpLift } from './scene';
+describe('jumpLift', () => {
+  it('peaks at the rise height, lands, and spends real ballistic time in the air', () => {
+    const fps = 30, h = 46 * 0.0254;
+    const lifts = Array.from({ length: 120 }, (_, f) => jumpLift(f, h, fps));
+    expect(Math.max(...lifts)).toBeLessThanOrEqual(h * 500 + 1e-6);
+    expect(Math.max(...lifts)).toBeGreaterThan(h * 500 * 0.98);
+    expect(lifts[24]).toBeGreaterThan(h * 500 * 0.9); // first frame the cold open shows = near the top
+    expect(lifts.some((l) => l === 0)).toBe(true);
+    const airFrames = lifts.slice(0, 51).filter((l) => l > 0).length; // one period
+    expect(airFrames).toBeGreaterThanOrEqual(28); expect(airFrames).toBeLessThanOrEqual(31); // 46 in = ~0.98 s flight
+  });
+});

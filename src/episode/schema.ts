@@ -26,6 +26,8 @@ const base = {
     kind: z.literal('scene'), setting: z.enum(SETTINGS), pose: z.enum(POSES), kit: z.enum(KITS).optional(), highlight: z.enum(PARTS).optional(),
     shots: z.array(z.enum(CAMERAS)).min(1).max(4).optional(),
     ruler: z.object({ value: z.number().positive(), unit: z.enum(UNITS) }).optional(),
+    // 2026-12-21: the athlete jumps on a loop, feet reaching this height (vertical jump); dips between jumps
+    rise: z.object({ value: z.number().positive(), unit: z.enum(UNITS) }).optional(),
     distance: z.object({ value: z.number().positive(), unit: z.enum(UNITS) }).optional(),
     compare: z.object({ pose: z.enum(POSES), label: z.string() }).optional(),
     estimate: z.string().optional(),

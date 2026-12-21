@@ -5,7 +5,7 @@
 import { depthOf, type P3 } from './wire';
 import { bodySurfaces, bodyFloor } from './body';
 
-export const POSES = ['stand', 'sprint', 'drive', 'stance', 'tackle', 'jump'] as const;
+export const POSES = ['stand', 'sprint', 'drive', 'stance', 'tackle', 'jump', 'dip'] as const;
 export type PoseName = (typeof POSES)[number];
 export const PARTS = ['head', 'neck', 'shoulders', 'arms', 'torso', 'hips', 'legs', 'knees', 'feet'] as const;
 export type Part = (typeof PARTS)[number];
@@ -24,7 +24,8 @@ interface Angles { lean: number; neck?: number; L: Side; R: Side }
 /**
  * Degrees. Limb angles are absolute, from straight down, positive = forward; knee = flexion; elbow bends forward.
  * Sources: max-velocity sprint (Miyashiro 2019; Clark 2025), first step (Walker 2021), three-point stance
- * (USA Football / Human Kinetics coaching: flat back), tackle (Edwards 2021 review), jump (McErlain-Naylor 2014).
+ * (USA Football / Human Kinetics coaching: flat back), tackle (Edwards 2021 review), jump (McErlain-Naylor 2014),
+ * dip = bottom of a countermovement jump: knees ~95-100°, trunk ~40° forward, ankles dorsiflexed, arms swung back.
  */
 const ANGLES: Record<PoseName, Angles> = {
   stand: { lean: 0, L: { hip: 0, knee: 5, shoulder: 6, elbow: 15 }, R: { hip: 0, knee: 5, shoulder: -6, elbow: 15 } },
@@ -33,6 +34,7 @@ const ANGLES: Record<PoseName, Angles> = {
   stance: { lean: 93, neck: 45, L: { hip: 68, knee: 93, shoulder: -60, elbow: 60, ankle: -15 }, R: { hip: 62, knee: 92, shoulder: 5, elbow: 5, ankle: -15 } },
   tackle: { lean: 55, neck: 35, L: { hip: 30, knee: 55, shoulder: 80, elbow: 50 }, R: { hip: -5, knee: 60, shoulder: 70, elbow: 60, ankle: 25 } },
   jump: { lean: 3, L: { hip: 4, knee: 6, shoulder: 155, elbow: 10, ankle: 45 }, R: { hip: 6, knee: 8, shoulder: 150, elbow: 12, ankle: 45 } },
+  dip: { lean: 40, neck: 25, L: { hip: 70, knee: 100, shoulder: -50, elbow: 10, ankle: -25 }, R: { hip: 72, knee: 102, shoulder: -45, elbow: 12, ankle: -25 } },
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;

@@ -13,7 +13,7 @@ import { EndCard, FollowPill } from './EndCard';
 import { Headline, Stamp, Citation, Spine } from './overlays/Layers';
 import { wordFrame, spineStatus, visualBox } from './overlays/layout';
 import { impactState } from './visuals/timers';
-import { openerFocus, openerTransform } from './overlays/opener';
+import { openerFocus, openerTransform, openerZoomScale } from './overlays/opener';
 
 const Subheader: React.FC<{ text: string; localFrame: number }> = ({ text, localFrame }) => (
   <div style={{
@@ -52,12 +52,12 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
             <div style={{ position: 'absolute', inset: 0, opacity: beatOpacity(local, bf.duration, i === 0) * (i + 1 === beats.length ? 1 - 0.8 * cta : 1) }}>
             {coldBeat ? <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 45% at 50% 44%, rgba(56,189,248,0.10), rgba(5,7,11,0) 70%)' }} /> : null}
             {coldBeat ? (() => {
-              const t = openerTransform(local + 24, bf.duration + 24, openerFocus(beat.visual));
+              const t = openerTransform(local + 24, bf.duration + 24, openerFocus(beat.visual), openerZoomScale(beat.visual));
               return (
                 <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
                   <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1040, transform: `translate(${t.x}px, ${t.y}px) scale(${t.zoom})`, transformOrigin: 'top left' }}>
                     {/* the side label would sit off-frame at this zoom: the headline names the part instead */}
-                    {renderVisual(beat.visual.kind === 'figure' ? { ...beat.visual, label: '' } : beat.visual, local + 24, bf.duration, beat.line)}
+                    {renderVisual(beat.visual.kind === 'figure' || beat.visual.kind === 'scene' ? { ...beat.visual, label: '' } : beat.visual, local + 24, bf.duration, beat.line)}
                   </div>
                   {/* dark band so the hook headline reads over the wireframe */}
                   <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 560, background: 'linear-gradient(rgba(5,7,11,0.92) 60%, rgba(5,7,11,0))' }} />
