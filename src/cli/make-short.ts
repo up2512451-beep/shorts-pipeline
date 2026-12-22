@@ -59,14 +59,16 @@ export async function renderComposition(dir: string, id: 'Short' | 'Long', props
   const { bundle } = await import('@remotion/bundler');
   const { renderMedia, selectComposition } = await import('@remotion/renderer');
   const { browserExecutable } = await import('../video/browser');
-  for (const f of ['music-bed.wav', 'tick.wav', 'pop.wav', 'thud.wav', 'whoosh.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
+  for (const f of ['music-bed.wav', 'tick.wav', 'pop.wav', 'thud.wav', 'whoosh.wav', 'snap.wav', 'creak.wav', 'clank.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
   const serveUrl = await bundle({ entryPoint: join(ROOT, 'src/video/index.ts'), publicDir: dir });
   const chrome = { browserExecutable: browserExecutable(), chromiumOptions: { gl: 'swangle' as const } };
   const composition = await selectComposition({ serveUrl, id, inputProps: props, ...chrome });
   const raw = join(dir, 'raw.mp4');
-  await renderMedia({ serveUrl, composition, codec: 'h264', outputLocation: raw, inputProps: props, imageFormat: 'jpeg', ...chrome,
+  await renderMedia({ serveUrl, composition, codec: 'h264', outputLocation: raw, inputProps: props, imageFormat: 'jpeg',
+    colorSpace: 'bt709', // standard limited range; the default left full-range yuvj420p
+    ...chrome,
     onProgress: ({ progress }) => process.stdout.write(`\rrender ${(progress * 100).toFixed(0)}%`) });
-  const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', join(dir, 'out.mp4')], { stdio: 'inherit' });
+  const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', join(dir, 'out.mp4')], { stdio: 'inherit' });
   if (ff.status !== 0) throw new Error('loudness pass failed');
 }
 

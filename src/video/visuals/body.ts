@@ -69,8 +69,8 @@ function loft(bone: string, parts: Part[], secs: Section[], rings: number, lon: 
 }
 
 /** Frame for an axis d: e1 = in the sagittal (x-y) plane, perpendicular to d (front/back); e2 = sideways. */
-function frame(d: V): { e1: V; e2: V } {
-  const ref: V = Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
+function frame(d: V, side?: V): { e1: V; e2: V } {
+  const ref: V = side ?? (Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1]);
   const e1 = norm(cross(ref, d));
   const e2 = norm(cross(d, e1));
   return { e1, e2 };
@@ -103,8 +103,10 @@ export function bodySurfaces(j: Joints, kit: Kit = 'none'): Surface[] {
   const k = (bone: string) => (kit === 'football' ? KIT_SCALE[bone] ?? 1 : 1);
   const out: Surface[] = [];
   // trunk in three bands so the hips / torso / shoulders can each be highlighted; bands share their edge sections
-  const P = j.pelvis, N = j.neck, d = norm(sub(N, P)), L = len(sub(N, P)), { e1, e2 } = frame(d);
-  const sec = (t: number): Section => { const s = sample(TRUNK, t); return { c: add(add(P, mul(d, t * L)), mul(e1, s.off)), e1, e2, a: s.a * k('trunk'), b: s.b * k('trunk') }; };
+  const P = j.pelvis, N = j.neck, d = norm(sub(N, P)), L = len(sub(N, P));
+  // the trunk twists from the hip line to the shoulder line (a throw); every still pose has both along z
+  const hipAx = norm(sub(j.hipL, j.hipR)), shAx = norm(sub(j.shoulderL, j.shoulderR));
+  const sec = (t: number): Section => { const s = sample(TRUNK, t), w = Math.min(1, Math.max(0, t)), { e1, e2 } = frame(d, norm(add(mul(hipAx, 1 - w), mul(shAx, w)))); return { c: add(add(P, mul(d, t * L)), mul(e1, s.off)), e1, e2, a: s.a * k('trunk'), b: s.b * k('trunk') }; };
   const band = (bone: string, parts: Part[], t0: number, t1: number, rings: number, cap0 = false) => {
     const n = 8, secs = Array.from({ length: n + 1 }, (_, i) => sec(lerp(t0, t1, i / n)));
     return loft(bone, parts, secs, rings, 14, cap0 ? sub(secs[0].c, mul(d, 30)) : undefined);

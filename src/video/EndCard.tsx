@@ -2,8 +2,14 @@ import React from 'react';
 import { theme } from './theme';
 
 /** Closing call to action: follow prompt plus the comment question (TikTok engagement playbook). */
-export const EndCard: React.FC<{ question: string; opacity: number }> = ({ question, opacity }) =>
-  opacity <= 0 ? null : (
+export const EndCard: React.FC<{ question: string; opacity: number; compact?: boolean }> = ({ question, opacity, compact }) =>
+  opacity <= 0 ? null : compact ? (
+    // over a full-frame shot: a band at the top, so the payoff picture stays in view
+    <div style={{ position: 'absolute', top: theme.safe.top, left: theme.safe.left, right: theme.safe.right, opacity, transform: `translateY(${(1 - opacity) * -24}px)` }}>
+      <div style={{ fontFamily: theme.font.sans, fontWeight: 800, fontSize: 68, letterSpacing: '-0.02em', lineHeight: 1.05, color: theme.color.white }}>{question}</div>
+      <div style={{ marginTop: 18, fontFamily: theme.font.sans, fontWeight: 800, fontSize: 42, color: theme.color.ice }}>Follow for daily sport science</div>
+    </div>
+  ) : (
     <div style={{
       position: 'absolute', top: 420, left: (theme.width - theme.caption.maxWidth) / 2, width: theme.caption.maxWidth,
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 36, textAlign: 'center', opacity,

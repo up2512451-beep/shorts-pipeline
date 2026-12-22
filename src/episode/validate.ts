@@ -16,7 +16,7 @@ export function wordRange(e: Pick<Episode, 'platform' | 'length'>): [number, num
   return e.length === 'short' ? [SHORT_MIN_WORDS, SHORT_MAX_WORDS] : [MIN_WORDS, MAX_WORDS];
 }
 /** Hook visuals that put a moving body or a collision on screen from frame 0 (cold-open rule, 2026-12-20). */
-export const OPENER_VISUALS = ['impact', 'scene', 'figure', 'anatomy', 'hero'] as const;
+export const OPENER_VISUALS = ['impact', 'scene', 'figure', 'anatomy', 'pitch', 'hero'] as const;
 
 const words = (s: string) => s.replace(/\*/g, '').split(/\s+/).filter(Boolean);
 

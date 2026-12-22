@@ -1,7 +1,7 @@
 import React from 'react';
 import { C } from './parts';
 import { project, depthOf, type P3 } from './wire';
-import { poseJoints, kitLines, type PoseName, type Part, type Kit } from './figure';
+import { poseJoints, kitLines, type PoseName, type Part, type Kit, type Joints } from './figure';
 import { bodySurfaces, bodyFloor, hull2 } from './body';
 
 /** Lines on the far side of a surface are hidden (normal facing away from the camera), so the body reads as solid. */
@@ -13,11 +13,12 @@ const FACING = -0.08;
  * `ghost` dims everything except the highlighted part; `strokeScale` keeps lines thin when a camera zooms in.
  */
 export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx: number; groundY: number; scale?: number;
-  highlight?: Part; glow?: number; progress?: number; opacity?: number; kit?: Kit; ghost?: boolean; strokeScale?: number }> =
-  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1 }) => {
-    const j = poseJoints(pose);
+  highlight?: Part; glow?: number; progress?: number; opacity?: number; kit?: Kit; ghost?: boolean; strokeScale?: number;
+  /** animated joints (used instead of `pose`; stays centred on the pelvis) */ joints?: Joints; /** full-strength lines */ bright?: boolean }> =
+  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false }) => {
+    const j = joints ?? poseJoints(pose);
     const xs = Object.values(j).map((p) => p[0]);
-    const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const mid = joints ? 0 : (Math.min(...xs) + Math.max(...xs)) / 2;
     const surfaces = bodySurfaces(j, kit);
     const floor = bodyFloor(surfaces); // soles sit on the ground line
     const sh = (p: P3): P3 => [(p[0] - mid) * scale, (p[1] - floor) * scale, p[2] * scale];
@@ -44,9 +45,9 @@ export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx:
           }
           return (
             <g key={si}>
-              <polygon points={sil.map((q) => q.join(',')).join(' ')} fill={C.bg} stroke={C.bg} strokeWidth={3 * strokeScale} strokeLinejoin="round" />
+              <polygon points={sil.map((q) => q.join(',')).join(' ')} fill={bright ? '#0A1525' : C.bg} stroke={bright ? '#0A1525' : C.bg} strokeWidth={3 * strokeScale} strokeLinejoin="round" />
               <path d={runs.join('')} fill="none" stroke={isHot ? C.amber : C.ice} strokeWidth={(isHot ? 2.4 : football ? 1.3 : 1.4) * strokeScale}
-                opacity={isHot ? glow : 0.62 * dim} strokeLinecap="round" strokeLinejoin="round"
+                opacity={isHot ? glow : (bright ? 0.95 : 0.62) * dim} strokeLinecap="round" strokeLinejoin="round"
                 pathLength={1} strokeDasharray={progress < 1 ? '1 1' : undefined} strokeDashoffset={progress < 1 ? 1 - progress : undefined} />
             </g>
           );

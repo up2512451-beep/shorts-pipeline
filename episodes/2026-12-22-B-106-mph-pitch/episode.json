@@ -1,0 +1,156 @@
+{
+  "id": "2026-12-22-B-106-mph-pitch",
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why Can't Anyone Throw 106 MPH?",
+  "hook": "No MLB pitch has hit 106",
+  "heroShot": false,
+  "ctaVariant": "end",
+  "description": "Jacob Misiorowski hit 105.5 mph in June 2026. Aroldis Chapman's 105.8 from 2010 is still the record. Here's what may be stopping everyone.\n\nSources:\nhttps://www.mlb.com/news/top-statcast-plays-of-2026\nhttps://www.mlb.com/news/speediest-plays-in-statcast-history\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4646591\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC10382501/\nhttps://pubmed.ncbi.nlm.nih.gov/30721094/\nhttps://www.si.com/mlb/2023/05/01/high-velocity-pitching-what-it-means-for-mlb-pitchers\n\n#sportscience #mlb #biomechanics",
+  "pinnedComment": "Will anyone ever hit 106?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "No MLB pitch has ever been clocked at *106*.",
+      "visual": {
+        "kind": "pitch",
+        "shot": "hook",
+        "value": 105.5
+      },
+      "claim": true
+    },
+    {
+      "id": "near",
+      "line": "This June, Jacob Misiorowski missed it by *half* a mile an hour.",
+      "visual": {
+        "kind": "pitch",
+        "shot": "near",
+        "value": 105.5
+      },
+      "claim": true
+    },
+    {
+      "id": "wall",
+      "line": "So what's the wall? Watch the *elbow*.",
+      "visual": {
+        "kind": "pitch",
+        "shot": "rewind",
+        "value": 105.5
+      },
+      "claim": false
+    },
+    {
+      "id": "whip",
+      "line": "As a pro's arm whips back, the throw tries to bend it *sideways*,",
+      "visual": {
+        "kind": "pitch",
+        "shot": "whip",
+        "value": 105.5
+      },
+      "claim": true
+    },
+    {
+      "id": "load",
+      "line": "like a *forty-pound* dumbbell yanking on the hand.",
+      "visual": {
+        "kind": "elbow",
+        "shot": "load"
+      },
+      "claim": true
+    },
+    {
+      "id": "tear",
+      "line": "But in lab tests, elbow *ligaments* gave out at about half that.",
+      "visual": {
+        "kind": "elbow",
+        "shot": "tear"
+      },
+      "claim": true
+    },
+    {
+      "id": "clamp",
+      "line": "So why doesn't his snap? Forearm *muscles* share the load.",
+      "visual": {
+        "kind": "elbow",
+        "shot": "clamp"
+      },
+      "claim": true
+    },
+    {
+      "id": "faster",
+      "line": "But every extra mile an hour pulls *harder*.",
+      "visual": {
+        "kind": "pitch",
+        "shot": "faster",
+        "value": 105.5
+      },
+      "claim": true
+    },
+    {
+      "id": "grow",
+      "line": "And you can build muscle. A ligament barely *budges*.",
+      "visual": {
+        "kind": "elbow",
+        "shot": "grow"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So the wall probably isn't his arm strength. It's the tiny *ligament* holding his elbow together.",
+      "visual": {
+        "kind": "pitch",
+        "shot": "final",
+        "value": 105.5
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://www.mlb.com/news/speediest-plays-in-statcast-history",
+      "note": "Fastest tracked pitch: Chapman 105.8 mph, 24 Sep 2010."
+    },
+    {
+      "beatId": "near",
+      "url": "https://www.mlb.com/news/top-statcast-plays-of-2026",
+      "note": "Misiorowski 105.5 mph, June 2026."
+    },
+    {
+      "beatId": "whip",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4646591",
+      "note": "Hibberd 2015: professional pitchers ~64 Nm valgus stress at the elbow."
+    },
+    {
+      "beatId": "load",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4646591",
+      "note": "Our estimate: 64 Nm over ~0.35 m elbow-to-hand = 183 N = 41 lb."
+    },
+    {
+      "beatId": "tear",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382501/",
+      "note": "Sci Rep 2023: passive structures (mainly the UCL) fail at ~35 Nm in cadaver tests, 55% of 64."
+    },
+    {
+      "beatId": "clamp",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382501/",
+      "note": "Muscles estimated to carry 35-57% of peak varus torque in a simulation."
+    },
+    {
+      "beatId": "faster",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30721094/",
+      "note": "Within one pitcher, velocity and elbow torque rise together (R2 0.957); weak between pitchers."
+    },
+    {
+      "beatId": "grow",
+      "url": "https://www.si.com/mlb/2023/05/01/high-velocity-pitching-what-it-means-for-mlb-pitchers",
+      "note": "Glenn Fleisig, ASMI: really hard to strengthen ligaments and tendons."
+    },
+    {
+      "beatId": "final",
+      "url": "https://www.si.com/mlb/2023/05/01/high-velocity-pitching-what-it-means-for-mlb-pitchers",
+      "note": "Expert opinion (Fleisig): ligaments and tendons set the ceiling. Not proven, so the line says probably."
+    }
+  ]
+}
