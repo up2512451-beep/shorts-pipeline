@@ -22,6 +22,7 @@
     {
       "id": "near",
       "line": "This June, Jacob Misiorowski missed it by *half* a mile an hour.",
+      "say": "This June, Jacob /mˌɪzəɹˈaʊski/ missed it by half a mile an hour.",
       "visual": {
         "kind": "pitch",
         "shot": "near",

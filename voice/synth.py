@@ -33,7 +33,9 @@ def synthesize(beat_lines: list[str], voice: str, out_wav: Path, speed: float = 
     for i, line in enumerate(beat_lines):
         if i:
             parts.append(gap)
-        audio, sr = tts.create(line, voice=voice, speed=speed, lang=lang)
+        # `say` may hold IPA in /slashes/ for a name the voice gets wrong
+        ipa = "".join(p if k % 2 else " " + tts.tokenizer.phonemize(p, lang) + " " for k, p in enumerate(line.split("/"))) if "/" in line else None
+        audio, sr = tts.create(" ".join(ipa.split()) if ipa else line, voice=voice, speed=speed, lang=lang, is_phonemes=bool(ipa))
         assert sr == SAMPLE_RATE, sr
         parts.append(np.asarray(audio, dtype=np.float32))
     audio = np.concatenate(parts)
@@ -97,7 +99,7 @@ def main() -> None:
     if args.recording:
         seconds = import_recording(args.recording, wav)
     else:
-        seconds = synthesize([b["line"].replace("*", "").strip() for b in episode["beats"]], args.voice, wav, args.speed)
+        seconds = synthesize([b.get("say", b["line"]).replace("*", "").strip() for b in episode["beats"]], args.voice, wav, args.speed)
     words = transcribe_words(wav)
     if words:  # trim silence: start just before the first word, end right after the last (tight loop)
         audio, sr = sf.read(str(wav))

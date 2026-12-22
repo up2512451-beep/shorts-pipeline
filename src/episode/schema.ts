@@ -49,6 +49,7 @@ export type Visual = z.infer<typeof VisualSchema>;
 export const BeatSchema = z.object({
   id: z.string().min(1),
   line: z.string().min(1),
+  say: z.string().optional(), // what the AI voice reads instead of `line`, with IPA in /slashes/ for hard names (captions still use `line`)
   subheader: z.string().optional(),
   visual: VisualSchema,
   callout: z.object({ text: z.string(), color: ColorSchema }).optional(),
