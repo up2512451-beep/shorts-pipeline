@@ -76,9 +76,9 @@ const Pile: React.FC<{ x: number; y: number; n: number }> = ({ x, y, n }) => (
   </g>
 );
 
-const BEAM_Y = 1085, PIVOT_X = 510;
+export const BEAM_Y = 1085, PIVOT_X = 510;
 /** A seesaw: children ride on it. Tilt in degrees, negative = left side down. */
-const Seesaw: React.FC<{ tilt: number; children: React.ReactNode }> = ({ tilt, children }) => (
+export const Seesaw: React.FC<{ tilt: number; children: React.ReactNode }> = ({ tilt, children }) => (
   <g>
     <path d={`M${PIVOT_X} ${BEAM_Y + 8} L${PIVOT_X - 70} ${BEAM_Y + 125} H${PIVOT_X + 70}Z`} fill="#0A1525" stroke={C.bone} strokeWidth={6} strokeLinejoin="round" />
     <g transform={`rotate(${tilt} ${PIVOT_X} ${BEAM_Y})`}>
@@ -89,10 +89,10 @@ const Seesaw: React.FC<{ tilt: number; children: React.ReactNode }> = ({ tilt, c
 );
 
 /** Drops on frame `at`: falls in fast, stops dead. null before it appears. */
-const fall = (f: number, at: number, from = 620): number | null => (f < at - 7 ? null : f >= at ? 0 : -from * (1 - ((f - at + 7) / 7) ** 2));
+export const fall = (f: number, at: number, from = 620): number | null => (f < at - 7 ? null : f >= at ? 0 : -from * (1 - ((f - at + 7) / 7) ** 2));
 
 /** Seesaw tilt: starts left-side down and levels as bodies land; each landing rocks it a little. */
-const tiltFor = (f: number, hits: number[], share: (i: number) => number): number => {
+export const tiltFor = (f: number, hits: number[], share: (i: number) => number): number => {
   let done = 0, rock = 0;
   hits.forEach((h, i) => { if (f >= h) { done += share(i) * out3((f - h) / 6); rock += 1.1 * Math.sin((f - h) / 2.2) * Math.exp(-(f - h) / 6); } });
   return -9 * (1 - done) + rock;

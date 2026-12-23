@@ -6,6 +6,7 @@ import { FloorGrid } from './FloorGrid';
 import { Callout } from './Callout';
 import { renderVisual, isFullFrame } from './visuals';
 import { cues } from './visuals/pitcher';
+import { bombCues } from './visuals/bomb';
 import { liftCues } from './visuals/lifter';
 import { Captions } from './Captions';
 import type { ShortProps } from './props';
@@ -90,7 +91,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
             {audio && (beat.visual.kind === 'pitch' || beat.visual.kind === 'elbow') ? cues(beat.visual.kind, beat.visual.shot, bf.duration).map((c, k) => (
               <Sequence key={k} from={c.at} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
-            {audio && beat.visual.kind === 'lift' ? liftCues(beat.visual.shot, bf.duration).map((c, k) => (
+            {audio && (beat.visual.kind === 'lift' || beat.visual.kind === 'bomb') ? (beat.visual.kind === 'lift' ? liftCues(beat.visual.shot, bf.duration) : bombCues(beat.visual.shot, bf.duration)).map((c, k) => (
               <Sequence key={k} from={c.at} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {beat.visual.kind === 'impact' && audio ? <Sequence from={Math.max(0, contact - 7)} durationInFrames={10} layout="none"><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence> : null}

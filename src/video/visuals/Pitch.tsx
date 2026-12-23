@@ -5,6 +5,7 @@ import { Athlete } from './Athlete';
 import { bodySurfaces, bodyFloor } from './body';
 import { Elbow } from './Elbow';
 import { pitchJoints, pitchTime, ballAt, readout, HOOK, REPS, LAYBACK_T, WHIP_CUT, FINAL_CUT, type PitchShot } from './pitcher';
+import type { Kit } from './figure';
 import { theme } from '../theme';
 import type { VisualProps } from './index';
 
@@ -66,11 +67,41 @@ const Wall: React.FC<{ y: number; hit?: number }> = ({ y, hit = 0 }) => (
   </g>
 );
 
+/** Orange: amber wire sphere with a stem dimple. */
+export const Orange: React.FC<{ x: number; y: number; r: number; spin: number; stroke?: number }> = ({ x, y, r, spin, stroke = 2 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={r} fill="#2A1703" stroke="#FB923C" strokeWidth={stroke * 1.8} />
+    {sphereLines(r, 5, 7).map((l, i) => <path key={i} d={l.map((p, k) => { const [a, b] = project(p, spin, 0.5 + spin * 0.3, r * 8); return `${k ? 'L' : 'M'}${a.toFixed(1)} ${b.toFixed(1)}`; }).join('')} fill="none" stroke="#FB923C" strokeWidth={stroke * 0.7} opacity={0.4} />)}
+    <path d={`M${-r * 0.12} ${-r * 0.86} Q${r * 0.25} ${-r * 1.35} ${r * 0.62} ${-r * 1.2} Q${r * 0.4} ${-r * 0.85} ${-r * 0.12} ${-r * 0.86}Z`} fill="#14532D" stroke="#4ADE80" strokeWidth={stroke * 1.2} />
+  </g>
+);
+
+/** American football seen side-on: `len` tip to tip, pointing along `angle` (0 = right), turning about its long axis by `spin`. */
+export const Football: React.FC<{ x: number; y: number; len: number; angle?: number; spin: number; stroke?: number }> = ({ x, y, len, angle = 0, spin, stroke = 2 }) => {
+  const a = len / 2, b = len * 0.3, f = (u: number) => b * (1 - u * u) ** 0.8;
+  const us = Array.from({ length: 33 }, (_, i) => -1 + i / 16);
+  const line = (th: number, u0 = -1, u1 = 1) => us.filter((u) => u >= u0 - 1e-9 && u <= u1 + 1e-9).map((u, i) => `${i ? 'L' : 'M'}${(u * a).toFixed(1)} ${(f(u) * Math.sin(th)).toFixed(1)}`).join('');
+  const seen = (th: number) => Math.cos(th) > 0.05;
+  const lace = spin % (Math.PI * 2);
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={`${us.map((u, i) => `${i ? 'L' : 'M'}${u * a} ${f(u)}`).join('')}${[...us].reverse().map((u) => `L${u * a} ${-f(u)}`).join('')}Z`} fill="#1A1206" stroke={C.amber} strokeWidth={stroke * 1.8} />
+      {Array.from({ length: 10 }, (_, i) => lace + (i * Math.PI) / 5).filter(seen).map((th, i) => <path key={i} d={line(th)} stroke={C.amber} strokeWidth={stroke * 0.7} opacity={0.4} />)}
+      {[-0.35, 0, 0.35].map((u) => <path key={u} d={`M${u * a} ${-f(u)} Q${u * a + f(u) * 0.22} 0 ${u * a} ${f(u)}`} stroke={C.amber} strokeWidth={stroke * 0.7} opacity={0.4} />)}
+      {[-0.62, 0.62].map((u) => <path key={u} d={`M${u * a} ${-f(u)} Q${u * a + f(u) * 0.22} 0 ${u * a} ${f(u)}`} stroke={C.white} strokeWidth={stroke * 2.4} opacity={0.85} />)}
+      {seen(lace) && <g stroke={C.white} strokeWidth={stroke * 1.8}>
+        <path d={line(lace, -0.32, 0.32)} />
+        {[-0.28, -0.14, 0, 0.14, 0.28].map((u) => <path key={u} d={`M${u * a} ${f(u) * Math.sin(lace - 0.24)} L${u * a} ${f(u) * Math.sin(lace + 0.24)}`} />)}
+      </g>}
+    </g>
+  );
+};
+
 /** Camera on the pitcher: `target` (world point) lands on `at` (screen), everything scaled by `zoom`. */
-const Thrower: React.FC<{ t: number; yaw: number; pitch: number; zoom: number; target: P3; at: [number, number]; heat?: number; mound?: boolean; ball?: boolean }> =
-  ({ t, yaw, pitch, zoom, target, at, heat = 0, mound, ball = true }) => {
+export const Thrower: React.FC<{ t: number; yaw: number; pitch: number; zoom: number; target: P3; at: [number, number]; heat?: number; mound?: boolean; ball?: boolean; kind?: 'baseball' | 'football' | 'orange'; kit?: Kit }> =
+  ({ t, yaw, pitch, zoom, target, at, heat = 0, mound, ball = true, kind = 'baseball', kit = 'none' }) => {
     const j = pitchJoints(t);
-    const floor = bodyFloor(bodySurfaces(j));
+    const floor = bodyFloor(bodySurfaces(j, kit));
     const P = (p: P3) => project([p[0], p[1] - floor, p[2]], yaw, pitch);
     const c = P(target), el = P(j.elbowL);
     const line = (pts: P3[]) => pts.map((p) => project(p, yaw, pitch).map((v) => v.toFixed(1)).join(',')).join(' ');
@@ -80,15 +111,17 @@ const Thrower: React.FC<{ t: number; yaw: number; pitch: number; zoom: number; t
       <g transform={`translate(${at[0] - c[0] * zoom} ${at[1] - c[1] * zoom}) scale(${zoom})`}>
         {mound && [[260, 0], [420, 22], [600, 50], [800, 84]].map(([r, y]) => <polyline key={r} points={line(ring(r, y))} fill="none" stroke={C.ice} strokeWidth={2.5 / zoom} opacity={0.4} />)}
         {mound && <polyline points={line([[-190, -4, -90], [-150, -4, -90], [-150, -4, 90], [-190, -4, 90], [-190, -4, -90]])} fill="none" stroke={C.bone} strokeWidth={4 / zoom} />}
-        <Athlete pose="stand" joints={j} yaw={yaw} pitch={pitch} cx={0} groundY={0} strokeScale={2 / zoom} bright />
+        <Athlete pose="stand" joints={j} yaw={yaw} pitch={pitch} cx={0} groundY={0} strokeScale={2 / zoom} bright kit={kit} />
         {heat > 0 && <circle cx={el[0]} cy={el[1]} r={mix(40, 105, heat)} fill="url(#hot)" opacity={heat} />}
-        {trail && bp[0] - trail[0] > 5 && <line x1={trail[0]} y1={trail[1]} x2={bp[0]} y2={bp[1]} stroke={C.amber} strokeWidth={20} opacity={0.55} strokeLinecap="round" />}
-        {ball && <Ball x={bp[0]} y={bp[1]} r={19} spin={t * 40} stroke={2 / zoom} lat={3} />}
+        {trail && bp[0] - trail[0] > 5 && <line x1={trail[0]} y1={trail[1]} x2={bp[0]} y2={bp[1]} stroke={C.amber} strokeWidth={kind === 'football' ? 44 : 20} opacity={0.55} strokeLinecap="round" />}
+        {ball && kind === 'football' && <Football x={bp[0]} y={bp[1]} len={148} angle={-18} spin={t * 40} stroke={2 / zoom} />}
+        {ball && kind === 'orange' && <Orange x={bp[0]} y={bp[1]} r={26} spin={t * 20} stroke={2.4 / zoom} />}
+        {ball && kind === 'baseball' && <Ball x={bp[0]} y={bp[1]} r={19} spin={t * 40} stroke={2 / zoom} lat={3} />}
       </g>
     );
   };
 
-const shakeAt = (f: number, hit: number) => (f >= hit && f < hit + 9 ? (f % 2 ? 1 : -1) * 22 * (1 - (f - hit) / 9) : 0);
+export const shakeAt = (f: number, hit: number, amp = 22) => (f >= hit && f < hit + 9 ? (f % 2 ? 1 : -1) * amp * (1 - (f - hit) / 9) : 0);
 
 /** The ball driving up at the 106 line and stopping dead just short of it. */
 const Slam: React.FC<{ f: number; hit: number; wallY: number; r: number; value: number; name?: string; showGap?: boolean; rest: number; /** frame of a second try at the line */ retry?: number }> = ({ f, hit, wallY, r, value, name, showGap, rest, retry }) => {
