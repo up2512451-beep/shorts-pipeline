@@ -1,32 +1,150 @@
 {
   "id": "2026-12-24-B-100-yard-throw",
   "opener": "closeup",
-  "length": "short",
+  "length": "long",
   "title": "Why Can't Anyone Throw a Football 100 Yards?",
   "hook": "No proven 100-yard throw",
   "heroShot": false,
   "ctaVariant": "end",
-  "description": "Joe Milton III says his longest football throw is 90 yards. Asked about 100: \"Not yet.\" But at Tennessee he threw an orange roughly 100 yards. Here's what may be stopping the football.\n\nThe 70 mph figure is our own estimate with air drag, at sea level with no wind. Combine passes are timed drills, not max-distance heaves.\n\nSources:\nhttps://www.on3.com/pro/news/joe-milton-shoots-down-rumors-he-can-throw-a-football-100-yards/\nhttps://www.on3.com/teams/tennessee-volunteers/news/tennessee-vols-football-joe-milton-farthest-throw-90-yards/\nhttps://www.inquirer.com/eagles/eagles-quarterback-joe-milton-what-to-know-starter-20261104.html\nhttps://ojs.ub.uni-konstanz.de/cpa/article/view/3826\nhttps://pure.psu.edu/en/publications/biomechanical-analysis-of-weighted-ball-exercises-for-baseball-pi/\n\n#sportscience #nfl #biomechanics",
+  "description": "Joe Milton III says his longest football throw is 90 yards. Asked about 100: \"Not yet.\" But at Tennessee he threw an orange roughly 100 yards. Here's what may be stopping the football.\n\nThe 15 percent figure is our own estimate with air drag, at sea level with no wind. Combine passes are timed drills, not max-distance heaves.\n\nSources:\nhttps://coachsci.sdsu.edu/csa/vol133/fleisig.htm\nhttps://pubmed.ncbi.nlm.nih.gov/23015931/\nhttps://www.on3.com/pro/news/joe-milton-shoots-down-rumors-he-can-throw-a-football-100-yards/\nhttps://www.on3.com/teams/tennessee-volunteers/news/tennessee-vols-football-joe-milton-farthest-throw-90-yards/\nhttps://www.inquirer.com/eagles/eagles-quarterback-joe-milton-what-to-know-starter-20261104.html\nhttps://ojs.ub.uni-konstanz.de/cpa/article/view/3826\nhttps://pure.psu.edu/en/publications/biomechanical-analysis-of-weighted-ball-exercises-for-baseball-pi/\n\n#sportscience #nfl #biomechanics",
   "pinnedComment": "Who throws 100 yards first?",
   "beats": [
-    { "id": "hook", "line": "No quarterback has ever proven a *100-yard* throw.", "visual": { "kind": "bomb", "shot": "hook" }, "claim": true },
-    { "id": "best", "line": "Joe Milton has one of the NFL's biggest arms. He says his best is *90*.", "visual": { "kind": "bomb", "shot": "best" }, "claim": true },
-    { "id": "orange", "line": "But he once threw an *orange* about a hundred.", "visual": { "kind": "bomb", "shot": "orange" }, "claim": true },
-    { "id": "ask", "line": "Same arm. So what's stopping the *football*?", "visual": { "kind": "bomb", "shot": "ask" }, "claim": false },
-    { "id": "weigh", "line": "Well, a football weighs nearly as much as three *baseballs*.", "visual": { "kind": "bomb", "shot": "weigh" }, "claim": true },
-    { "id": "whip", "line": "And the heavier the ball, the *slower* your arm whips.", "visual": { "kind": "bomb", "shot": "whip" }, "claim": true },
-    { "id": "speeds", "line": "Pitchers can hit 105 miles an hour. The Combine's fastest passes? About *62*.", "visual": { "kind": "bomb", "shot": "speeds" }, "claim": true },
-    { "id": "need", "line": "By our math, a hundred yards takes more than *70*.", "visual": { "kind": "bomb", "shot": "need" }, "claim": true },
-    { "id": "final", "line": "So it probably isn't a weak arm. The ball's just too *heavy* to whip that fast.", "visual": { "kind": "bomb", "shot": "final" }, "claim": true }
+    {
+      "id": "hook",
+      "line": "No quarterback has ever proven a *100-yard* throw.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "best",
+      "line": "Joe Milton has one of the NFL's biggest arms. He says his best is *90*.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "best"
+      },
+      "claim": true
+    },
+    {
+      "id": "orange",
+      "line": "But he once threw an *orange* about a hundred.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "orange"
+      },
+      "claim": true
+    },
+    {
+      "id": "ask",
+      "line": "Same arm. So what's stopping the *football*?",
+      "visual": {
+        "kind": "bomb",
+        "shot": "ask"
+      },
+      "claim": false
+    },
+    {
+      "id": "chain",
+      "line": "A throw is a *whip*. Each part speeds up the next: hips, shoulders, elbow, hand.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "chain"
+      },
+      "claim": true
+    },
+    {
+      "id": "mass",
+      "line": "But a football weighs nearly as much as three baseballs. So the same force gives it a third of the *acceleration*.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "mass"
+      },
+      "claim": true
+    },
+    {
+      "id": "study",
+      "line": "And when scientists compared pitchers with quarterbacks, the quarterbacks' arms turned *slower*.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "study"
+      },
+      "claim": true
+    },
+    {
+      "id": "drag",
+      "line": "Then there's *air*. Double the speed, and drag goes up four times.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "drag"
+      },
+      "claim": true
+    },
+    {
+      "id": "energy",
+      "line": "So by our math, a hundred yards takes about 15 percent more speed than the Combine's fastest pass. That's a third more *energy*.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "energy"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So it probably isn't a weak arm. The ball's just too *heavy* to whip that fast.",
+      "visual": {
+        "kind": "bomb",
+        "shot": "final"
+      },
+      "claim": true
+    }
   ],
   "sources": [
-    { "beatId": "hook", "url": "https://www.on3.com/pro/news/joe-milton-shoots-down-rumors-he-can-throw-a-football-100-yards/", "note": "Milton on 100 yards: 'I wouldn't say 100. Not yet.' No verified 100-yard throw found (topendsports lists 80 yd as the best filmed contest throw)." },
-    { "beatId": "best", "url": "https://www.on3.com/teams/tennessee-volunteers/news/tennessee-vols-football-joe-milton-farthest-throw-90-yards/", "note": "He says his farthest throw starts with a nine; told Jon Machota 90 yards (Aug 2025). Self-reported." },
-    { "beatId": "orange", "url": "https://www.inquirer.com/eagles/eagles-quarterback-joe-milton-what-to-know-starter-20261104.html", "note": "Threw an orange roughly 100 yards before the Orange Bowl, December 2022." },
-    { "beatId": "weigh", "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/3826", "note": "Football about three times heavier than a baseball. Rules: 14-15 oz v 5-5.25 oz." },
-    { "beatId": "whip", "url": "https://pure.psu.edu/en/publications/biomechanical-analysis-of-weighted-ball-exercises-for-baseball-pi/", "note": "Fleisig: arm and trunk velocities steadily decreased as ball weight rose from 5 to 32 oz. Quarterbacks' arms also turned slower than pitchers' (Fleisig 1996)." },
-    { "beatId": "speeds", "url": "https://www.si.com/college/oregon/football/dillon-gabriel-senior-bowl-throw-record-mph-nfl-draft-combine-josh-allen-speed-buffalo-bills-prospects-quarterback-preview-practice", "note": "Combine best 62 mph (Allen, Milton). A 74.9 mph Senior Bowl reading was reported in 2025, so we say Combine only. Pitch: Chapman 105.8, Misiorowski 105.5." },
-    { "beatId": "need", "url": "https://par.nsf.gov/servlets/purl/10185146", "note": "Our estimate: 0.415 kg ball, release at 2.1 m, drag coefficient 0.06-0.10 gives 72-75 mph; even with no air at all about 66." },
-    { "beatId": "final", "url": "https://pure.psu.edu/en/publications/biomechanical-analysis-of-weighted-ball-exercises-for-baseball-pi/", "note": "Inference from the two points above, hence 'probably'." }
+    {
+      "beatId": "hook",
+      "url": "https://www.on3.com/pro/news/joe-milton-shoots-down-rumors-he-can-throw-a-football-100-yards/",
+      "note": "Milton on 100 yards: 'I wouldn't say 100. Not yet.' No verified 100-yard throw found (topendsports lists 80 yd as the best filmed contest throw)."
+    },
+    {
+      "beatId": "best",
+      "url": "https://www.on3.com/teams/tennessee-volunteers/news/tennessee-vols-football-joe-milton-farthest-throw-90-yards/",
+      "note": "He says his farthest throw starts with a nine; told Jon Machota 90 yards (Aug 2025). Self-reported."
+    },
+    {
+      "beatId": "orange",
+      "url": "https://www.inquirer.com/eagles/eagles-quarterback-joe-milton-what-to-know-starter-20261104.html",
+      "note": "Threw an orange roughly 100 yards before the Orange Bowl, December 2022."
+    },
+    {
+      "beatId": "chain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23015931/",
+      "note": "Kinetic chain in overhand pitching: speed builds from legs and trunk out to the hand."
+    },
+    {
+      "beatId": "mass",
+      "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/3826",
+      "note": "Football 14-15 oz v baseball 5-5.25 oz, about three times heavier. Newton's second law: same force, 3x mass, 1/3 acceleration."
+    },
+    {
+      "beatId": "study",
+      "url": "https://coachsci.sdsu.edu/csa/vol133/fleisig.htm",
+      "note": "Fleisig 1996: 26 pitchers v 26 quarterbacks; quarterbacks' arm and trunk rotation slower, put down mainly to the heavier ball."
+    },
+    {
+      "beatId": "drag",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-on-a-soccer-ball/",
+      "note": "Drag rises with speed squared (drag coefficient held constant)."
+    },
+    {
+      "beatId": "energy",
+      "url": "https://par.nsf.gov/servlets/purl/10185146",
+      "note": "Our estimate, 0.415 kg ball, drag coefficient 0.06: 62 mph goes about 78 yd, 100 yd needs about 71.5 mph. (71.5/62)^2 = 1.33. More drag would need more. Combine best 62 mph (SI, Allen and Milton)."
+    },
+    {
+      "beatId": "final",
+      "url": "https://pure.psu.edu/en/publications/biomechanical-analysis-of-weighted-ball-exercises-for-baseball-pi/",
+      "note": "Inference from the two points above, hence 'probably'."
+    }
   ]
 }

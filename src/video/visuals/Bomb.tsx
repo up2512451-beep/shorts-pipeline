@@ -5,7 +5,7 @@ import { FullStage, Big, Ball, Football, Orange, Thrower, shakeAt } from './Pitc
 import { Seesaw, fall, tiltFor, BEAM_Y } from './Lift';
 import { bodySurfaces, bodyFloor } from './body';
 import { pitchJoints, LAYBACK_T } from './pitcher';
-import { flight, yards, HOOK, CUT, WEIGH, WHIP_REPS, TARGET, BEST, PASS, NEED, PITCH, type BombShot } from './bomb';
+import { flight, yards, pushed, HOOK, CUT, CHAIN, WEIGH, PUSH, THROWS, DRAG, TARGET, BEST, PASS, NEED, type BombShot } from './bomb';
 import type { VisualProps } from './index';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -101,7 +101,40 @@ export const Bomb: React.FC<VisualProps & { shot: BombShot }> = ({ localFrame: f
         </FullStage>
       );
     }
-    case 'weigh': {
+    case 'chain': {
+      // one full whip, then the same throw again slowly with the speed handed from joint to joint
+      const cut = Math.round(d * CUT.chain);
+      if (f < cut) { const t = Math.min(0.3, -0.2 + (f / 22) * 0.2), { j } = body(t); return (
+        <FullStage>
+          <Thrower t={t} kind="football" kit="football" yaw={-0.45} pitch={0.05} zoom={1.45 + f * 0.004} target={[j.shoulderL[0], j.shoulderL[1], 0]} at={[600, 960]} />
+        </FullStage>
+      ); }
+      let k = 0; for (let i = 0; i < 3; i++) k += clamp((f - CHAIN[i] * d) / ((CHAIN[i + 1] - CHAIN[i]) * d));
+      const done = f - Math.round(CHAIN[3] * d), t = done > 0 ? Math.min(0.04, done / 200) : mix(-0.2, 0, clamp((f - cut) / (CHAIN[3] * d - cut)) ** 0.8), { j, floor } = body(t);
+      return (
+        <FullStage>
+          <Thrower t={t} kind="football" kit="football" yaw={-0.45} pitch={0.06} zoom={1.05 + (f - cut) * 0.0014} target={[mix(30, j.shoulderL[0], 0.6), floor - 500, 0]} at={[560, 950]} chain={k} />
+        </FullStage>
+      );
+    }
+    case 'mass': {
+      const cut = Math.round(d * CUT.mass);
+      if (f >= cut) {
+        // same push, two balls: a = F / m, so the baseball covers three times the ground
+        const second = f >= PUSH[1] * d, go = Math.round(PUSH[second ? 1 : 0] * d), len = d * (second ? 0.17 : 0.15), u = clamp((f - go) / len), reset = second ? 1 : 0;
+        const base = 930, run = 430, yA = base - run * pushed(u, 1), yB = base - run * pushed(u, 3), throb = f < go ? 8 * Math.sin(f / 3) : 0;
+        const arrow = (x: number, y: number) => <path d={`M${x - 26} ${y + 155 + throb} V${y + 60 + throb} H${x - 62} L${x} ${y + throb} L${x + 62} ${y + 60 + throb} H${x + 26} V${y + 155 + throb}Z`} fill={C.amber} opacity={0.9} />;
+        return (
+          <FullStage>
+            {[0, 1 / 3, 2 / 3, 1].map((m) => <line key={m} x1={60} x2={900} y1={base - run * m - 105} y2={base - run * m - 105} stroke={C.ice} strokeWidth={4} opacity={0.35} />)}
+            <line x1={480} x2={480} y1={390} y2={1170} stroke={C.ice} strokeWidth={4} opacity={0.35} />
+            {arrow(270, yA + 112)}{arrow(690, yB + 112)}
+            <Ball x={270} y={yA} r={100} spin={0.4 + reset + u * 4} stroke={3} />
+            <Football x={690} y={yB} len={350} angle={0} spin={0.3 + u} stroke={3} />
+            <Big x={60} y={335} size={84} anchor="start" mono>force = mass × a</Big>
+          </FullStage>
+        );
+      }
       const hits = WEIGH.map((a) => Math.round(a * d)), n = hits.filter((h) => f >= h).length, drop = f < 5 ? -420 * (1 - (f / 5) ** 2) : 0;
       return (
         <FullStage shake={shakeAt(f, 5, 14) + (n ? shakeAt(f, hits[n - 1], 9) : 0)}>
@@ -114,60 +147,71 @@ export const Bomb: React.FC<VisualProps & { shot: BombShot }> = ({ localFrame: f
         </FullStage>
       );
     }
-    case 'whip': {
-      // same body, same start: the lighter ball's arm comes through first
-      const rep = Math.min(WHIP_REPS - 1, Math.floor((f / d) * WHIP_REPS)), g = f - (rep * d) / WHIP_REPS;
+    case 'study': {
+      // same clock for both: the lighter ball's arm comes through first
+      const rep = f >= THROWS[1] * d ? 1 : 0, g = f - Math.round(THROWS[rep] * d), slow = 1 + 0.6 * (1 - rep);
       const row = (kind: 'baseball' | 'football', len: number, cy: number, id: string) => {
-        const t = Math.min(0.2, -0.16 + (Math.max(0, g - 3) / len) * 0.16), { j } = body(t);
-        return <g clipPath={`url(#${id})`}><Thrower t={t} kind={kind} yaw={-0.45} pitch={0.05} zoom={1.05 + rep * 0.08} target={[j.shoulderL[0], j.shoulderL[1], 0]} at={[500, cy]} heat={kind === 'football' ? 0.45 : 0} /></g>;
+        const t = Math.min(0.2, -0.16 + (Math.max(0, g - 4) / (len * slow)) * 0.16), { j } = body(t);
+        return <g clipPath={`url(#${id})`}><Thrower t={t} kind={kind} kit={kind === 'football' ? 'football' : 'none'} yaw={-0.45} pitch={0.05} zoom={1.05 + rep * 0.1 + g * 0.0008} target={[j.shoulderL[0], j.shoulderL[1], 0]} at={[500, cy]} heat={kind === 'football' ? 0.45 : 0} /></g>;
       };
       return (
         <FullStage>
           <defs><clipPath id="hi"><rect x={0} y={0} width={1080} height={690} /></clipPath><clipPath id="lo"><rect x={0} y={690} width={1080} height={1230} /></clipPath></defs>
-          {row('baseball', 9, 540, 'hi')}
-          {row('football', 26, 1060, 'lo')}
+          {row('baseball', 16, 540, 'hi')}
+          {row('football', 38, 1060, 'lo')}
           <line x1={0} x2={1080} y1={690} y2={690} stroke={C.white} strokeWidth={5} opacity={0.7} />
-          <Big x={880} y={330} size={84} anchor="end" mono color={C.ice}>5 oz</Big>
-          <Big x={880} y={800} size={84} anchor="end" mono color={C.amber}>15 oz</Big>
+          <Big x={900} y={325} size={64} anchor="end" color={C.ice}>26 pitchers</Big>
+          <Big x={900} y={775} size={64} anchor="end" color={C.amber}>26 QBs</Big>
         </FullStage>
       );
     }
-    case 'speeds': {
-      const base = 1110, unit = 6.1, go = Math.round(d * CUT.speeds) + 40, stop = Math.round(d * 0.82), a = clamp((f - 6) / 24) ** 1.4, b = clamp((f - go) / (stop - go)) ** 1.4;
-      const yA = base - PITCH * unit * a, yB = base - PASS * unit * b;
-      const s = shakeAt(f, 30, 14) + shakeAt(f, stop, 14), idle = f > 30 && f < go ? 5 * Math.sin(f / 6) : 0;
+    case 'drag': {
+      // the ball flies right; air streams past and pushes back. Twice the speed, four times the push.
+      const at = DRAG[0] * d, up = out3((f - at) / 14), four = f >= DRAG[1] * d, v = 1 + up, flow = f < at ? f * 26 : at * 26 + (f - at) * 52;
+      const n = four ? 4 : 1, cx = 380 + 10 * Math.sin(f / 5), cy = 780, pop = four ? 1 + 0.25 * (1 - out3((f - DRAG[1] * d) / 7)) : 1;
       return (
-        <FullStage shake={s}>
-          {[20, 40, 60, 80, 100].map((m) => <line key={m} x1={0} x2={1080} y1={base - m * unit} y2={base - m * unit} stroke={C.ice} strokeWidth={3} opacity={0.25} />)}
-          <line x1={0} x2={1080} y1={base + 6} y2={base + 6} stroke={C.ice} strokeWidth={5} opacity={0.6} />
-          <rect x={190} y={yA} width={140} height={base - yA} fill={C.ice} opacity={0.18} />
-          <rect x={670} y={yB} width={140} height={base - yB} fill={C.amber} opacity={0.2} />
-          <Ball x={260} y={yA + idle} r={105} spin={0.4 + f * 0.05 + a * 5} stroke={3} />
-          <Football x={740} y={yB} len={330} angle={-90} spin={0.3 + b * 7 + f * 0.006} stroke={3} />
-          <Big x={260} y={yA + idle + (f < 30 ? 30 : 34)} size={96} mono>{Math.round(PITCH * a)}</Big>
-          <Big x={740} y={yB + 34} size={96} mono>{Math.round(PASS * b)}</Big>
-          <Big x={260} y={base + 78} size={56} mono color={C.ice} opacity={a > 0.35 ? 1 : 0}>mph</Big>
-          <Big x={740} y={base + 78} size={56} mono color={C.amber} opacity={b > 0.4 ? 1 : 0}>mph</Big>
+        <FullStage shake={shakeAt(f, Math.round(DRAG[1] * d), 14) + (up >= 1 ? 2.5 * Math.sin(f * 2.3) : 0)}>
+          {Array.from({ length: 11 }, (_, i) => { const o = (i - 5) / 5, y0 = cy + o * 400, bulge = Math.sign(o || 1) * 150 * Math.exp(-((o * 2.2) ** 2)); return (
+            <path key={i} d={Array.from({ length: 28 }, (_, k) => { const x = k * 40, b = Math.exp(-(((x - cx) / 330) ** 2)); return `${k ? 'L' : 'M'}${x} ${(y0 + bulge * b).toFixed(1)}`; }).join('')}
+              fill="none" stroke={C.ice} strokeWidth={5} opacity={0.45} strokeDasharray={`${70 * v} ${90}`} strokeDashoffset={flow} strokeLinecap="round" />); })}
+          <Football x={cx} y={cy} len={600} spin={f * 0.22 * v} stroke={3.6} />
+          {Array.from({ length: n }, (_, i) => { const y = cy + (i - (n - 1) / 2) * 120, x = cx + 325, L = 190; return <path key={i} transform={`translate(${x} ${y}) scale(${pop})`} d={`M0 0 L62 -46 V-20 H${L} V20 H62 V46Z`} fill={C.amber} />; })}
+          <Big x={60} y={350} size={110} anchor="start" mono color={C.ice}>{up > 0.5 ? '2x speed' : '1x speed'}</Big>
+          {four && <Big x={60} y={480} size={110 * pop} anchor="start" mono color={C.amber}>4x drag</Big>}
         </FullStage>
       );
     }
-    case 'need': {
+    case 'energy': {
+      const cut = Math.round(d * CUT.energy);
+      if (f >= cut) {
+        // energy goes with speed squared, so draw it as squares whose sides are the two speeds
+        const u = 9.6, a = PASS * u, k = out3((f - Math.round(d * 0.84)) / 12), b = mix(a, NEED * u, k), x0 = 130, y0 = 1120;
+        return (
+          <FullStage shake={shakeAt(f, Math.round(d * 0.85) + 4, 12)}>
+            <rect x={x0} y={y0 - b} width={b} height={b} fill={C.amber} opacity={0.75} />
+            <rect x={x0} y={y0 - a} width={a} height={a} fill="#0B2230" stroke={C.ice} strokeWidth={6} />
+            <Football x={x0 + a / 2} y={y0 - a / 2 + 10} len={400} angle={-30} spin={f * 0.25} stroke={3.2} />
+            <Big x={60} y={335} size={76} anchor="start" mono>energy = ½mv²</Big>
+            {k > 0 && <Big x={x0 + a / 2} y={y0 - 50} size={84} mono color={C.amber}>+33%</Big>}
+          </FullStage>
+        );
+      }
       const x0 = 70, sx = 7.7, base = 1080, sy = 11;
       const arc = (mph: number, k: number) => { const p = flight(mph), n = Math.max(2, Math.ceil(p.length * k)), pts = p.slice(0, n).map(([x, y]): [number, number] => [x0 + x * sx, base - y * sy]); const [q, r] = [pts[pts.length - 2], pts[pts.length - 1]]; return { d: pts.map((v) => v.join(',')).join(' '), end: r, ang: (Math.atan2(r[1] - q[1], r[0] - q[0]) * 180) / Math.PI }; };
-      const k1 = clamp((f - 1) / (d * 0.42)), k2 = clamp((f - d * 0.48) / (d * 0.38)), one = arc(PASS, k1), two = arc(NEED, k2), hit = k2 >= 1;
+      const s2 = d * 0.32, k1 = clamp((f - 1) / (d * 0.29)), k2 = clamp((f - s2) / (d * 0.34)), one = arc(PASS, k1), two = arc(NEED, k2), hit = k2 >= 1;
       return (
-        <FullStage shake={shakeAt(f, Math.round(d * 0.86), 12)}>
+        <FullStage shake={shakeAt(f, Math.round(d * 0.66), 12)}>
           <line x1={0} x2={1080} y1={base} y2={base} stroke={C.ice} strokeWidth={5} opacity={0.7} />
           {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((y) => <line key={y} x1={x0 + y * sx} x2={x0 + y * sx} y1={base} y2={base + 26} stroke={C.ice} strokeWidth={4} opacity={0.6} />)}
           <rect x={x0 + TARGET * sx - 22} y={560} width={44} height={base - 560} fill={C.amber} opacity={hit ? 0.4 : 0.14} />
           <line x1={x0 + TARGET * sx} x2={x0 + TARGET * sx} y1={560} y2={base + 40} stroke={C.amber} strokeWidth={9} />
           <Big x={900} y={base + 104} size={62} mono color={C.amber} anchor="end">100 YD</Big>
-          <polyline points={one.d} fill="none" stroke={C.ice} strokeWidth={8} strokeDasharray="22 14" opacity={f > d * 0.48 ? 0.5 : 1} />
+          <polyline points={one.d} fill="none" stroke={C.ice} strokeWidth={8} strokeDasharray="22 14" opacity={f > s2 ? 0.5 : 1} />
           <Football x={one.end[0]} y={one.end[1] - (k1 >= 1 ? 26 : 0)} len={150} angle={k1 >= 1 ? 8 : one.ang} spin={f * 0.4 * (k1 < 1 ? 1 : 0)} stroke={2.2} />
           <Big x={x0 + 36 * sx} y={base - 90} size={84} mono color={C.ice} opacity={out3((f - 6) / 7)}>62 mph</Big>
-          {f > d * 0.48 && <><polyline points={two.d} fill="none" stroke={C.amber} strokeWidth={11} />
+          {f > s2 && <><polyline points={two.d} fill="none" stroke={C.amber} strokeWidth={11} />
             <Football x={two.end[0]} y={two.end[1] - (hit ? 26 : 0)} len={170} angle={hit ? 0 : two.ang} spin={f * 0.4} stroke={2.4} />
-            <Big x={60} y={350} size={150 * (1 + 0.2 * (1 - out3((f - d * 0.72) / 5)))} anchor="start" mono color={C.amber} opacity={f >= d * 0.72 ? 1 : 0}>70+ mph</Big></>}
+            <Big x={60} y={350} size={120 * (1 + 0.2 * (1 - out3((f - s2) / 5)))} anchor="start" mono color={C.amber}>+15% speed</Big></>}
         </FullStage>
       );
     }

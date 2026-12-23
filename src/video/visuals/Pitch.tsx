@@ -98,8 +98,8 @@ export const Football: React.FC<{ x: number; y: number; len: number; angle?: num
 };
 
 /** Camera on the pitcher: `target` (world point) lands on `at` (screen), everything scaled by `zoom`. */
-export const Thrower: React.FC<{ t: number; yaw: number; pitch: number; zoom: number; target: P3; at: [number, number]; heat?: number; mound?: boolean; ball?: boolean; kind?: 'baseball' | 'football' | 'orange'; kit?: Kit }> =
-  ({ t, yaw, pitch, zoom, target, at, heat = 0, mound, ball = true, kind = 'baseball', kit = 'none' }) => {
+export const Thrower: React.FC<{ t: number; yaw: number; pitch: number; zoom: number; target: P3; at: [number, number]; heat?: number; mound?: boolean; ball?: boolean; kind?: 'baseball' | 'football' | 'orange'; kit?: Kit; /** energy travelling hips (0), shoulders (1), elbow (2), hand (3) */ chain?: number }> =
+  ({ t, yaw, pitch, zoom, target, at, heat = 0, mound, ball = true, kind = 'baseball', kit = 'none', chain }) => {
     const j = pitchJoints(t);
     const floor = bodyFloor(bodySurfaces(j, kit));
     const P = (p: P3) => project([p[0], p[1] - floor, p[2]], yaw, pitch);
@@ -113,6 +113,15 @@ export const Thrower: React.FC<{ t: number; yaw: number; pitch: number; zoom: nu
         {mound && <polyline points={line([[-190, -4, -90], [-150, -4, -90], [-150, -4, 90], [-190, -4, 90], [-190, -4, -90]])} fill="none" stroke={C.bone} strokeWidth={4 / zoom} />}
         <Athlete pose="stand" joints={j} yaw={yaw} pitch={pitch} cx={0} groundY={0} strokeScale={2 / zoom} bright kit={kit} />
         {heat > 0 && <circle cx={el[0]} cy={el[1]} r={mix(40, 105, heat)} fill="url(#hot)" opacity={heat} />}
+        {chain !== undefined && (() => {
+          const pts = [j.hipL, j.shoulderL, j.elbowL, j.wristL].map((q) => P(q)), k = Math.max(0, Math.min(3, chain)), i = Math.min(2, Math.floor(k)), u = k - i;
+          const tip = [mix(pts[i][0], pts[i + 1][0], u), mix(pts[i][1], pts[i + 1][1], u)];
+          return <g>
+            <polyline points={[...pts.slice(0, i + 1), tip].map((q) => `${q[0]},${q[1]}`).join(' ')} fill="none" stroke={C.amber} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
+            {pts.map((q, n) => n <= k + 0.01 && <circle key={n} cx={q[0]} cy={q[1]} r={16} fill={C.bg} stroke={C.amber} strokeWidth={7} />)}
+            <circle cx={tip[0]} cy={tip[1]} r={mix(70, 125, k / 3)} fill="url(#hot)" opacity={0.75} />
+          </g>;
+        })()}
         {trail && bp[0] - trail[0] > 5 && <line x1={trail[0]} y1={trail[1]} x2={bp[0]} y2={bp[1]} stroke={C.amber} strokeWidth={kind === 'football' ? 44 : 20} opacity={0.55} strokeLinecap="round" />}
         {ball && kind === 'football' && <Football x={bp[0]} y={bp[1]} len={148} angle={-18} spin={t * 40} stroke={2 / zoom} />}
         {ball && kind === 'orange' && <Orange x={bp[0]} y={bp[1]} r={26} spin={t * 20} stroke={2.4 / zoom} />}
