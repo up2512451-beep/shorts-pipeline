@@ -17,11 +17,12 @@ import { Anatomy } from './Anatomy';
 import { Scene } from './Scene';
 import { Pitch } from './Pitch';
 import { Elbow } from './Elbow';
+import { Lift } from './Lift';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
 /** Visuals that draw the whole 1080x1920 frame themselves (no headline box, no cold-open zoom). */
-export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow';
+export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow' || v.kind === 'lift';
 
 export function renderVisual(v: Visual, localFrame: number, duration: number, line?: string): React.ReactElement | null {
   const base = { localFrame, duration, line };
@@ -43,6 +44,7 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
       distance={v.distance} compare={v.compare} estimate={v.estimate} label={v.label} />;
     case 'pitch': return <Pitch {...base} shot={v.shot} value={v.value} name={v.name} />;
     case 'elbow': return <Elbow {...base} shot={v.shot} />;
+    case 'lift': return <Lift {...base} shot={v.shot} />;
     case 'hero': return <Hero clip={v.clip} />; // make-short swaps in the fallback when the clip is missing
   }
 }

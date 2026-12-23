@@ -14,22 +14,25 @@ const FACING = -0.08;
  */
 export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx: number; groundY: number; scale?: number;
   highlight?: Part; glow?: number; progress?: number; opacity?: number; kit?: Kit; ghost?: boolean; strokeScale?: number;
-  /** animated joints (used instead of `pose`; stays centred on the pelvis) */ joints?: Joints; /** full-strength lines */ bright?: boolean }> =
-  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false }) => {
+  /** animated joints (used instead of `pose`; stays centred on the pelvis) */ joints?: Joints; /** full-strength lines */ bright?: boolean;
+  /** thickness of trunk and limbs (1 = normal) */ bulk?: number; /** drawn over the body but under the hands (a bar being gripped) */ held?: React.ReactNode }> =
+  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false, bulk = 1, held }) => {
     const j = joints ?? poseJoints(pose);
     const xs = Object.values(j).map((p) => p[0]);
     const mid = joints ? 0 : (Math.min(...xs) + Math.max(...xs)) / 2;
-    const surfaces = bodySurfaces(j, kit);
+    const surfaces = bodySurfaces(j, kit, bulk);
     const floor = bodyFloor(surfaces); // soles sit on the ground line
     const sh = (p: P3): P3 => [(p[0] - mid) * scale, (p[1] - floor) * scale, p[2] * scale];
     const scr = (p: P3): [number, number] => { const [x, y] = project(sh(p), yaw, pitch); return [cx + x, groundY + y]; };
     const hot = (parts: Part[]) => !!highlight && parts.includes(highlight);
     const order = surfaces.map((s, i) => ({ i, d: depthOf(s.center, yaw, pitch) })).sort((a, b) => a.d - b.d).map((o) => o.i);
     const sorted = [...order.filter((i) => !hot(surfaces[i].parts)), ...order.filter((i) => hot(surfaces[i].parts))];
+    if (held) sorted.sort((a, b) => Number(surfaces[a].bone === 'hand') - Number(surfaces[b].bone === 'hand'));
+    const firstHand = held ? sorted.findIndex((i) => surfaces[i].bone === 'hand') : -1;
     const football = kit === 'football';
     return (
       <g opacity={opacity}>
-        {sorted.map((si) => {
+        {sorted.map((si, n) => {
           const s = surfaces[si];
           const isHot = hot(s.parts);
           const dim = ghost && !isHot ? 0.5 : 1;
@@ -45,6 +48,7 @@ export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx:
           }
           return (
             <g key={si}>
+              {n === firstHand ? held : null}
               <polygon points={sil.map((q) => q.join(',')).join(' ')} fill={bright ? '#0A1525' : C.bg} stroke={bright ? '#0A1525' : C.bg} strokeWidth={3 * strokeScale} strokeLinejoin="round" />
               <path d={runs.join('')} fill="none" stroke={isHot ? C.amber : C.ice} strokeWidth={(isHot ? 2.4 : football ? 1.3 : 1.4) * strokeScale}
                 opacity={isHot ? glow : (bright ? 0.95 : 0.62) * dim} strokeLinecap="round" strokeLinejoin="round"

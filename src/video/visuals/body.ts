@@ -99,8 +99,9 @@ const TRUNK: Key[] = [
 /** Scale a kit applies (football pads and helmet). */
 const KIT_SCALE: Record<string, number> = { trunk: 1.18, upperArm: 1.3, forearm: 1.15, thigh: 1.22, shin: 1.12, neck: 1.25, head: 1.38, hand: 1.15, foot: 1.15 };
 
-export function bodySurfaces(j: Joints, kit: Kit = 'none'): Surface[] {
-  const k = (bone: string) => (kit === 'football' ? KIT_SCALE[bone] ?? 1 : 1);
+/** `bulk` thickens trunk and limbs (not head, hands or feet) for a heavier athlete on the same skeleton. */
+export function bodySurfaces(j: Joints, kit: Kit = 'none', bulk = 1): Surface[] {
+  const k = (bone: string) => (kit === 'football' ? KIT_SCALE[bone] ?? 1 : 1) * (['head', 'hand', 'foot'].includes(bone) ? 1 : bulk);
   const out: Surface[] = [];
   // trunk in three bands so the hips / torso / shoulders can each be highlighted; bands share their edge sections
   const P = j.pelvis, N = j.neck, d = norm(sub(N, P)), L = len(sub(N, P));
