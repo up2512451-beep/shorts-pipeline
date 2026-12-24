@@ -56,7 +56,8 @@
       "hush": [
         "yards",
         "miss"
-      ]
+      ],
+      "say": "If you make the same mistake from seventy yards... [1.35] Miss."
     },
     {
       "id": "grow",

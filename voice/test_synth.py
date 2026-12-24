@@ -87,3 +87,9 @@ def test_model_checksum_mismatch_is_refused(tmp_path):
     import pytest
     with pytest.raises(ChecksumError):
         verify(f, "0" * 64)
+
+
+def test_split_pauses_keeps_plain_lines_whole():
+    from synth import split_pauses
+    assert split_pauses("It missed.") == [("It missed.", 0.0)]
+    assert split_pauses("Seventy yards... [1.1] miss.") == [("Seventy yards...", 1.1), ("miss.", 0.0)]

@@ -2,7 +2,7 @@
 
 No Hugging Face: models come from GitHub releases via fetch_models.py, pinned by SHA-256.
 """
-import argparse, json, sys
+import argparse, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,6 +22,12 @@ def narration(episode: dict) -> str:
     return " ".join(b["line"].replace("*", "").strip() for b in episode["beats"])
 
 
+def split_pauses(line: str) -> list[tuple[str, float]]:
+    """"seventy yards... [1.1] miss." -> read the first part, wait 1.1 s, read the rest. Used in a beat's `say`."""
+    bits = re.split(r"\[(\d+(?:\.\d+)?)\]", line)
+    return [(t.strip(), float(bits[i + 1]) if i + 1 < len(bits) else 0.0) for i, t in enumerate(bits) if i % 2 == 0 and t.strip()]
+
+
 def synthesize(beat_lines: list[str], voice: str, out_wav: Path, speed: float = 1.0) -> float:
     """Read each beat separately and join them with a short pause."""
     from kokoro_onnx import Kokoro
@@ -34,11 +40,14 @@ def synthesize(beat_lines: list[str], voice: str, out_wav: Path, speed: float = 
     for i, line in enumerate(beat_lines):
         if i:
             parts.append(gap)
-        # `say` may hold IPA in /slashes/ for a name the voice gets wrong
-        ipa = "".join(p if k % 2 else " " + tts.tokenizer.phonemize(p, lang) + " " for k, p in enumerate(line.split("/"))) if "/" in line else None
-        audio, sr = tts.create(" ".join(ipa.split()) if ipa else line, voice=voice, speed=speed, lang=lang, is_phonemes=bool(ipa))
-        assert sr == SAMPLE_RATE, sr
-        parts.append(np.asarray(audio, dtype=np.float32))
+        for text, pause in split_pauses(line):
+            # `say` may hold IPA in /slashes/ for a name the voice gets wrong
+            ipa = "".join(p if k % 2 else " " + tts.tokenizer.phonemize(p, lang) + " " for k, p in enumerate(text.split("/"))) if "/" in text else None
+            audio, sr = tts.create(" ".join(ipa.split()) if ipa else text, voice=voice, speed=speed, lang=lang, is_phonemes=bool(ipa))
+            assert sr == SAMPLE_RATE, sr
+            parts.append(np.asarray(audio, dtype=np.float32))
+            if pause:
+                parts.append(np.zeros(int(pause * SAMPLE_RATE), dtype=np.float32))
     audio = np.concatenate(parts)
     sf.write(str(out_wav), audio, SAMPLE_RATE, subtype="PCM_16")
     return len(audio) / SAMPLE_RATE

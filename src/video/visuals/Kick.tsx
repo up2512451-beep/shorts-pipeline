@@ -129,7 +129,7 @@ export const Kick: React.FC<VisualProps & { shot: KickShot; at: At }> = ({ local
           <Big x={60} y={330} size={120} anchor="start" mono>70 yards</Big>
         </FullStage>
       ); }
-      const u = f < miss ? ((f - HOOK_CUT) / (miss - HOOK_CUT)) ** 0.92 : 1 + (f - miss) * 0.004, z = mix(8, LONG, u), side = LITTLE_OFF / LONG;
+      const u = f < miss ? ((f - HOOK_CUT) / (miss - HOOK_CUT)) ** 0.92 : 1 + (f - miss) * 0.0025, z = mix(8, LONG, u), side = LITTLE_OFF / LONG;
       const b = along(LONG, z, side), back = mix(4.2, 6.5, ease(u));
       // the lens slides so the ball seems on target until late: `aim` is the point on the goal plane it covers
       const cz = Math.min(b[2], LONG + 0.4) - back, K = (LONG - cz) / Math.max(0.5, b[2] - cz), aim = mix(0.4, LITTLE_OFF, ease((u - 0.45) / 0.55));
@@ -189,15 +189,18 @@ export const Kick: React.FC<VisualProps & { shot: KickShot; at: At }> = ({ local
       if (f < cut) {
         // side view: comes down well past the posts, so distance was never the problem
         const done = at('did', 82), u = clamp((f - 5) / (done - 5)) ** 0.85, x0 = 90, sx = 9.6, sy = 36, base = 1090, over = Math.max(0, f - done) * 0.0022;
-        const X = (z: number) => x0 + z * sx, Y = (y: number) => base - y * sy, z = LONG * Math.min(1.045, u + over), pt = along(LONG, z, 0), ok = f >= done ? out3((f - done) / 6) : 0;
+        const X = (z: number) => x0 + z * sx, Y = (y: number) => base - y * sy, z = LONG * Math.min(1.045, u + over), pt = along(LONG, z, 0), wide = mix(1.32, 1, clamp((f - 5) / (done - 5))), ok = f >= done ? out3((f - done) / 6) : 0;
         return (
           <FullStage>
-            <line x1={0} x2={1080} y1={base} y2={base} stroke={C.ice} strokeWidth={6} opacity={0.75} />
+            {/* pulls back with the ball, so the shot keeps moving while it hangs at the top */}
+            <g transform={`translate(${x0} ${base}) scale(${wide}) translate(${-x0} ${-base})`}>
+            <line x1={-200} x2={1080} y1={base} y2={base} stroke={C.ice} strokeWidth={6} opacity={0.75} />
             {Array.from({ length: 10 }, (_, i) => i * 10).map((y) => <line key={y} x1={X(y)} x2={X(y)} y1={base} y2={base + (y === 70 ? 60 : 28)} stroke={C.ice} strokeWidth={4} opacity={0.6} />)}
             <polyline points={Array.from({ length: 60 }, (_, i) => { const p = along(LONG, (z * i) / 59, 0); return `${X(p[2])},${Y(p[1])}`; }).join(' ')} fill="none" stroke={C.amber} strokeWidth={12} strokeLinecap="round" />
             <line x1={X(LONG)} x2={X(LONG)} y1={base} y2={Y(BAR)} stroke={POST} strokeWidth={16} /><line x1={X(LONG)} x2={X(LONG)} y1={Y(BAR)} y2={Y(TOP)} stroke={POST} strokeWidth={9} />
             <circle cx={X(LONG)} cy={Y(BAR)} r={17} fill={POST} />
             <Football x={X(z)} y={Y(pt[1])} len={125} angle={f * -24} spin={0.4} stroke={2.2} />
+            </g>
             <Big x={60} y={350} size={110} anchor="start" color={ok ? C.ice : C.white}>{ok ? 'Long enough' : 'Enough leg?'}</Big>
           </FullStage>
         );
@@ -377,7 +380,7 @@ export const Kick: React.FC<VisualProps & { shot: KickShot; at: At }> = ({ local
     }
     case 'tick': {
       // a clock face, then in to the first second: 6 degrees a tick, 2.5 of them usable
-      const k = ease((f - at('clock', 10)) / 26), R = mix(400, 2500, k), cx = mix(480, 330, k), top = mix(400, 560, k), cy = top + R, fill = out3((f - at('less', 37)) / 14);
+      const k = ease((f - at('clock', 10)) / 26), R = mix(325, 2500, k), cx = mix(480, 330, k), top = mix(510, 560, k), cy = top + R, fill = out3((f - at('less', 37)) / 14);
       const pt = (deg: number, r: number) => [cx + r * Math.sin((deg * Math.PI) / 180), cy - r * Math.cos((deg * Math.PI) / 180)];
       const wedge = (a: number, r0: number, r1: number) => { const n = 12, o = Array.from({ length: n + 1 }, (_, i) => pt((a * i) / n, r1)), q = Array.from({ length: n + 1 }, (_, i) => pt((a * (n - i)) / n, r0)); return [...o, ...q].map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '); };
       const inner = k > 0.5 ? R - 620 : 0, one = out3((f - at('one', 63)) / 8), hand = pt(0, R * 0.93), L = pt(6, R - 70), M = pt(1.25, R - 330);
