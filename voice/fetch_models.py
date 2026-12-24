@@ -50,9 +50,10 @@ def _download(url: str, sha256: str, dest: Path) -> None:
     tmp.rename(dest)
 
 
-def ensure_models() -> Path:
+def ensure_models(tts: bool = True) -> Path:
+    """`tts=False` skips the AI voice files: word timing for a human recording doesn't need them."""
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    for name, (url, sha) in FILES.items():
+    for name, (url, sha) in (FILES if tts else {}).items():
         if not (MODELS_DIR / name).exists():
             print(f"fetching {name}", file=sys.stderr)
             _download(url, sha, MODELS_DIR / name)

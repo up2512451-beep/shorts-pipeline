@@ -12,6 +12,7 @@ import numpy as np
 import soundfile as sf
 
 SAMPLE_RATE = 24000
+RECORDING_RATE = 48000  # keep the top end of a human recording
 TAIL_SECONDS = 0.25
 HEAD_SECONDS = 0.1
 BEAT_GAP_SECONDS = 0.5  # breath between points, so the Short doesn't rush from beat to beat
@@ -44,10 +45,10 @@ def synthesize(beat_lines: list[str], voice: str, out_wav: Path, speed: float = 
 
 
 def import_recording(src: Path, out_wav: Path) -> float:
-    """Convert a phone recording (any format) to 24 kHz mono, with a gentle clean-up: rumble cut and light denoise."""
+    """Convert a phone recording (any format) to 48 kHz mono, with a gentle clean-up: rumble cut and light denoise."""
     import subprocess
 
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", str(SAMPLE_RATE),
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", str(RECORDING_RATE),
                     "-af", "highpass=f=80,afftdn=nf=-25", "-c:a", "pcm_s16le", str(out_wav)], check=True)
     return sf.info(str(out_wav)).duration
 
@@ -76,7 +77,7 @@ def tokens_to_words(tokens: list[str], stamps: list[float]) -> list[dict]:
 def transcribe_words(wav: Path) -> list[dict]:
     import sherpa_onnx
 
-    d = ensure_models() / ZIPFORMER
+    d = ensure_models(tts=False) / ZIPFORMER
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(
         encoder=str(d / "encoder-epoch-99-avg-1.int8.onnx"), decoder=str(d / "decoder-epoch-99-avg-1.onnx"),
         joiner=str(d / "joiner-epoch-99-avg-1.int8.onnx"), tokens=str(d / "tokens.txt"), num_threads=2)

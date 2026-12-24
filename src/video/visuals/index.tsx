@@ -19,13 +19,15 @@ import { Pitch } from './Pitch';
 import { Elbow } from './Elbow';
 import { Bomb } from './Bomb';
 import { Lift } from './Lift';
+import { Kick } from './Kick';
+import type { At } from './kick';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
 /** Visuals that draw the whole 1080x1920 frame themselves (no headline box, no cold-open zoom). */
-export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow' || v.kind === 'lift' || v.kind === 'bomb';
+export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow' || v.kind === 'lift' || v.kind === 'bomb' || v.kind === 'kick';
 
-export function renderVisual(v: Visual, localFrame: number, duration: number, line?: string): React.ReactElement | null {
+export function renderVisual(v: Visual, localFrame: number, duration: number, line?: string, at: At = (_w, fallback) => fallback): React.ReactElement | null {
   const base = { localFrame, duration, line };
   switch (v.kind) {
     case 'title': return <Title {...base} />;
@@ -45,6 +47,7 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
       distance={v.distance} compare={v.compare} estimate={v.estimate} label={v.label} />;
     case 'pitch': return <Pitch {...base} shot={v.shot} value={v.value} name={v.name} />;
     case 'elbow': return <Elbow {...base} shot={v.shot} />;
+    case 'kick': return <Kick {...base} shot={v.shot} at={at} />;
     case 'bomb': return <Bomb {...base} shot={v.shot} />;
     case 'lift': return <Lift {...base} shot={v.shot} />;
     case 'hero': return <Hero clip={v.clip} />; // make-short swaps in the fallback when the clip is missing

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { chunkCaptions, fitFontSize, estimateWidth } from './chunk';
+import { PAUSE, chunkCaptions, fitFontSize, estimateWidth } from './chunk';
 import type { Aligned } from '../timing/align';
 
 const props = JSON.parse(readFileSync('episodes/_fixture/props.json', 'utf8'));
@@ -28,8 +28,8 @@ describe('chunkCaptions', () => {
   it('keeps key words marked', () => {
     expect(chunks.flatMap((c) => c.words).filter((w) => w.key).map((w) => w.word)).toContain('torque');
   });
-  it('runs back to back in frames', () => {
-    for (let i = 1; i < chunks.length; i++) expect(chunks[i].from).toBe(chunks[i - 1].to);
+  it('runs back to back in frames, except across a long pause', () => {
+    for (let i = 1; i < chunks.length; i++) if (chunks[i].words[0].start - chunks[i - 1].words.at(-1)!.end <= PAUSE) expect(chunks[i].from).toBe(chunks[i - 1].to);
   });
 });
 
@@ -41,5 +41,15 @@ describe('fitFontSize', () => {
   });
   it('keeps the base size for short text', () => {
     expect(fitFontSize('short levers')).toBe(88);
+  });
+});
+
+describe('long pauses', () => {
+  const w = (word: string, start: number, end: number): Aligned => ({ word, beatId: 'm', start, end, key: false });
+  it('does not show the word after a long silence early, and clears the caption before it', () => {
+    const c = chunkCaptions([w('seventy', 0, 0.4), w('yards,', 0.4, 0.8), w('miss.', 2, 2.4)], 30);
+    expect(c.map((x) => x.words.map((y) => y.word).join(' '))).toEqual(['seventy yards,', 'miss.']);
+    expect(c[0].to).toBeLessThan(45);
+    expect(c[1].from).toBe(60);
   });
 });

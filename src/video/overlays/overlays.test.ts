@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { wordFrame, spineStatus, visualBox, HEADLINE_BOTTOM } from './layout';
+import { wordFrame, spineStatus, hushLevel, visualBox, HEADLINE_BOTTOM } from './layout';
 import { BeatSchema, EpisodeSchema } from '../../episode/schema';
 import { checkDuration } from '../../timing/beats';
 import { theme } from '../theme';
@@ -67,4 +67,15 @@ describe('checkDuration', () => {
     expect(checkDuration(50, 90)).toBeNull();
     expect(checkDuration(95, 90)).not.toBeNull();
   });
+});
+
+describe('hushLevel', () => {
+  const words = [{ word: 'seventy', beatId: 'm', start: 1, end: 1.4, key: false }, { word: 'yards,', beatId: 'm', start: 1.4, end: 1.8, key: false }, { word: 'miss.', beatId: 'm', start: 3, end: 3.4, key: false }];
+  it('mutes the music in the pause and brings it back after the word', () => {
+    expect(hushLevel(1.5, words, ['yards', 'miss'])).toBe(1);
+    expect(hushLevel(2.5, words, ['yards', 'miss'])).toBe(0);
+    expect(hushLevel(3.2, words, ['yards', 'miss'])).toBe(0);
+    expect(hushLevel(4, words, ['yards', 'miss'])).toBe(1);
+  });
+  it('leaves the music alone when a word is missing', () => expect(hushLevel(2.5, words, ['yards', 'goal'])).toBe(1));
 });

@@ -18,3 +18,5 @@ episodes/long/*/out.mp4
 episodes/long/*/raw.mp4
 episodes/long/*/voice.wav
 episodes/long/*/*.wav
+# Tim's own voice takes stay out of git
+episodes/*/recording.*

@@ -8,13 +8,14 @@ import { renderVisual, isFullFrame } from './visuals';
 import { cues } from './visuals/pitcher';
 import { bombCues } from './visuals/bomb';
 import { liftCues } from './visuals/lifter';
+import { kickCues, type At } from './visuals/kick';
 import { Captions } from './Captions';
 import type { ShortProps } from './props';
 import { beatOpacity, FADE_FRAMES } from '../timing/transition';
 import { ctaOpacity, midCtaOpacity } from '../timing/cta';
 import { EndCard, FollowPill } from './EndCard';
 import { Headline, Stamp, Citation, Spine } from './overlays/Layers';
-import { wordFrame, spineStatus, visualBox } from './overlays/layout';
+import { hushLevel, wordFrame, spineStatus, visualBox } from './overlays/layout';
 import { impactState } from './visuals/timers';
 import { openerFocus, openerTransform, openerZoomScale } from './overlays/opener';
 
@@ -37,6 +38,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
   const peak = beats[Math.max(0, beats.length - 2)];
   const midCta = mid && peak ? midCtaOpacity(frame, peak.from, fps) : 0;
   const cold = episode.opener === 'closeup';
+  const hushed = Math.min(1, ...episode.beats.filter((b) => b.hush).map((b) => hushLevel(frame / fps, aligned.filter((w) => w.beatId === b.id), b.hush!)));
   const hookEnd = beats[1]?.from ?? durationInFrames;
   return (
     <AbsoluteFill style={{ backgroundColor: theme.color.bg }}>
@@ -46,6 +48,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
         const local = frame - bf.from;
         const box = visualBox(!!beat.headline);
         const full = isFullFrame(beat.visual);
+        const at: At = (word, fallback) => { const w = wordFrame(aligned, beat.id, word, fps); return w === null ? fallback : w - bf.from; };
         const next = beats[i + 1] && episode.beats.find((b) => b.id === beats[i + 1].beatId);
         const hardCut = full || (!!next && isFullFrame(next.visual)); // full-frame shots cut like film, no ghosting
         const coldBeat = cold && i === 0 && !full;
@@ -56,7 +59,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
         return (
           <Sequence key={bf.beatId} from={bf.from} durationInFrames={bf.duration + (i + 1 < beats.length && !hardCut ? FADE_FRAMES : 0)} layout="none">
             <div style={{ position: 'absolute', inset: 0, opacity: full ? 1 : beatOpacity(local, bf.duration, i === 0) * (i + 1 === beats.length ? 1 - 0.8 * cta : 1) }}>
-            {full ? renderVisual(beat.visual, local, bf.duration, beat.line) : null}
+            {full ? renderVisual(beat.visual, local, bf.duration, beat.line, at) : null}
             {coldBeat ? <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 45% at 50% 44%, rgba(56,189,248,0.10), rgba(5,7,11,0) 70%)' }} /> : null}
             {coldBeat ? (() => {
               const t = openerTransform(local + 24, bf.duration + 24, openerFocus(beat.visual), openerZoomScale(beat.visual));
@@ -94,6 +97,9 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
             {audio && (beat.visual.kind === 'lift' || beat.visual.kind === 'bomb') ? (beat.visual.kind === 'lift' ? liftCues(beat.visual.shot, bf.duration) : bombCues(beat.visual.shot, bf.duration)).map((c, k) => (
               <Sequence key={k} from={c.at} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
+            {audio && beat.visual.kind === 'kick' ? kickCues(beat.visual.shot, bf.duration, at).map((c, k) => (
+              <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
+            )) : null}
             {beat.visual.kind === 'impact' && audio ? <Sequence from={Math.max(0, contact - 7)} durationInFrames={10} layout="none"><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence> : null}
             {beat.visual.kind === 'impact' && audio ? <Sequence from={contact} durationInFrames={12} layout="none"><Audio src={staticFile('thud.wav')} volume={0.6} /></Sequence> : null}
             {stampLocal !== null && audio ? <Sequence from={Math.max(0, stampLocal)} durationInFrames={12} layout="none"><Audio src={staticFile('thud.wav')} volume={0.7} /></Sequence> : null}
@@ -113,7 +119,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
       <Captions aligned={aligned} hideBeats={episode.beats.filter((b) => b.visual.kind === 'title').map((b) => b.id)} />
       {audio ? <Audio src={staticFile(audio)} /> : null}
       {/* music bed sits about 17 dB under the voice */}
-      {audio ? <Audio src={staticFile('music-bed.wav')} volume={0.09} loop /> : null}
+      {audio ? <Audio src={staticFile('music-bed.wav')} volume={0.09 * hushed} loop /> : null}
     </AbsoluteFill>
   );
 };

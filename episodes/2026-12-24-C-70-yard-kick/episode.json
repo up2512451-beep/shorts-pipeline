@@ -1,0 +1,182 @@
+{
+  "id": "2026-12-24-C-70-yard-kick",
+  "opener": "closeup",
+  "length": "long",
+  "title": "Why This 70-Yard NFL Kick Missed",
+  "hook": "Long enough. Still missed.",
+  "heroShot": false,
+  "ctaVariant": "end",
+  "description": "Cam Little had the leg. The angle beat him. Here's why a tiny error grows with distance.\n\nThe angles are our own math: the posts are 18 ft 6 in apart, so a kick from the middle can be about 2.5 degrees off at 70 yards, against about 5.3 on a 33-yard extra point.\n\nSources:\nhttps://sports.yahoo.com/nfl/article/jaguars-k-cam-little-barely-misses-breaking-his-own-record-with-70-yard-field-goal-attempt-185314319.html\nhttps://www.inquirer.com/philly/health/science/the-physics-of-a-61-yard-field-goal-20170925.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3786235\n\n#sportscience #nfl #fieldgoal",
+  "pinnedComment": "Who hits 70 in a real game first?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "This kick was long enough to make NFL *history.* And it still *missed.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "who",
+      "line": "Cam Little. *Seventy* yards. Wide *right.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "who"
+      },
+      "claim": true
+    },
+    {
+      "id": "leg",
+      "line": "You'd think that nobody has the *leg* for this. But he did. It was the *angle* that beat him.",
+      "visual": {
+        "kind": "kick",
+        "shot": "leg"
+      },
+      "claim": true
+    },
+    {
+      "id": "extra",
+      "line": "If you take a normal extra point and you hit it a little bit off the line, it's still *good.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "extra"
+      },
+      "claim": true
+    },
+    {
+      "id": "miss",
+      "line": "If you make the same mistake from *seventy* yards... *miss.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "miss"
+      },
+      "claim": true,
+      "hush": [
+        "yards",
+        "miss"
+      ]
+    },
+    {
+      "id": "grow",
+      "line": "The further the ball flies, the more that tiny error *grows.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "grow"
+      },
+      "claim": true
+    },
+    {
+      "id": "aim",
+      "line": "You'd think, just aim *better,* right?",
+      "visual": {
+        "kind": "kick",
+        "shot": "aim"
+      },
+      "claim": false
+    },
+    {
+      "id": "contact",
+      "line": "But his foot is on the ball for eight *thousandths* of a second.",
+      "visual": {
+        "kind": "kick",
+        "shot": "contact"
+      },
+      "claim": true
+    },
+    {
+      "id": "chain",
+      "line": "And to reach seventy, he can't swing *easy.* Speed builds from the *hip,* to the *knee,* to the *foot.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "chain"
+      },
+      "claim": true
+    },
+    {
+      "id": "trade",
+      "line": "So the *harder* you kick, the less *accurate* you usually get. It's called the speed-accuracy *trade-off.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "trade"
+      },
+      "claim": true
+    },
+    {
+      "id": "need",
+      "line": "So he needs nearly *everything* his leg has, and aimed within two and a half *degrees.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "need"
+      },
+      "claim": true
+    },
+    {
+      "id": "tick",
+      "line": "On a clock, it's less than half one *tick.*",
+      "visual": {
+        "kind": "kick",
+        "shot": "tick"
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://sports.yahoo.com/nfl/article/jaguars-k-cam-little-barely-misses-breaking-his-own-record-with-70-yard-field-goal-attempt-185314319.html",
+      "note": "70-yard try v Patriots, 27 Sep 2026: had the distance, barely wide right. The official record is his own 68."
+    },
+    {
+      "beatId": "who",
+      "url": "https://sports.yahoo.com/nfl/article/jaguars-k-cam-little-barely-misses-breaking-his-own-record-with-70-yard-field-goal-attempt-185314319.html",
+      "note": "Same report."
+    },
+    {
+      "beatId": "leg",
+      "url": "https://sports.yahoo.com/nfl/article/jaguars-k-cam-little-barely-misses-breaking-his-own-record-with-70-yard-field-goal-attempt-185314319.html",
+      "note": "'The kick had the distance'; announcer: 'he had the leg, though'."
+    },
+    {
+      "beatId": "extra",
+      "url": "https://www.inquirer.com/philly/health/science/the-physics-of-a-61-yard-field-goal-20170925.html",
+      "note": "Posts 18 ft 6 in apart. Our math: 3 deg off from 33 yd = 5.2 ft off centre, inside the 9.25 ft half-width."
+    },
+    {
+      "beatId": "miss",
+      "url": "https://www.inquirer.com/philly/health/science/the-physics-of-a-61-yard-field-goal-20170925.html",
+      "note": "Our math: 3 deg off from 70 yd = 11.0 ft off centre, outside 9.25 ft. 3 deg is an illustration, not the measured error of Little's kick."
+    },
+    {
+      "beatId": "grow",
+      "url": "https://www.inquirer.com/philly/health/science/the-physics-of-a-61-yard-field-goal-20170925.html",
+      "note": "Sideways miss = distance x tan(angle)."
+    },
+    {
+      "beatId": "contact",
+      "url": "https://www.inquirer.com/philly/health/science/the-physics-of-a-61-yard-field-goal-20170925.html",
+      "note": "Foot-ball contact about 8 milliseconds."
+    },
+    {
+      "beatId": "chain",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3786235",
+      "note": "Thigh peaks first, then shank, then foot."
+    },
+    {
+      "beatId": "trade",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3786235",
+      "note": "Review of soccer kicking: accurate kicks are generally slower; trade-off between speed and accuracy. Not NFL data."
+    },
+    {
+      "beatId": "need",
+      "url": "https://www.inquirer.com/philly/health/science/the-physics-of-a-61-yard-field-goal-20170925.html",
+      "note": "Our math: atan(9.25 / 210) = 2.52 deg either side at 70 yd, ignoring the ball's width and wind."
+    },
+    {
+      "beatId": "tick",
+      "url": "https://www.inquirer.com/philly/health/science/the-physics-of-a-61-yard-field-goal-20170925.html",
+      "note": "One second on a clock face is 6 deg; 2.52 / 6 = 0.42."
+    }
+  ]
+}

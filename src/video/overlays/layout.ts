@@ -16,6 +16,14 @@ export function wordFrame(aligned: Aligned[], beatId: string, word: string, fps:
   return hit ? Math.round(hit.start * fps) : null;
 }
 
+/** Music level (0-1) around a pause: fades out after the word `from` ends and comes back as the word `to` is said. */
+export function hushLevel(sec: number, words: Aligned[], [from, to]: [string, string]): number {
+  const a = words.find((w) => norm(w.word) === norm(from)), b = words.find((w) => norm(w.word) === norm(to));
+  if (!a || !b) return 1;
+  const down = (sec - a.end) / 0.25, up = (sec - b.end) / 0.4;
+  return Math.max(0, Math.min(1, Math.max(1 - Math.max(0, down), up)));
+}
+
 export type StepState = 'done' | 'active' | 'locked';
 
 /** Progress-spine chips: steps before `current` are done, `current` is active, the rest are locked. */

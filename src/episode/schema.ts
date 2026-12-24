@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { POSES, PARTS, KITS } from '../video/visuals/figure';
 import { PITCH_SHOTS, ELBOW_SHOTS } from '../video/visuals/pitcher';
 import { BOMB_SHOTS } from '../video/visuals/bomb';
+import { KICK_SHOTS } from '../video/visuals/kick';
 import { LIFT_SHOTS } from '../video/visuals/lifter';
 import { SETTINGS, CAMERAS, UNITS } from '../video/visuals/scene';
 
@@ -42,11 +43,13 @@ const base = {
   elbow: z.object({ kind: z.literal('elbow'), shot: z.enum(ELBOW_SHOTS) }),
   // full-frame deadlift + seesaw shots (2026-12-24): small lifter v giant, square-cube law
   // full-frame long-throw shots (2026-12-24): football v orange v baseball
+  // full-frame field-goal shots (2026-12-24): timed to the spoken words, so they follow any recording
+  kick: z.object({ kind: z.literal('kick'), shot: z.enum(KICK_SHOTS) }),
   bomb: z.object({ kind: z.literal('bomb'), shot: z.enum(BOMB_SHOTS) }),
   lift: z.object({ kind: z.literal('lift'), shot: z.enum(LIFT_SHOTS) }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;
@@ -61,6 +64,7 @@ export const BeatSchema = z.object({
   callout: z.object({ text: z.string(), color: ColorSchema }).optional(),
   claim: z.boolean(),
   // Reference-Reel layers (2026-12-15): big headline + accent stat line under the chapter tag (subheader)
+  hush: z.tuple([z.string(), z.string()]).optional(), // music drops out from the end of the first spoken word to the start of the second (a pause that matters)
   headline: z.string().optional(),
   stat: z.object({ text: z.string(), color: ColorSchema }).optional(),
   stamp: z.object({ kind: z.enum(['nope', 'myth', 'check']), word: z.string() }).optional(), // lands on this spoken word
