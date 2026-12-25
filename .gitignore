@@ -20,3 +20,5 @@ episodes/long/*/voice.wav
 episodes/long/*/*.wav
 # Tim's own voice takes stay out of git
 episodes/*/recording.*
+episodes/*/bells.wav
+episodes/*/xmas-bed.wav

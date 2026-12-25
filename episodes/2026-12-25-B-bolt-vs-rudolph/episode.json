@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-25-B-bolt-vs-rudolph",
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why Usain Bolt Can't Outrun Rudolph",
+  "hook": "Bolt vs Rudolph",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "music": "xmas-bed.wav",
+  "description": "Usain Bolt's top speed in his 9.58 world record was about 27.6 mph. Reindeer can reach up to 50. And that famous red nose? It's real, and it helps keep them cool.\n\nMerry Christmas from Kinetic Lab.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3524369\nhttps://cob.silverchair.com/jeb/article-split/214/22/3850/10535/Regulation-of-brain-temperature-in-winter\nhttps://animals.sandiegozoo.org/node/182\nhttps://animaldiversity.org/accounts/Rangifer_tarandus/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC10669785/\nhttps://umimpact.umt.edu/en/publications/the-biological-limits-to-running-speed-are-imposed-from-the-groun/\n\n#sportscience #sprinting #usainbolt",
+  "pinnedComment": "Could you outrun a one-day-old reindeer?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Usain Bolt would lose to *Rudolph*. Badly.",
+      "say": "/jˌuːsˈeɪn/ Bolt would lose to Rudolph. Badly.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "speeds",
+      "line": "Bolt hit almost 28 miles an hour. Reindeer can reach *50*.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "speeds"
+      },
+      "claim": true
+    },
+    {
+      "id": "calf",
+      "line": "Even a *day-old* reindeer can outrun a human.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "calf"
+      },
+      "claim": true
+    },
+    {
+      "id": "push",
+      "line": "At top speed, each foot pushes for about a tenth of a second. Bolt has two feet. Rudolph has *four*.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "push"
+      },
+      "claim": true
+    },
+    {
+      "id": "coat",
+      "line": "But he's sprinting in a *winter coat*. So why doesn't he overheat?",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "coat"
+      },
+      "claim": false
+    },
+    {
+      "id": "nose",
+      "line": "His *nose*. Scientists put reindeer on a treadmill. On infrared, their noses glowed *red*.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "nose"
+      },
+      "claim": true
+    },
+    {
+      "id": "vessels",
+      "line": "They're packed with tiny blood vessels, *denser* than ours.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "vessels"
+      },
+      "claim": true
+    },
+    {
+      "id": "cool",
+      "line": "Each breath cools that blood. When he's really hot, it goes straight to his *brain*.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "cool"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So Rudolph's nose isn't a headlight. It's a *radiator*.",
+      "visual": {
+        "kind": "rudolph",
+        "shot": "final"
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://animals.sandiegozoo.org/node/182",
+      "note": "Reindeer up to 50 mph v Bolt peak 12.32 m/s (27.6 mph). Top speeds compared; no such race exists."
+    },
+    {
+      "beatId": "speeds",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10669785/",
+      "note": "Bolt peak 12.32 m/s = 27.56 mph in the 9.58 s record."
+    },
+    {
+      "beatId": "speeds",
+      "url": "https://animaldiversity.org/accounts/Rangifer_tarandus/",
+      "note": "Caribou can reach 80 km/h; also San Diego Zoo: up to 50 mph."
+    },
+    {
+      "beatId": "calf",
+      "url": "https://animaldiversity.org/accounts/Rangifer_tarandus/",
+      "note": "Calves are capable of outrunning a human at one day of age; San Diego Zoo says the same."
+    },
+    {
+      "beatId": "push",
+      "url": "https://umimpact.umt.edu/en/publications/the-biological-limits-to-running-speed-are-imposed-from-the-groun/",
+      "note": "Weyand 2010: human top speed is limited by the short time available to apply force to the ground (about 0.1 s). The two v four feet line is a plain observation, not a finding of this study."
+    },
+    {
+      "beatId": "nose",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3524369",
+      "note": "Ince 2012 BMJ, Christmas issue: two adult reindeer, infrared camera after a treadmill test showed red noses."
+    },
+    {
+      "beatId": "vessels",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3524369",
+      "note": "Perfused vessel density 20 v 15 mm/mm2 in humans. The paper calls this 25% higher, but 20/15 is 33%, so the video gives no percentage."
+    },
+    {
+      "beatId": "cool",
+      "url": "https://cob.silverchair.com/jeb/article-split/214/22/3850/10535/Regulation-of-brain-temperature-in-winter",
+      "note": "Blix 2011: nasal panting cools blood for the body; above about 39 C brain temperature, cooled blood is sent to the brain (selective brain cooling). The tongue helps too."
+    },
+    {
+      "beatId": "final",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3524369",
+      "note": "Nasal circulation helps regulate brain temperature. Radiator is our analogy."
+    }
+  ]
+}

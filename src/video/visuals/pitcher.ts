@@ -119,7 +119,7 @@ export function pitchTime(shot: PitchShot, f: number, d: number): number {
 /** Where `whip` and `final` cut from the arm to the inside of the elbow (fraction of the beat). */
 export const WHIP_CUT = 0.52, FINAL_CUT = 0.5;
 
-export interface Cue { file: 'pop.wav' | 'whoosh.wav' | 'thud.wav' | 'tick.wav' | 'snap.wav' | 'creak.wav' | 'clank.wav'; at: number; volume: number }
+export interface Cue { file: 'pop.wav' | 'whoosh.wav' | 'thud.wav' | 'tick.wav' | 'snap.wav' | 'creak.wav' | 'clank.wav' | 'bells.wav'; at: number; volume: number }
 /** Sounds sit on visible events only. */
 export function cues(kind: 'pitch' | 'elbow', shot: string, d: number): Cue[] {
   if (kind === 'pitch') switch (shot as PitchShot) {

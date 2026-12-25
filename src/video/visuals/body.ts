@@ -22,7 +22,7 @@ export interface WireLine { pts: P3[]; nrm: P3[] }
 export interface Surface { bone: string; parts: Part[]; lines: WireLine[]; outline: P3[]; center: P3 }
 
 /** One cross-section: centre, ellipse axes e1 (half-size a) and e2 (half-size b). */
-interface Section { c: V; e1: V; e2: V; a: number; b: number }
+export interface Section { c: V; e1: V; e2: V; a: number; b: number }
 
 /** Profile keys: [t, b (half-width, sideways), a (half-depth), forward offset]. Linear between keys. */
 type Key = [number, number, number, number?];
@@ -40,7 +40,7 @@ const ringPt = (s: Section, th: number): V => add(s.c, add(mul(s.e1, s.a * Math.
 const ringNrm = (s: Section, th: number): V => norm(add(mul(s.e1, Math.cos(th) / (s.a || 1)), mul(s.e2, Math.sin(th) / (s.b || 1))));
 
 /** Wire lines over a stack of sections: `rings` rings (chosen evenly) and `lon` lengthwise lines. */
-function loft(bone: string, parts: Part[], secs: Section[], rings: number, lon: number, capA?: V, capB?: V): Surface {
+export function loft(bone: string, parts: Part[], secs: Section[], rings: number, lon: number, capA?: V, capB?: V): Surface {
   const seg = 28, lines: WireLine[] = [];
   const ringIdx = Array.from({ length: rings }, (_, k) => Math.round(((k + 1) * (secs.length - 1)) / (rings + 1)));
   for (const i of ringIdx) {
@@ -77,7 +77,7 @@ function frame(d: V, side?: V): { e1: V; e2: V } {
 }
 
 /** A limb from A to B with a radius profile [t, r]; `flat` squashes the front-back axis (hands, feet). Caps keep joints round. */
-function limb(bone: string, parts: Part[], A: V, B: V, prof: [number, number][], opts: { flat?: number; capA?: boolean; capB?: boolean; drop?: [number, number] } = {}): Surface {
+export function limb(bone: string, parts: Part[], A: V, B: V, prof: [number, number][], opts: { flat?: number; capA?: boolean; capB?: boolean; drop?: [number, number] } = {}): Surface {
   const d = norm(sub(B, A)), { e1, e2 } = frame(d);
   const n = 10;
   const secs: Section[] = Array.from({ length: n + 1 }, (_, i) => {

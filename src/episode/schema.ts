@@ -4,6 +4,7 @@ import { PITCH_SHOTS, ELBOW_SHOTS } from '../video/visuals/pitcher';
 import { BOMB_SHOTS } from '../video/visuals/bomb';
 import { KICK_SHOTS } from '../video/visuals/kick';
 import { LIFT_SHOTS } from '../video/visuals/lifter';
+import { RUDOLPH_SHOTS } from '../video/visuals/reindeer';
 import { SETTINGS, CAMERAS, UNITS } from '../video/visuals/scene';
 
 export const ColorSchema = z.enum(['ice', 'amber']);
@@ -45,11 +46,13 @@ const base = {
   // full-frame long-throw shots (2026-12-24): football v orange v baseball
   // full-frame field-goal shots (2026-12-24): timed to the spoken words, so they follow any recording
   kick: z.object({ kind: z.literal('kick'), shot: z.enum(KICK_SHOTS) }),
+  // full-frame reindeer v sprinter shots (2026-12-25): gallop, infrared nose, brain cooling
+  rudolph: z.object({ kind: z.literal('rudolph'), shot: z.enum(RUDOLPH_SHOTS) }),
   bomb: z.object({ kind: z.literal('bomb'), shot: z.enum(BOMB_SHOTS) }),
   lift: z.object({ kind: z.literal('lift'), shot: z.enum(LIFT_SHOTS) }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;
@@ -80,6 +83,7 @@ export const EpisodeSchema = z.object({
   beats: z.array(BeatSchema).min(1),
   sources: z.array(z.object({ beatId: z.string(), url: z.string().url(), note: z.string() })),
   heroShot: z.boolean(),
+  music: z.string().regex(/^[\w-]+\.wav$/).default('music-bed.wav'), // file in assets/audio looped under the voice
   description: z.string(),
   pinnedComment: z.string(),
   ctaVariant: z.enum(['end', 'mid']).default('end'),
