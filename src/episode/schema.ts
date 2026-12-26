@@ -4,6 +4,7 @@ import { PITCH_SHOTS, ELBOW_SHOTS } from '../video/visuals/pitcher';
 import { BOMB_SHOTS } from '../video/visuals/bomb';
 import { KICK_SHOTS } from '../video/visuals/kick';
 import { LIFT_SHOTS } from '../video/visuals/lifter';
+import { DASH_SHOTS } from '../video/visuals/dash';
 import { RUDOLPH_SHOTS } from '../video/visuals/reindeer';
 import { SETTINGS, CAMERAS, UNITS } from '../video/visuals/scene';
 
@@ -48,11 +49,13 @@ const base = {
   kick: z.object({ kind: z.literal('kick'), shot: z.enum(KICK_SHOTS) }),
   // full-frame reindeer v sprinter shots (2026-12-25): gallop, infrared nose, brain cooling
   rudolph: z.object({ kind: z.literal('rudolph'), shot: z.enum(RUDOLPH_SHOTS) }),
+  // full-frame 40-yard dash shots (2026-12-26): sprint acceleration, push direction, contact time
+  dash: z.object({ kind: z.literal('dash'), shot: z.enum(DASH_SHOTS) }),
   bomb: z.object({ kind: z.literal('bomb'), shot: z.enum(BOMB_SHOTS) }),
   lift: z.object({ kind: z.literal('lift'), shot: z.enum(LIFT_SHOTS) }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph, base.dash]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;

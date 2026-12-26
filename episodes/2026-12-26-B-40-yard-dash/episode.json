@@ -1,0 +1,149 @@
+{
+  "id": "2026-12-26-B-40-yard-dash",
+  "opener": "closeup",
+  "length": "long",
+  "title": "Why Nobody Can Break 4.2 in the 40-Yard Dash",
+  "hook": "Nobody breaks 4.2",
+  "heroShot": false,
+  "ctaVariant": "end",
+  "description": "Xavier Worthy ran 4.21 at the 2024 NFL Combine. Going under 4.2 would have taken less than a football's length more. The thing stopping everyone isn't just leg strength. It's the angle of the push.\n\nSources:\nhttps://www.si.com/nfl/fastest-40-yard-dash-times-ever-nfl-combine\nhttps://ca.sports.yahoo.com/news/xavier-worthy-40-time-fast-100605893.html\nhttps://core.ac.uk/download/47268415.pdf\nhttps://pubmed.ncbi.nlm.nih.gov/25640466/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6655540\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6030344\n\n#sportscience #sprinting #nfl",
+  "pinnedComment": "Bo Jackson's 4.12: real or myth?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Nobody has ever broken *4.2* at the NFL Combine.",
+      "say": "Nobody has ever broken four point two at the N F L Combine.",
+      "visual": {
+        "kind": "dash",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "gap",
+      "line": "Xavier Worthy came closest, at 4.21. He was short by less than the length of a *football*.",
+      "say": "Xavier Worthy came closest, at four point two one. He was short by less than the length of a football.",
+      "visual": {
+        "kind": "dash",
+        "shot": "gap"
+      },
+      "claim": true
+    },
+    {
+      "id": "guess",
+      "line": "So he just needs *stronger* legs. Right?",
+      "visual": {
+        "kind": "dash",
+        "shot": "guess"
+      },
+      "claim": false
+    },
+    {
+      "id": "study",
+      "line": "Not quite. Researchers put runners on a treadmill that measures force. How *hard* they pushed didn't predict the fastest hundred meters. The *angle* did.",
+      "visual": {
+        "kind": "dash",
+        "shot": "study"
+      },
+      "claim": true
+    },
+    {
+      "id": "newton",
+      "line": "Here's why. Push the ground back, and it pushes you *forward*. That's Newton's third law.",
+      "visual": {
+        "kind": "dash",
+        "shot": "newton"
+      },
+      "claim": true
+    },
+    {
+      "id": "lean",
+      "line": "On your first step, you're leaning, so up to *half* that push drives you forward. But you can't stay there.",
+      "visual": {
+        "kind": "dash",
+        "shot": "lean"
+      },
+      "claim": true
+    },
+    {
+      "id": "tip",
+      "line": "Every step, you rise, and the push tips *upward*. Now most of it just holds you up.",
+      "visual": {
+        "kind": "dash",
+        "shot": "tip"
+      },
+      "claim": true
+    },
+    {
+      "id": "time",
+      "line": "And your foot runs out of *time*. Two tenths of a second on step one. About half that at full speed.",
+      "visual": {
+        "kind": "dash",
+        "shot": "time"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So 4.2 probably won't fall to the strongest legs. It'll fall to whoever holds that *angle* the longest.",
+      "say": "So four point two probably won't fall to the strongest legs. It'll fall to whoever holds that angle the longest.",
+      "visual": {
+        "kind": "dash",
+        "shot": "final"
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://www.si.com/nfl/fastest-40-yard-dash-times-ever-nfl-combine",
+      "note": "Fastest Combine 40s: Worthy 4.21 (2024), Ross 4.22 (2017). 2026 best was 4.26 (Brenen Thompson), so 4.21 still stands. Bo Jackson's 4.12 was hand-timed, probably at a private session."
+    },
+    {
+      "beatId": "gap",
+      "url": "https://www.nfl.com/news/texas-wr-xavier-worthy-sets-nfl-scouting-combine-record-with-4-21-second-40-yard-dash",
+      "note": "4.21 at the 2024 Combine."
+    },
+    {
+      "beatId": "gap",
+      "url": "https://ca.sports.yahoo.com/news/xavier-worthy-40-time-fast-100605893.html",
+      "note": "Top speed 24.41 mph (Next Gen Stats). Our own maths: 0.02 s (4.21 v 4.19) x 10.9 m/s = 8.6 in; a football is about 11 in long."
+    },
+    {
+      "beatId": "study",
+      "url": "https://core.ac.uk/download/47268415.pdf",
+      "note": "Morin 2012: 13 male runners, instrumented treadmill plus a 100 m on the track. Forward orientation of force correlated with 100 m performance; total force magnitude did not (it related to top speed only)."
+    },
+    {
+      "beatId": "newton",
+      "url": "https://www.grc.nasa.gov/www/k-12/BGP/newton3.html",
+      "note": "Newton's third law."
+    },
+    {
+      "beatId": "lean",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6655540",
+      "note": "Haugen 2019: peak ratio of horizontal to total force 41-52% in elite male athletes."
+    },
+    {
+      "beatId": "tip",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25640466/",
+      "note": "Rabita 2015: force orientation falls roughly linearly as speed rises, elite sprinters 9.95-10.29 s."
+    },
+    {
+      "beatId": "time",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030344",
+      "note": "Aeles 2018: first-step contact 0.191 s in adult sprinters."
+    },
+    {
+      "beatId": "time",
+      "url": "https://umimpact.umt.edu/en/publications/the-biological-limits-to-running-speed-are-imposed-from-the-groun/",
+      "note": "Weyand 2010: about 0.1 s of ground contact at top speed."
+    },
+    {
+      "beatId": "final",
+      "url": "https://core.ac.uk/download/47268415.pdf",
+      "note": "Our reading of Morin 2012; said as 'probably'."
+    }
+  ]
+}

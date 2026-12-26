@@ -8,6 +8,7 @@ import { renderVisual, isFullFrame } from './visuals';
 import { cues } from './visuals/pitcher';
 import { bombCues } from './visuals/bomb';
 import { liftCues } from './visuals/lifter';
+import { dashCues } from './visuals/dash';
 import { rudolphCues } from './visuals/reindeer';
 import { kickCues, type At } from './visuals/kick';
 import { Captions } from './Captions';
@@ -98,7 +99,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
             {audio && (beat.visual.kind === 'lift' || beat.visual.kind === 'bomb') ? (beat.visual.kind === 'lift' ? liftCues(beat.visual.shot, bf.duration) : bombCues(beat.visual.shot, bf.duration)).map((c, k) => (
               <Sequence key={k} from={c.at} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
-            {audio && (beat.visual.kind === 'kick' || beat.visual.kind === 'rudolph') ? (beat.visual.kind === 'kick' ? kickCues(beat.visual.shot, bf.duration, at) : rudolphCues(beat.visual.shot, bf.duration, at)).map((c, k) => (
+            {audio && (beat.visual.kind === 'kick' || beat.visual.kind === 'rudolph' || beat.visual.kind === 'dash') ? (beat.visual.kind === 'kick' ? kickCues(beat.visual.shot, bf.duration, at) : beat.visual.kind === 'dash' ? dashCues(beat.visual.shot, bf.duration, at) : rudolphCues(beat.visual.shot, bf.duration, at)).map((c, k) => (
               <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {beat.visual.kind === 'impact' && audio ? <Sequence from={Math.max(0, contact - 7)} durationInFrames={10} layout="none"><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence> : null}

@@ -231,5 +231,16 @@
     "status": "rendered",
     "episode": "2026-12-18-B-wemby-shoot-over",
     "source": "us-topic-bank #1 + trend scan 18 Dec (Wemby 46 pts vs LAC, 39 vs CLE)"
+  },
+  {
+    "id": "t024",
+    "question": "Why can nobody break 4.2 in the 40-yard dash?",
+    "angle": "Push direction and shrinking contact time, not leg strength",
+    "format": "why",
+    "whyNow": "Limit questions with a real US athlete lead the channel (100-yard throw, 70-yard kick)",
+    "heroShot": false,
+    "status": "used",
+    "episode": "episodes/2026-12-26-B-40-yard-dash",
+    "pillar": "human-limits"
   }
 ]
