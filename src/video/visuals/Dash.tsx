@@ -18,14 +18,14 @@ const rad = (d: number) => (d * Math.PI) / 180;
 /* ---------- the runner ---------- */
 interface RunnerProps { phase: number; rise: number; x: number; y: number; zoom: number; yaw?: number; highlight?: Part; glow?: number; bulk?: number; opacity?: number; fly?: boolean }
 const flight = (phase: number) => { const s = ((phase * 2) % 1 + 1) % 1; return s > 0.48 ? 34 * Math.sin(Math.PI * ((s - 0.48) / 0.52)) : 0; };
-const Runner: React.FC<RunnerProps> = ({ phase, rise, x, y, zoom, yaw = -0.25, highlight, glow, bulk, opacity, fly = true }) => (
+const Runner: React.FC<RunnerProps> = ({ phase, rise, x, y, zoom, yaw = 0, highlight, glow, bulk, opacity, fly = true }) => (
   <g transform={`translate(${x} ${y - (fly ? flight(phase) * zoom * mix(0.4, 1, rise) : 0)}) scale(${zoom})`} opacity={opacity}>
-    <Athlete pose="stand" joints={dashJoints(phase, rise)} yaw={yaw} pitch={0.05} cx={0} groundY={0} strokeScale={1.9 / zoom} bright highlight={highlight} glow={glow} bulk={bulk} />
+    <Athlete pose="stand" joints={dashJoints(phase, rise)} yaw={yaw} pitch={0} farDim={0.45} cx={0} groundY={0} strokeScale={1.9 / zoom} bright highlight={highlight} glow={glow} bulk={bulk} />
   </g>
 );
 /** Screen position of the ball of a foot for a runner drawn with the same props. */
-const footAt = ({ phase, rise, x, y, zoom, yaw = -0.25 }: RunnerProps, side: 'L' | 'R'): [number, number] => {
-  const j = dashJoints(phase, rise), floor = bodyFloor(bodySurfaces(j)), t = j[`toe${side}`], q = project([t[0], Math.min(0, t[1] - floor + 20), t[2]] as P3, yaw, 0.05);
+const footAt = ({ phase, rise, x, y, zoom, yaw = 0 }: RunnerProps, side: 'L' | 'R'): [number, number] => {
+  const j = dashJoints(phase, rise), floor = bodyFloor(bodySurfaces(j)), t = j[`toe${side}`], q = project([t[0], Math.min(0, t[1] - floor + 20), t[2]] as P3, yaw, 0);
   return [x + q[0] * zoom, y + q[1] * zoom];
 };
 const Push: React.FC<{ x: number; y: number; deg: number; len: number; color?: string; w?: number; o?: number }> = ({ x, y, deg, len, color = C.amber, w = 22, o = 1 }) => {
@@ -74,7 +74,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
       const hit = at('4.2', 37), done = f >= hit, g = f - hit, slow = done ? 0.35 : 1, run = 0.13 + (Math.min(f, hit) + Math.max(0, g) * slow) / 15;
       const scroll = (Math.min(f, hit) + Math.max(0, g) * slow) * 44, gate = 760 + (hit - Math.min(f, hit)) * 44 - Math.max(0, g) * 44 * slow * 0.32;
       const clock = done ? 4.21 : 4.21 - (hit - f) / 30;
-      const p: RunnerProps = { phase: run, rise: 1, x: mix(560, 620, ease(f / hit)) + Math.max(0, g) * 0.9, y: G + 60, zoom: 0.86 + f * 0.0008, yaw: -0.5 };
+      const p: RunnerProps = { phase: run, rise: 1, x: mix(560, 620, ease(f / hit)) + Math.max(0, g) * 0.9, y: G + 60, zoom: 0.86 + f * 0.0008, yaw: 0 };
       return (
         <FullStage shake={shakeAt(f, hit, 24)}>
           <Dome scroll={scroll} ground={G} f={f} />{!done && <Streaks f={f} />}
@@ -95,7 +95,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
           <FullStage shake={shakeAt(f, hit, 12)}>
             <Dome scroll={f * 7} ground={G} f={f} />
             <Gate x={gate + 40} ground={G + 20} hit={f >= hit ? 1 - out3((f - hit) / 12) : 0} />
-            <Runner phase={0.02 + f / 46} rise={0.92} x={x} y={G + 40} zoom={z} yaw={-0.12} />
+            <Runner phase={0.02 + f / 46} rise={0.92} x={x} y={G + 40} zoom={z} yaw={0} />
             <Chip size={104}>Xavier Worthy</Chip>
             {f >= hit && <Big x={60} y={500} size={130 * pop(f - hit)} anchor="start" mono color={C.amber}>4.21</Big>}
           </FullStage>
@@ -107,8 +107,8 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
       return (
         <FullStage shake={shakeAt(g, ball, 12)}>
           <Dome scroll={f * 1.2} ground={G + 40} f={f} />
-          <Runner phase={front} rise={0.92} x={x0 + w - tip} y={y} zoom={s} yaw={-0.05} opacity={0.3} fly={false} />
-          <Runner phase={front} rise={0.92} x={x0 - tip} y={y} zoom={s} yaw={-0.05} fly={false} />
+          <Runner phase={front} rise={0.92} x={x0 + w - tip} y={y} zoom={s} yaw={0} opacity={0.3} fly={false} />
+          <Runner phase={front} rise={0.92} x={x0 - tip} y={y} zoom={s} yaw={0} fly={false} />
           {[[x0, C.amber, '4.21', 'end', -22], [x0 + w, C.white, '4.19', 'start', 22]].map(([x, col, t, a, dx], i) => <g key={i} opacity={lines}>
             <line x1={x as number} x2={x as number} y1={410} y2={mix(410, 1130, lines)} stroke={col as string} strokeWidth={9} />
             <Big x={(x as number) + (dx as number)} y={440} size={112} anchor={a as 'start'} mono color={col as string}>{t as string}</Big></g>)}
@@ -121,7 +121,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
       return (
         <FullStage>
           <Dome scroll={f * 40} ground={G + 60} f={f} /><Streaks f={f} o={0.2} />
-          <Runner phase={0.1 + f / 17} rise={1} x={500} y={G + 110} zoom={z} yaw={-0.4} highlight="legs" glow={mix(0.55, 1, k)} bulk={mix(1, 1.38, k)} />
+          <Runner phase={0.1 + f / 17} rise={1} x={500} y={G + 110} zoom={z} yaw={0} highlight="legs" glow={mix(0.55, 1, k)} bulk={mix(1, 1.22, k)} />
           <rect x={-40} y={-40} width={1160} height={430} fill={C.bg} opacity={0.8} />
           <Chip>Stronger legs?</Chip>
         </FullStage>
@@ -130,7 +130,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
     case 'study': {
       const cut = at('how', 114) - 4;
       if (f < cut) {
-        const p: RunnerProps = { phase: f / 21, rise: 0.75, x: 440, y: G - 20, zoom: 0.82 + f * 0.0006, yaw: -0.3 }, s = stance(p.phase), ft = s && footAt(p, s.side), show = ease((f - at('measures', 88) + 40) / 14);
+        const p: RunnerProps = { phase: f / 21, rise: 0.75, x: 440, y: G - 20, zoom: 0.82 + f * 0.0006, yaw: 0 }, s = stance(p.phase), ft = s && footAt(p, s.side), show = ease((f - at('measures', 88) + 40) / 14);
         return (
           <FullStage>
             {Array.from({ length: 9 }, (_, i) => <line key={i} x1={i * 135} x2={i * 135} y1={0} y2={1920} stroke={C.ice} strokeWidth={2} opacity={0.14} />)}
@@ -148,7 +148,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
       // same size of push in both lanes, then one lane tips its push forward and leaves
       const g = f - cut, ang = at('angle', d - 30) - cut, same = ease((g - 6) / 12), tilt = ease((g - ang + 12) / 14), lead = ease((g - ang + 2) / 34), z = 0.42;
       const lane = (y: number, top: boolean) => {
-        const deg = top ? 84 : mix(84, 58, tilt), x = top ? 520 - lead * 60 : 520 + lead * 190, p: RunnerProps = { phase: 0.02 + g / 20, rise: top ? 0.9 : mix(0.9, 0.2, tilt), x, y, zoom: z, yaw: -0.25 }, st = stance(p.phase), ft = footAt(p, st?.side ?? 'L');
+        const deg = top ? 84 : mix(84, 58, tilt), x = top ? 520 - lead * 60 : 520 + lead * 190, p: RunnerProps = { phase: 0.02 + g / 20, rise: top ? 0.9 : mix(0.9, 0.2, tilt), x, y, zoom: z, yaw: 0 }, st = stance(p.phase), ft = footAt(p, st?.side ?? 'L');
         return <g><Runner {...p} />{st && <Push x={ft[0] + 6} y={ft[1]} deg={deg} len={350 * same * Math.sin(Math.PI * clamp(st.t * 0.75 + 0.14))} color={top ? C.ice : C.amber} w={20} />}</g>;
       };
       return (
@@ -163,7 +163,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
     }
     case 'newton': {
       const back = at('back', 48), fwd = at('forward', 80), z = 1.7, slide = ease((f - fwd) / 40) * 260;
-      const p: RunnerProps = { phase: mix(0.12, 0.225, ease((f - back + 14) / 40)), rise: 0, x: 0, y: G - 20, zoom: z, yaw: -0.2, fly: false };
+      const p: RunnerProps = { phase: mix(0.12, 0.225, ease((f - back + 14) / 40)), rise: 0, x: 0, y: G - 20, zoom: z, yaw: 0, fly: false };
       p.x = 440 + slide * 0.45 - footAt(p, 'L')[0]; // the planted foot stays put in frame
       const ft = footAt(p, 'L'), a = out3((f - back + 5) / 9), b = out3((f - fwd + 4) / 9);
       return (
@@ -179,7 +179,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
       );
     }
     case 'lean': {
-      const half = at('half', 66), stay = at("can't", 135), rise = ease((f - stay) / 34) * 0.45, p: RunnerProps = { phase: 0.1 + 0.09 * ease(f / half) + Math.max(0, f - stay) / 40, rise, x: 490 + f * 0.3, y: G + 10, zoom: 0.93 + f * 0.0008, yaw: -0.22, fly: f > stay }, live = f < stay + 4, ft = footAt(p, 'L');
+      const half = at('half', 66), stay = at("can't", 135), rise = ease((f - stay) / 34) * 0.45, p: RunnerProps = { phase: 0.1 + 0.09 * ease(f / half) + Math.max(0, f - stay) / 40, rise, x: 490 + f * 0.3, y: G + 10, zoom: 0.93 + f * 0.0008, yaw: 0, fly: f > stay }, live = f < stay + 4, ft = footAt(p, 'L');
       const k = out3((f - at('leaning', 36)) / 12), h = out3((f - half + 3) / 8), L = 560, deg = pushAngle(0);
       return (
         <FullStage>
@@ -197,7 +197,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
     }
     case 'tip': {
       // one long tracking shot: he comes up out of the lean and the arrow swings upright with him
-      const up = at('upward', 70), rise = mix(0.15, 1, ease(f / up)), phase = 0.02 + f / mix(22, 17, rise), p: RunnerProps = { phase, rise, x: 430, y: G + 30, zoom: 0.88, yaw: -0.25 }, s = stance(phase), side = s?.side ?? (((phase % 1) + 1) % 1 < 0.5 ? 'L' : 'R'), ft = footAt(p, side), deg = pushAngle(rise);
+      const up = at('upward', 70), rise = mix(0.15, 1, ease(f / up)), phase = 0.02 + f / mix(22, 17, rise), p: RunnerProps = { phase, rise, x: 430, y: G + 30, zoom: 0.88, yaw: 0 }, s = stance(phase), side = s?.side ?? (((phase % 1) + 1) % 1 < 0.5 ? 'L' : 'R'), ft = footAt(p, side), deg = pushAngle(rise);
       const hold = f >= at('holds', 115) - 2, dial: [number, number] = [735, 690], R = 285;
       return (
         <FullStage>
@@ -218,7 +218,7 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
       // the same slow motion for both: the second foot really is gone in half the time
       const N = 40, first = f < cut, t0 = first ? a : b, len = first ? N : N / 2, t = clamp((f - t0) / len), live = f >= t0 && f < t0 + len;
       const ph = f < t0 ? mix(-0.07, 0, first ? f / a : (f - cut) / Math.max(1, b - cut)) : mix(0, 0.24, t) + Math.max(0, f - t0 - len) * 0.0035;
-      const p: RunnerProps = { phase: ph, rise: first ? 0 : 1, x: 0, y: G + 30 - (f < t0 ? Math.max(0, -ph) * 900 : Math.max(0, ph - 0.24) * 700), zoom: first ? 1.32 : 1.22, yaw: -0.22, fly: false };
+      const p: RunnerProps = { phase: ph, rise: first ? 0 : 1, x: 0, y: G + 30 - (f < t0 ? Math.max(0, -ph) * 900 : Math.max(0, ph - 0.24) * 700), zoom: first ? 1.32 : 1.22, yaw: 0, fly: false };
       p.x = (first ? 330 : 420) - footAt(p, 'L')[0];
       const ft = footAt(p, 'L');
       const secs = (first ? CONTACT.first : CONTACT.top) * t, bar = 830;
@@ -239,11 +239,11 @@ export const Dash: React.FC<VisualProps & { shot: DashShot; at: At }> = ({ local
       const go = at("it'll", 114) - 2, k = ease((f - go) / 45), hold = at('angle', d - 24);
       const sl = f < hold ? f : hold + (f - hold) * 0.15;
       const strong = mix(470, -420, ease((f - go + 4) / 38)), lean = mix(-420, 560, out3((f - go) / 30)), ph0 = 0.05 + hold / 16, stop = Math.ceil(ph0 + 0.25) + 0.16; // settles into one long push, still leaning
-      const p: RunnerProps = { phase: f < hold - 8 ? 0.05 + f / 16 : mix(0.05 + (hold - 8) / 16, stop, out3((f - hold + 8) / 22)) + Math.max(0, f - hold - 14) * 0.0012, rise: 0.1, x: lean, y: G + 50, zoom: mix(0.8, 0.84, k), yaw: -0.25 }, s = stance(p.phase), ft = s && footAt(p, s.side);
+      const p: RunnerProps = { phase: f < hold - 8 ? 0.05 + f / 16 : mix(0.05 + (hold - 8) / 16, stop, out3((f - hold + 8) / 22)) + Math.max(0, f - hold - 14) * 0.0012, rise: 0.1, x: lean, y: G + 50, zoom: mix(0.8, 0.84, k), yaw: 0 }, s = stance(p.phase), ft = s && footAt(p, s.side);
       return (
         <FullStage>
           <Dome scroll={sl * 44} ground={G} f={f} /><Streaks f={sl} y0={560} />
-          {f < go + 40 && <Runner phase={0.1 + f / 18} rise={1} x={strong} y={G + 20} zoom={0.9 + Math.min(f, go) * 0.0014} yaw={-0.35} highlight="legs" bulk={1.38} />}
+          {f < go + 40 && <Runner phase={0.1 + f / 18} rise={1} x={strong} y={G + 20} zoom={0.9 + Math.min(f, go) * 0.0014} yaw={0} highlight="legs" bulk={1.22} />}
           {f >= go && ft && <Spot x={ft[0]} y={ft[1] + 10} />}
           {f >= go && <Runner {...p} />}
           {f >= go && ft && s && <Push x={ft[0]} y={ft[1]} deg={60} len={540 * Math.sin(Math.PI * clamp(s.t * 0.6 + 0.12))} />}

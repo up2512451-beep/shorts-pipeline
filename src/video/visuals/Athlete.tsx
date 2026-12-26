@@ -15,8 +15,8 @@ const FACING = -0.08;
 export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx: number; groundY: number; scale?: number;
   highlight?: Part; glow?: number; progress?: number; opacity?: number; kit?: Kit; ghost?: boolean; strokeScale?: number;
   /** animated joints (used instead of `pose`; stays centred on the pelvis) */ joints?: Joints; /** full-strength lines */ bright?: boolean;
-  /** thickness of trunk and limbs (1 = normal) */ bulk?: number; /** drawn over the body but under the hands (a bar being gripped) */ held?: React.ReactNode }> =
-  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false, bulk = 1, held }) => {
+  /** thickness of trunk and limbs (1 = normal) */ bulk?: number; /** drawn over the body but under the hands (a bar being gripped) */ held?: React.ReactNode; /** line strength of the far arm and leg, so a side view reads clearly (1 = same as near) */ farDim?: number }> =
+  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false, bulk = 1, held, farDim = 1 }) => {
     const j = joints ?? poseJoints(pose);
     const xs = Object.values(j).map((p) => p[0]);
     const mid = joints ? 0 : (Math.min(...xs) + Math.max(...xs)) / 2;
@@ -35,7 +35,7 @@ export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx:
         {sorted.map((si, n) => {
           const s = surfaces[si];
           const isHot = hot(s.parts);
-          const dim = ghost && !isHot ? 0.5 : 1;
+          const dim = (ghost && !isHot ? 0.5 : 1) * (s.center[2] < -20 ? farDim : 1);
           const sil = hull2(s.outline.map(scr));
           const runs: string[] = [];
           for (const l of s.lines) {
@@ -51,7 +51,7 @@ export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx:
               {n === firstHand ? held : null}
               <polygon points={sil.map((q) => q.join(',')).join(' ')} fill={bright ? '#0A1525' : C.bg} stroke={bright ? '#0A1525' : C.bg} strokeWidth={3 * strokeScale} strokeLinejoin="round" />
               <path d={runs.join('')} fill="none" stroke={isHot ? C.amber : C.ice} strokeWidth={(isHot ? 2.4 : football ? 1.3 : 1.4) * strokeScale}
-                opacity={isHot ? glow : (bright ? 0.95 : 0.62) * dim} strokeLinecap="round" strokeLinejoin="round"
+                opacity={isHot ? glow * (s.center[2] < -20 ? farDim : 1) : (bright ? 0.95 : 0.62) * dim} strokeLinecap="round" strokeLinejoin="round"
                 pathLength={1} strokeDasharray={progress < 1 ? '1 1' : undefined} strokeDashoffset={progress < 1 ? 1 - progress : undefined} />
             </g>
           );

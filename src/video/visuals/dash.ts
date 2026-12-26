@@ -30,6 +30,14 @@ export function dashJoints(phase: number, rise: number): Joints {
   const j = runJoints(phase, mix(44, 8, rise)), back = rad(mix(21, 0, rise)), c = Math.cos(back), s = Math.sin(back), out: Joints = { ...j };
   // the legs work further behind the hips while the body leans
   for (const k of ['kneeL', 'ankleL', 'toeL', 'kneeR', 'ankleR', 'toeR']) { const [x, y, z] = j[k]; out[k] = [x * c - y * s, x * s + y * c, z] as P3; }
+  // arms: bent about 90 degrees, hand from beside the hip to chin height, opposite to the leg on that side
+  for (const [n, off] of [['L', 0], ['R', 0.5]] as const) {
+    const w = Math.cos(2 * Math.PI * (phase - off - 0.72)), up = 2 - 44 * w, fore = up + mix(98, 82, (w + 1) / 2);
+    const at = (p: P3, deg: number, l: number): P3 => [p[0] + Math.sin(rad(deg)) * l, p[1] + Math.cos(rad(deg)) * l, p[2]];
+    // arm hangs from the outside of the chest, a little below the neck line, so the neck shows from the side
+    const sh = j[`shoulder${n}`], drop = 0.14; out[`shoulder${n}`] = [sh[0] + (j.pelvis[0] - j.neck[0]) * drop, sh[1] + (j.pelvis[1] - j.neck[1]) * drop, sh[2]];
+    out[`elbow${n}`] = at(out[`shoulder${n}`], up, 175); out[`wrist${n}`] = at(out[`elbow${n}`], fore, 137);
+  }
   return out;
 }
 
