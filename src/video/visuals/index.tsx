@@ -22,12 +22,13 @@ import { Lift } from './Lift';
 import { Kick } from './Kick';
 import { Rudolph } from './Rudolph';
 import { Dash } from './Dash';
+import { Hang } from './Hang';
 import type { At } from './kick';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
 /** Visuals that draw the whole 1080x1920 frame themselves (no headline box, no cold-open zoom). */
-export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow' || v.kind === 'lift' || v.kind === 'bomb' || v.kind === 'kick' || v.kind === 'rudolph' || v.kind === 'dash';
+export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow' || v.kind === 'lift' || v.kind === 'bomb' || v.kind === 'kick' || v.kind === 'rudolph' || v.kind === 'dash' || v.kind === 'hang';
 
 export function renderVisual(v: Visual, localFrame: number, duration: number, line?: string, at: At = (_w, fallback) => fallback): React.ReactElement | null {
   const base = { localFrame, duration, line };
@@ -52,6 +53,7 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
     case 'kick': return <Kick {...base} shot={v.shot} at={at} />;
     case 'rudolph': return <Rudolph {...base} shot={v.shot} at={at} />;
     case 'dash': return <Dash {...base} shot={v.shot} at={at} />;
+    case 'hang': return <Hang {...base} shot={v.shot} at={at} />;
     case 'bomb': return <Bomb {...base} shot={v.shot} />;
     case 'lift': return <Lift {...base} shot={v.shot} />;
     case 'hero': return <Hero clip={v.clip} />; // make-short swaps in the fallback when the clip is missing

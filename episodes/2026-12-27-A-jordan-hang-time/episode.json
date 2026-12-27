@@ -1,0 +1,118 @@
+{
+  "id": "2026-12-27-A-jordan-hang-time",
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why Michael Jordan Looked Like He Could Fly",
+  "hook": "Michael Jordan never actually hung in the air",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "description": "Michael Jordan looked like he could fly. His free-throw line dunk took less than a second, and nobody gets extra time in the air. Here's the physics behind basketball hang time: gravity, center of mass and one clever move with his knees.\n\nSources:\nhttps://www.popsci.com/story/science/nba-dunk-physics/\nhttps://annex.exploratorium.edu/sports/faq11.html\nhttps://ojs.ub.uni-konstanz.de/cpa/article/view/6559/5922\nhttps://pef.if.ufrj.br/producao_academica/artigos/2018_marcoadriano_1.pdf\n\n#sportscience #basketball #michaeljordan",
+  "pinnedComment": "Best hang time ever: Jordan or Vince Carter?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Michael Jordan never actually *hung* in the air.",
+      "visual": {
+        "kind": "hang",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "clock",
+      "line": "His famous free-throw line dunk took less than *one second*. So why does it look like he's floating?",
+      "visual": {
+        "kind": "hang",
+        "shot": "clock"
+      },
+      "claim": true
+    },
+    {
+      "id": "same",
+      "line": "It's not special legs. Jump as high as him, and you'd stay up *just as long*.",
+      "visual": {
+        "kind": "hang",
+        "shot": "same"
+      },
+      "claim": true
+    },
+    {
+      "id": "arc",
+      "line": "But gravity slows you near the top. So you spend about *seventy percent* of any jump in the top half.",
+      "visual": {
+        "kind": "hang",
+        "shot": "arc"
+      },
+      "claim": true
+    },
+    {
+      "id": "tuck",
+      "line": "Then Jordan pulls his knees up. That lifts his *center of mass* inside his body, so his head flies *flatter*.",
+      "visual": {
+        "kind": "hang",
+        "shot": "tuck"
+      },
+      "claim": true
+    },
+    {
+      "id": "study",
+      "line": "Researchers filmed three volleyball players. With knees tucked, two of them *hung* longer.",
+      "visual": {
+        "kind": "hang",
+        "shot": "study"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So Jordan wasn't beating gravity. He was *hiding* it.",
+      "visual": {
+        "kind": "hang",
+        "shot": "final"
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://annex.exploratorium.edu/sports/faq11.html",
+      "note": "Exploratorium: he doesn't hang any longer than any other player who jumps as high; it's perception."
+    },
+    {
+      "beatId": "clock",
+      "url": "https://www.popsci.com/story/science/nba-dunk-physics/",
+      "note": "0.92 s in the air for the free-throw line dunk (1987 contest), widely repeated estimate; on screen only, voice says less than one second."
+    },
+    {
+      "beatId": "same",
+      "url": "https://annex.exploratorium.edu/sports/faq11.html",
+      "note": "Hang time depends on jump height: 4 ft = 1 s, 3 ft = 0.87 s."
+    },
+    {
+      "beatId": "arc",
+      "url": "https://annex.exploratorium.edu/sports/faq11.html",
+      "note": "Our maths from constant gravity: time above half height = 1/sqrt(2) = 71% of the flight, for the centre of mass."
+    },
+    {
+      "beatId": "tuck",
+      "url": "https://annex.exploratorium.edu/sports/faq11.html",
+      "note": "His tendency to pull his legs up makes it seem he stays higher."
+    },
+    {
+      "beatId": "tuck",
+      "url": "https://pef.if.ufrj.br/producao_academica/artigos/2018_marcoadriano_1.pdf",
+      "note": "Dias 2018, Physics Education: limb movement shifts the centre of mass inside the body, so a grand jete looks like floating."
+    },
+    {
+      "beatId": "study",
+      "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6559/5922",
+      "note": "Three university volleyball players, five jumps per style. Head hang time knees flexed v not: 0.27 v 0.17, 0.30 v 0.30, 0.28 v 0.20 s."
+    },
+    {
+      "beatId": "final",
+      "url": "https://annex.exploratorium.edu/sports/faq11.html",
+      "note": "Summary of the above."
+    }
+  ]
+}
