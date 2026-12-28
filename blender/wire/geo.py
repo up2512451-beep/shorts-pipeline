@@ -21,6 +21,9 @@ import bp3d
 
 CACHE = os.environ.get("WIRE_CACHE", "/home/user/anat/out/wire/cache")
 VERSION = 6
+SIZES = os.environ.get("WIRE_SIZES", "")         # e.g. accuracy/out/leg_corrected.npz; empty = raw mesh sizes
+if SIZES:
+    CACHE += "_" + os.path.splitext(os.path.basename(SIZES))[0]
 Line = namedtuple("Line", "p n")
 
 BONE_WORDS = ("femur", "tibia", "fibula", "patella", "talus", "calcaneus", "bone", "phalanx", "humerus", "radius", "ulna",
@@ -126,9 +129,34 @@ def _open_sheath(name, v, f):
     return v[keep], idx[f[keep[f].all(1)]].astype(np.int32)
 
 
+_shifts = {}
+
+
+def _resize(name, obj):
+    """Move the raw surface to the muscle sizes in SIZES (made by accuracy/correct.py for the right side; mirrored for the left)."""
+    if SIZES not in _shifts:
+        _shifts[SIZES] = np.load(SIZES)
+    z, left = _shifts[SIZES], "left" in name.split()
+    key = name.replace("left", "right") if left else name
+    if f"new|{key}" not in z.files:
+        return
+    rest, new = z[f"rest|{key}"], z[f"new|{key}"]
+    flip = np.array([-1.0, 1, 1]) if left else np.ones(3)
+    v = np.empty(len(obj.data.vertices) * 3, np.float32)
+    obj.data.vertices.foreach_get("co", v)
+    v = v.reshape(-1, 3)
+    d, i = cKDTree(rest * flip).query(v, k=8)
+    w = 1 / (d + 5e-4) ** 2
+    move = ((new - rest)[i] * (w / w.sum(1, keepdims=True))[..., None]).sum(1) * flip
+    obj.data.vertices.foreach_set("co", (v + move).astype(np.float32).ravel())
+    obj.data.update()
+
+
 def _surface(name, coarse=False, smooth=25):
     """Voxel remesh (joins shells, evens the triangles), then a volume-keeping smooth."""
     obj = bp3d.load(name)
+    if SIZES:
+        _resize(name, obj)
     dims = np.array(obj.dimensions)
     d = np.linalg.norm(dims)
     voxel = float(np.clip(d / 110, 0.0008, 0.0026) if coarse else np.clip(d / 260, 0.0004, 0.0016))
