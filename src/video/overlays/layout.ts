@@ -3,7 +3,9 @@ import type { Aligned } from '../../timing/align';
 import { theme } from '../theme';
 
 /** The headline block (chapter tag + 1-2 line headline + stat line) ends here; visuals start below it. */
-export const HEADLINE_BOTTOM = 420;
+/** Headline sits under the chapter tag (theme.layout.subheaderY = safe top 240, 30 px tall). */
+export const HEADLINE_TOP = 285;
+export const HEADLINE_BOTTOM = 465;
 
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9%]/g, '');
 
@@ -12,6 +14,14 @@ export function wordFrame(aligned: Aligned[], beatId: string, word: string, fps:
   const target = norm(word);
   const hit = aligned.find((a) => a.beatId === beatId && norm(a.word) === target);
   return hit ? Math.round(hit.start * fps) : null;
+}
+
+/** Music level (0-1) around a pause: fades out after the word `from` ends and comes back as the word `to` is said. */
+export function hushLevel(sec: number, words: Aligned[], [from, to]: [string, string]): number {
+  const a = words.find((w) => norm(w.word) === norm(from)), b = words.find((w) => norm(w.word) === norm(to));
+  if (!a || !b) return 1;
+  const down = (sec - a.end) / 0.25, up = (sec - b.end) / 0.4;
+  return Math.max(0, Math.min(1, Math.max(1 - Math.max(0, down), up)));
 }
 
 export type StepState = 'done' | 'active' | 'locked';

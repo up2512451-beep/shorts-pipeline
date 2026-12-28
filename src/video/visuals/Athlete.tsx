@@ -1,52 +1,68 @@
 import React from 'react';
-import { Wire, C } from './parts';
-import { sphereLines, project, type P3 } from './wire';
-import { poseJoints, figureSegments, capsuleLines, kitLines, drawOrder, type PoseName, type Part, type Kit } from './figure';
+import { C } from './parts';
+import { project, depthOf, type P3 } from './wire';
+import { poseJoints, kitLines, type PoseName, type Part, type Kit, type Joints } from './figure';
+import { bodySurfaces, bodyFloor, hull2 } from './body';
+
+/** Lines on the far side of a surface are hidden (normal facing away from the camera), so the body reads as solid. */
+const FACING = -0.08;
 
 /**
- * Draws a wireframe athlete (highlighted part always drawn last, on top) standing on (cx, groundY). Parts are drawn far-to-near, each over a solid
- * dark silhouette, so nearer parts hide the wires behind them (no see-through tangle).
+ * Draws a wireframe athlete standing on (cx, groundY): one connected body (shaped trunk, muscled limbs, rounded joints,
+ * neck into an egg-shaped head, hands, feet). Surfaces are drawn far-to-near over a dark silhouette, highlighted part last.
  * `ghost` dims everything except the highlighted part; `strokeScale` keeps lines thin when a camera zooms in.
  */
 export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx: number; groundY: number; scale?: number;
-  highlight?: Part; glow?: number; progress?: number; opacity?: number; kit?: Kit; ghost?: boolean; strokeScale?: number }> =
-  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1 }) => {
-    const j = poseJoints(pose);
+  highlight?: Part; glow?: number; progress?: number; opacity?: number; kit?: Kit; ghost?: boolean; strokeScale?: number;
+  /** animated joints (used instead of `pose`; stays centred on the pelvis) */ joints?: Joints; /** full-strength lines */ bright?: boolean;
+  /** thickness of trunk and limbs (1 = normal) */ bulk?: number; /** drawn over the body but under the hands (a bar being gripped) */ held?: React.ReactNode; /** line strength of the far arm and leg, so a side view reads clearly (1 = same as near) */ farDim?: number }> =
+  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false, bulk = 1, held, farDim = 1 }) => {
+    const j = joints ?? poseJoints(pose);
     const xs = Object.values(j).map((p) => p[0]);
-    const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
-    const segs = figureSegments(j, kit);
-    const sh = (p: P3): P3 => [(p[0] - mid) * scale, p[1] * scale, p[2] * scale];
-    const scr = (p: P3) => { const [x, y] = project(sh(p), yaw, pitch); return [cx + x, groundY + y]; };
+    const mid = joints ? 0 : (Math.min(...xs) + Math.max(...xs)) / 2;
+    const surfaces = bodySurfaces(j, kit, bulk);
+    const floor = bodyFloor(surfaces); // soles sit on the ground line
+    const sh = (p: P3): P3 => [(p[0] - mid) * scale, (p[1] - floor) * scale, p[2] * scale];
+    const scr = (p: P3): [number, number] => { const [x, y] = project(sh(p), yaw, pitch); return [cx + x, groundY + y]; };
+    const hot = (parts: Part[]) => !!highlight && parts.includes(highlight);
+    const order = surfaces.map((s, i) => ({ i, d: depthOf(s.center, yaw, pitch) })).sort((a, b) => a.d - b.d).map((o) => o.i);
+    const sorted = [...order.filter((i) => !hot(surfaces[i].parts)), ...order.filter((i) => hot(surfaces[i].parts))];
+    if (held) sorted.sort((a, b) => Number(surfaces[a].bone === 'hand') - Number(surfaces[b].bone === 'hand'));
+    const firstHand = held ? sorted.findIndex((i) => surfaces[i].bone === 'hand') : -1;
     const football = kit === 'football';
     return (
-      <g>
-        {(() => { const o = drawOrder(segs, yaw, pitch); const hotIdx = (i: number) => !!highlight && segs[i].parts.includes(highlight); return [...o.filter((i) => !hotIdx(i)), ...o.filter(hotIdx)]; })().map((si) => {
-          const s = segs[si];
-          const hot = !!highlight && s.parts.includes(highlight);
-          const dim = ghost && !hot ? 0.5 : 1;
-          const lines = s.sphere
-            ? sphereLines(s.r * scale, football ? 3 : 4, football ? 5 : 6).map((l) => l.map(([x, y, z]) => [x + sh(s.a)[0], y + sh(s.a)[1], z + sh(s.a)[2]] as P3))
-            : capsuleLines(sh(s.a), sh(s.b), s.r * scale, 3, football ? 4 : 6);
-          const [ax, ay] = scr(s.a), [bx, by] = scr(s.b);
+      <g opacity={opacity}>
+        {sorted.map((si, n) => {
+          const s = surfaces[si];
+          const isHot = hot(s.parts);
+          const dim = (ghost && !isHot ? 0.5 : 1) * (s.center[2] < -20 ? farDim : 1);
+          const sil = hull2(s.outline.map(scr));
+          const runs: string[] = [];
+          for (const l of s.lines) {
+            let cur: string[] = [];
+            l.pts.forEach((p, k) => {
+              if (depthOf(l.nrm[k], yaw, pitch) > FACING) { const [x, y] = scr(p); cur.push(`${x.toFixed(1)} ${y.toFixed(1)}`); }
+              else if (cur.length) { if (cur.length > 1) runs.push('M' + cur.join('L')); cur = []; }
+            });
+            if (cur.length > 1) runs.push('M' + cur.join('L'));
+          }
           return (
             <g key={si}>
-              {s.sphere
-                ? <circle cx={ax} cy={ay} r={s.r * scale * 0.97} fill={C.bg} opacity={opacity} />
-                : <line x1={ax} y1={ay} x2={bx} y2={by} stroke={C.bg} strokeWidth={2 * s.r * scale * 0.85} strokeLinecap="round" opacity={opacity} />}
-              {lines.map((pts, i) => (
-                <Wire key={i} pts={pts} yaw={yaw} pitch={pitch} cx={cx} cy={groundY}
-                  color={hot ? C.amber : C.ice} width={(hot ? 2.4 : 1.4) * strokeScale} opacity={(hot ? glow : 0.6 * dim) * opacity} progress={progress} />
-              ))}
+              {n === firstHand ? held : null}
+              <polygon points={sil.map((q) => q.join(',')).join(' ')} fill={bright ? '#0A1525' : C.bg} stroke={bright ? '#0A1525' : C.bg} strokeWidth={3 * strokeScale} strokeLinejoin="round" />
+              <path d={runs.join('')} fill="none" stroke={isHot ? C.amber : C.ice} strokeWidth={(isHot ? 2.4 : football ? 1.3 : 1.4) * strokeScale}
+                opacity={isHot ? glow * (s.center[2] < -20 ? farDim : 1) : (bright ? 0.95 : 0.62) * dim} strokeLinecap="round" strokeLinejoin="round"
+                pathLength={1} strokeDasharray={progress < 1 ? '1 1' : undefined} strokeDashoffset={progress < 1 ? 1 - progress : undefined} />
             </g>
           );
         })}
         {kitLines(j, kit).map((l, i) => {
-          const hot = highlight === l.part;
-          const dim = ghost && !hot ? 0.5 : 1;
+          const isHot = highlight === l.part;
+          const dim = ghost && !isHot ? 0.5 : 1;
+          const d = l.pts.map((p, k) => { const [x, y] = scr(p); return `${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('');
           return (
-            <Wire key={`kit-${i}`} pts={l.pts.map(sh)} yaw={yaw} pitch={pitch} cx={cx} cy={groundY}
-              color={hot ? C.amber : l.part === 'head' ? C.bone : C.ice} width={(l.part === 'head' ? 2.6 : 1.6) * strokeScale}
-              opacity={(hot ? glow : (l.part === 'head' ? 0.85 : 0.6) * dim) * opacity} progress={progress} />
+            <path key={`kit-${i}`} d={d} fill="none" stroke={isHot ? C.amber : l.part === 'head' ? C.bone : C.ice} strokeWidth={(l.part === 'head' ? 2.6 : 1.6) * strokeScale}
+              opacity={isHot ? glow : (l.part === 'head' ? 0.85 : 0.6) * dim} strokeLinecap="round" />
           );
         })}
       </g>

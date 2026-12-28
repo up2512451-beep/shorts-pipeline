@@ -2,7 +2,7 @@
 
 No Hugging Face: models come from GitHub releases via fetch_models.py, pinned by SHA-256.
 """
-import argparse, json, sys
+import argparse, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -12,6 +12,7 @@ import numpy as np
 import soundfile as sf
 
 SAMPLE_RATE = 24000
+RECORDING_RATE = 48000  # keep the top end of a human recording
 TAIL_SECONDS = 0.25
 HEAD_SECONDS = 0.1
 BEAT_GAP_SECONDS = 0.5  # breath between points, so the Short doesn't rush from beat to beat
@@ -19,6 +20,12 @@ BEAT_GAP_SECONDS = 0.5  # breath between points, so the Short doesn't rush from 
 
 def narration(episode: dict) -> str:
     return " ".join(b["line"].replace("*", "").strip() for b in episode["beats"])
+
+
+def split_pauses(line: str) -> list[tuple[str, float]]:
+    """"seventy yards... [1.1] miss." -> read the first part, wait 1.1 s, read the rest. Used in a beat's `say`."""
+    bits = re.split(r"\[(\d+(?:\.\d+)?)\]", line)
+    return [(t.strip(), float(bits[i + 1]) if i + 1 < len(bits) else 0.0) for i, t in enumerate(bits) if i % 2 == 0 and t.strip()]
 
 
 def synthesize(beat_lines: list[str], voice: str, out_wav: Path, speed: float = 1.0) -> float:
@@ -33,19 +40,24 @@ def synthesize(beat_lines: list[str], voice: str, out_wav: Path, speed: float = 
     for i, line in enumerate(beat_lines):
         if i:
             parts.append(gap)
-        audio, sr = tts.create(line, voice=voice, speed=speed, lang=lang)
-        assert sr == SAMPLE_RATE, sr
-        parts.append(np.asarray(audio, dtype=np.float32))
+        for text, pause in split_pauses(line):
+            # `say` may hold IPA in /slashes/ for a name the voice gets wrong
+            ipa = "".join(p if k % 2 else " " + tts.tokenizer.phonemize(p, lang) + " " for k, p in enumerate(text.split("/"))) if "/" in text else None
+            audio, sr = tts.create(" ".join(ipa.split()) if ipa else text, voice=voice, speed=speed, lang=lang, is_phonemes=bool(ipa))
+            assert sr == SAMPLE_RATE, sr
+            parts.append(np.asarray(audio, dtype=np.float32))
+            if pause:
+                parts.append(np.zeros(int(pause * SAMPLE_RATE), dtype=np.float32))
     audio = np.concatenate(parts)
     sf.write(str(out_wav), audio, SAMPLE_RATE, subtype="PCM_16")
     return len(audio) / SAMPLE_RATE
 
 
 def import_recording(src: Path, out_wav: Path) -> float:
-    """Convert a phone recording (any format) to 24 kHz mono, with a gentle clean-up: rumble cut and light denoise."""
+    """Convert a phone recording (any format) to 48 kHz mono, with a gentle clean-up: rumble cut and light denoise."""
     import subprocess
 
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", str(SAMPLE_RATE),
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", str(RECORDING_RATE),
                     "-af", "highpass=f=80,afftdn=nf=-25", "-c:a", "pcm_s16le", str(out_wav)], check=True)
     return sf.info(str(out_wav)).duration
 
@@ -74,7 +86,7 @@ def tokens_to_words(tokens: list[str], stamps: list[float]) -> list[dict]:
 def transcribe_words(wav: Path) -> list[dict]:
     import sherpa_onnx
 
-    d = ensure_models() / ZIPFORMER
+    d = ensure_models(tts=False) / ZIPFORMER
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(
         encoder=str(d / "encoder-epoch-99-avg-1.int8.onnx"), decoder=str(d / "decoder-epoch-99-avg-1.onnx"),
         joiner=str(d / "joiner-epoch-99-avg-1.int8.onnx"), tokens=str(d / "tokens.txt"), num_threads=2)
@@ -97,7 +109,7 @@ def main() -> None:
     if args.recording:
         seconds = import_recording(args.recording, wav)
     else:
-        seconds = synthesize([b["line"].replace("*", "").strip() for b in episode["beats"]], args.voice, wav, args.speed)
+        seconds = synthesize([b.get("say", b["line"]).replace("*", "").strip() for b in episode["beats"]], args.voice, wav, args.speed)
     words = transcribe_words(wav)
     if words:  # trim silence: start just before the first word, end right after the last (tight loop)
         audio, sr = sf.read(str(wav))

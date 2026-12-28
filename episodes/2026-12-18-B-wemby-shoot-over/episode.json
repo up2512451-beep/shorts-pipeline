@@ -1,0 +1,151 @@
+{
+  "id": "2026-12-18-B-wemby-shoot-over",
+  "opener": "classic",
+  "title": "Why can't anyone shoot over Wembanyama?",
+  "hook": "Why can't anyone shoot over Wemby?",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "spine": [
+    "The reach",
+    "The shot",
+    "The cost"
+  ],
+  "description": "Victor Wembanyama is listed at 7'4\" with an arm span near 8 ft. A study of expert shooters found the ball leaves the hand around 7'10\" from mid-range, so his hand is already above your release point before he jumps. Stepping back costs accuracy.\nSources:\nhttps://www.nba.com/player/1641705/bio\nhttps://www.si.com/nba/2023/06/22/victor-wembanyama-wingspan-height-projected-no-1-nba-draft-pick-san-antonio-spurs\nhttps://pubmed.ncbi.nlm.nih.gov/24149195/\n#sportscience #basketball #wembanyama",
+  "pinnedComment": "Bonus fact from the same study: release height drops as you shoot from further out (8'1\" close in, 7'8\" from deep), so stepping back makes you even easier to contest. Who's harder to score on: Wemby or Gobert?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Why can't NBA players just shoot over Victor *Wembanyama*? It isn't his jump. It's sport science, and simple geometry.",
+      "subheader": "NBA · sport science",
+      "headline": "Why can't anyone shoot over him?",
+      "visual": {
+        "kind": "figure",
+        "pose": "jump",
+        "highlight": "arms",
+        "label": "Contest"
+      },
+      "claim": false
+    },
+    {
+      "id": "reach",
+      "line": "The NBA lists him at seven foot four, with an arm span reported near *eight feet*. Standing flat-footed, his fingertips get close to the ten-foot rim.",
+      "subheader": "Step 01 · The reach",
+      "citation": {
+        "source": "NBA.com · SI / ESPN",
+        "year": 2026,
+        "detail": "7'4\" listed; ~8 ft span reported"
+      },
+      "visual": {
+        "kind": "figure",
+        "pose": "stand",
+        "highlight": "arms",
+        "view": "closeup",
+        "trace": "arm",
+        "label": "≈ 8 ft span"
+      },
+      "claim": true,
+      "step": 1
+    },
+    {
+      "id": "release",
+      "line": "Now your jump shot. In a study of expert shooters, the ball left the hand around seven foot ten from mid-range. That's about *two feet* below his hand, before he even leaves the floor.",
+      "subheader": "Step 02 · The shot",
+      "citation": {
+        "source": "Okazaki & Rodacki, J Sports Sci Med",
+        "year": 2012
+      },
+      "visual": {
+        "kind": "compare",
+        "a": {
+          "label": "You",
+          "value": 7.8
+        },
+        "b": {
+          "label": "Wemby (est.)",
+          "value": 9.8
+        },
+        "unit": "ft · release vs hand"
+      },
+      "claim": true,
+      "step": 2
+    },
+    {
+      "id": "choice",
+      "line": "It's like throwing over a fence taller than you, from right in front of it. You either lob it higher, or you step *back*.",
+      "subheader": "Two options",
+      "headline": "Lob it, or back up",
+      "visual": {
+        "kind": "trajectory",
+        "angleDeg": 66,
+        "label": "Higher arc"
+      },
+      "claim": false,
+      "step": 2
+    },
+    {
+      "id": "cost",
+      "line": "But here's the catch. In that same study, moving from nine feet out to twenty-one dropped accuracy from fifty-nine percent to *thirty-seven*.",
+      "subheader": "Step 03 · The cost",
+      "visual": {
+        "kind": "graph",
+        "points": [
+          [
+            9,
+            59
+          ],
+          [
+            21,
+            37
+          ]
+        ],
+        "xLabel": "Distance (ft)",
+        "yLabel": "% made"
+      },
+      "claim": true,
+      "step": 3,
+      "headline": "59% made → 37% made"
+    },
+    {
+      "id": "payoff",
+      "line": "So Wemby doesn't need to block your shot. Just by standing there, he turns it into a *worse* one. And that's why nobody just shoots over him.",
+      "subheader": "The verdict",
+      "headline": "He makes your shot worse",
+      "visual": {
+        "kind": "figure",
+        "pose": "jump",
+        "highlight": "arms",
+        "focus": true,
+        "label": "Shot changed"
+      },
+      "claim": true,
+      "step": 3
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "reach",
+      "url": "https://www.nba.com/player/1641705/bio",
+      "note": "NBA.com lists Wembanyama at 7'4\" (2.24 m), 235 lb"
+    },
+    {
+      "beatId": "reach",
+      "url": "https://www.si.com/nba/2023/06/22/victor-wembanyama-wingspan-height-projected-no-1-nba-draft-pick-san-antonio-spurs",
+      "note": "8 ft wingspan reported by ESPN (not combine-measured); KSAT 2023: can nearly grab the 10 ft rim without jumping"
+    },
+    {
+      "beatId": "release",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24149195/",
+      "note": "Okazaki & Rodacki 2012, 10 expert male players: release height 2.46 m close, 2.38 m (7'10\") intermediate, 2.33 m far"
+    },
+    {
+      "beatId": "cost",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24149195/",
+      "note": "Accuracy 59% at 2.8 m (9 ft) vs 37% at 6.4 m (21 ft)."
+    },
+    {
+      "beatId": "payoff",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24149195/",
+      "note": "Conclusion follows from release height vs reach and the distance-accuracy trade-off (our reasoning)"
+    }
+  ]
+}

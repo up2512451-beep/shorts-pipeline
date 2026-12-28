@@ -3,8 +3,9 @@
  * stay fixed whatever the pose. x = forward, y = down (screen), z = sideways.
  */
 import { depthOf, type P3 } from './wire';
+import { bodySurfaces, bodyFloor } from './body';
 
-export const POSES = ['stand', 'sprint', 'drive', 'stance', 'tackle', 'jump'] as const;
+export const POSES = ['stand', 'sprint', 'drive', 'stance', 'tackle', 'jump', 'dip'] as const;
 export type PoseName = (typeof POSES)[number];
 export const PARTS = ['head', 'neck', 'shoulders', 'arms', 'torso', 'hips', 'legs', 'knees', 'feet'] as const;
 export type Part = (typeof PARTS)[number];
@@ -14,7 +15,7 @@ export type Part = (typeof PARTS)[number];
  * (thigh 0.245H, shank 0.246H, shoulder-to-hip 0.288H, upper arm 0.186H, forearm 0.146H;
  * neck = shoulder line to head centre ~0.117H; hip joint centres ~0.096H apart). See brain-sync/anatomy-reference.md.
  */
-const BONE = { torso: 270, neck: 110, upperArm: 175, forearm: 137, thigh: 230, shin: 231, foot: 75, shoulderW: 95, hipW: 45 };
+const BONE = { torso: 270, neck: 110, upperArm: 175, forearm: 137, thigh: 230, shin: 231, foot: 75, shoulderW: 108, hipW: 45 };
 
 interface Side { hip: number; knee: number; shoulder: number; elbow: number; ankle?: number }
 /** lean = trunk from vertical; neck = head tipped back (up) from the trunk line; ankle = plantarflexion (+, on the toes). */
@@ -23,7 +24,8 @@ interface Angles { lean: number; neck?: number; L: Side; R: Side }
 /**
  * Degrees. Limb angles are absolute, from straight down, positive = forward; knee = flexion; elbow bends forward.
  * Sources: max-velocity sprint (Miyashiro 2019; Clark 2025), first step (Walker 2021), three-point stance
- * (USA Football / Human Kinetics coaching: flat back), tackle (Edwards 2021 review), jump (McErlain-Naylor 2014).
+ * (USA Football / Human Kinetics coaching: flat back), tackle (Edwards 2021 review), jump (McErlain-Naylor 2014),
+ * dip = bottom of a countermovement jump: knees ~95-100°, trunk ~40° forward, ankles dorsiflexed, arms swung back.
  */
 const ANGLES: Record<PoseName, Angles> = {
   stand: { lean: 0, L: { hip: 0, knee: 5, shoulder: 6, elbow: 15 }, R: { hip: 0, knee: 5, shoulder: -6, elbow: 15 } },
@@ -32,6 +34,7 @@ const ANGLES: Record<PoseName, Angles> = {
   stance: { lean: 93, neck: 45, L: { hip: 68, knee: 93, shoulder: -60, elbow: 60, ankle: -15 }, R: { hip: 62, knee: 92, shoulder: 5, elbow: 5, ankle: -15 } },
   tackle: { lean: 55, neck: 35, L: { hip: 30, knee: 55, shoulder: 80, elbow: 50 }, R: { hip: -5, knee: 60, shoulder: 70, elbow: 60, ankle: 25 } },
   jump: { lean: 3, L: { hip: 4, knee: 6, shoulder: 155, elbow: 10, ankle: 45 }, R: { hip: 6, knee: 8, shoulder: 150, elbow: 12, ankle: 45 } },
+  dip: { lean: 40, neck: 25, L: { hip: 70, knee: 100, shoulder: -50, elbow: 10, ankle: -25 }, R: { hip: 72, knee: 102, shoulder: -45, elbow: 12, ankle: -25 } },
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -41,7 +44,21 @@ const add = (p: P3, [dx, dy]: [number, number], len: number): P3 => [p[0] + dx *
 
 export type Joints = Record<string, P3>;
 
+const jointCache = new Map<PoseName, Joints>();
+
+/** Joints for a pose, standing on the ground: the sole of the body surface (body.ts) touches y = 0, so ankles sit just above it. */
 export function poseJoints(pose: PoseName): Joints {
+  const hit = jointCache.get(pose);
+  if (hit) return hit;
+  const raw = rawJoints(pose);
+  const floor = bodyFloor(bodySurfaces(raw));
+  const out: Joints = {};
+  for (const [k, p] of Object.entries(raw)) out[k] = [p[0], p[1] - floor, p[2]];
+  jointCache.set(pose, out);
+  return out;
+}
+
+function rawJoints(pose: PoseName): Joints {
   const a = ANGLES[pose];
   const j: Joints = {};
   j.pelvis = [0, 0, 0];

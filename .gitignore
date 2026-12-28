@@ -22,3 +22,7 @@ episodes/long/*/*.wav
 __pycache__/
 *.pyc
 .bvenv/
+# Tim's own voice takes stay out of git
+episodes/*/recording.*
+episodes/*/bells.wav
+episodes/*/xmas-bed.wav

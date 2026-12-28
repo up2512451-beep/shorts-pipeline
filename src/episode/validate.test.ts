@@ -65,4 +65,20 @@ describe('scene estimate card', () => {
     Object.assign(e.beats[1] as any, { headline: 'Short claim', visual: { kind: 'scene', setting: 'track', pose: 'sprint', estimate: '27 mph', label: 'x' } });
     expect(validateEpisode(e).join(' ')).toMatch(/text layers/);
   });
+
+  it('short length variant needs 75-105 words; long keeps 90-160', () => {
+    const line = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
+    const ep = (n: number, length: 'short' | 'long') => EpisodeSchema.parse({ id: 'x', title: 't', hook: 'h', heroShot: false, description: '', pinnedComment: '', sources: [], length,
+      beats: [{ id: 'hook', line: line(n), claim: false, visual: { kind: 'figure', pose: 'stand', label: 'x' } }] });
+    expect(validateEpisode(ep(95, 'short'))).toEqual([]);
+    expect(validateEpisode(ep(130, 'short')).join()).toMatch(/needs 75-105/);
+    expect(validateEpisode(ep(130, 'long'))).toEqual([]);
+  });
+  it('cold open (default for new Shorts) needs a moving body or hit in the hook, not a title card', () => {
+    const ep = (kind: 'title' | 'impact', opener?: 'classic') => EpisodeSchema.parse({ id: 'x', title: 't', hook: 'h', heroShot: false, description: '', pinnedComment: '', sources: [], opener,
+      beats: [{ id: 'hook', line: Array(130).fill('w').join(' '), claim: false, visual: kind === 'title' ? { kind } : { kind, label: 'hit' } }] });
+    expect(validateEpisode(ep('title')).join()).toMatch(/can't open a Short/);
+    expect(validateEpisode(ep('impact'))).toEqual([]);
+    expect(validateEpisode(ep('title', 'classic'))).toEqual([]);
+  });
 });

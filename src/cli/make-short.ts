@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { EpisodeSchema, validateEpisode, type Visual, type Episode } from '../episode/validate';
 import { alignWords, type Heard } from '../timing/align';
-import { beatFrames, checkDuration } from '../timing/beats';
+import { beatFrames, checkDuration, SHORT_MAX_SECONDS } from '../timing/beats';
 import type { ShortProps } from '../video/props';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../../..');
@@ -42,7 +42,7 @@ export async function makeShort(dir: string, deps: Deps = defaultDeps): Promise<
   const heard: Heard[] = JSON.parse(readFileSync(join(dir, 'words.json'), 'utf8'));
   if (!heard.length) return { ok: false, errors: ['speech-to-text heard no words'] };
   const totalSec = heard.at(-1)!.end + TAIL;
-  const dur = checkDuration(totalSec, episode.platform === 'instagram' ? 90 : undefined);
+  const dur = checkDuration(totalSec, episode.platform === 'instagram' ? 90 : episode.length === 'short' ? SHORT_MAX_SECONDS : undefined);
   if (dur) return { ok: false, errors: [dur] };
 
   const ep = { ...episode, beats: episode.beats.map((b) => ({ ...b, visual: resolveHero(b.visual, dir) })) };
@@ -59,14 +59,16 @@ export async function renderComposition(dir: string, id: 'Short' | 'Long', props
   const { bundle } = await import('@remotion/bundler');
   const { renderMedia, selectComposition } = await import('@remotion/renderer');
   const { browserExecutable } = await import('../video/browser');
-  for (const f of ['music-bed.wav', 'tick.wav', 'pop.wav', 'thud.wav', 'whoosh.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
+  for (const f of ['music-bed.wav', 'tick.wav', 'pop.wav', 'thud.wav', 'whoosh.wav', 'snap.wav', 'creak.wav', 'clank.wav', 'bells.wav', 'xmas-bed.wav']) copyFileSync(join(ROOT, 'assets/audio', f), join(dir, f));
   const serveUrl = await bundle({ entryPoint: join(ROOT, 'src/video/index.ts'), publicDir: dir });
   const chrome = { browserExecutable: browserExecutable(), chromiumOptions: { gl: 'swangle' as const } };
   const composition = await selectComposition({ serveUrl, id, inputProps: props, ...chrome });
   const raw = join(dir, 'raw.mp4');
-  await renderMedia({ serveUrl, composition, codec: 'h264', outputLocation: raw, inputProps: props, imageFormat: 'jpeg', ...chrome,
+  await renderMedia({ serveUrl, composition, codec: 'h264', outputLocation: raw, inputProps: props, imageFormat: 'jpeg',
+    colorSpace: 'bt709', // standard limited range; the default left full-range yuvj420p
+    ...chrome,
     onProgress: ({ progress }) => process.stdout.write(`\rrender ${(progress * 100).toFixed(0)}%`) });
-  const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', join(dir, 'out.mp4')], { stdio: 'inherit' });
+  const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', join(dir, 'out.mp4')], { stdio: 'inherit' });
   if (ff.status !== 0) throw new Error('loudness pass failed');
 }
 

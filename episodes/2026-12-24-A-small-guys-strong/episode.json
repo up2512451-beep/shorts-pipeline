@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-24-A-small-guys-strong",
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why Are Some Small Guys So Strong?",
+  "hook": "A 132 lb guy deadlifted 661",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "description": "Lamar Gant weighed 132 lb and deadlifted 661 lb, five times his own weight. Hafthor Bjornsson (The Mountain) pulled 1,124 lb at about 440 lb, roughly 2.5 times his. Here's why weight grows faster than strength.\n\nThe 4x and 8x figures assume the body keeps the same shape as it grows. Gant's long arms, short trunk and curved spine also changed his pull.\n\nSources:\nhttps://en.wikipedia.org/wiki/Lamar_Gant\nhttps://vault.si.com/vault/1984/10/22/he-bends-but-he-doesnt-break\nhttps://www.guinnessworldrecords.com/world-records/heaviest-deadlift\nhttps://pubmed.ncbi.nlm.nih.gov/12111294/\nhttps://pubmed.ncbi.nlm.nih.gov/10956351/\n\n#sportscience #powerlifting #deadlift",
+  "pinnedComment": "Who's stronger: 5x at 132 lb, or 1,124 lb at 440?",
+  "beats": [
+    { "id": "hook", "line": "A 132-pound guy once deadlifted *661*.", "say": "A one thirty-two pound guy once deadlifted six sixty-one.", "visual": { "kind": "lift", "shot": "hook" }, "claim": true },
+    { "id": "five", "line": "His name was Lamar Gant. That's *five* of him on one bar.", "say": "His name was Lamar /ɡˈænt/. That's five of him on one bar.", "visual": { "kind": "lift", "shot": "five" }, "claim": true },
+    { "id": "giant", "line": "Now, The Mountain from Game of Thrones. Over *three* times his weight.", "visual": { "kind": "lift", "shot": "giant" }, "claim": true },
+    { "id": "pull", "line": "He pulled 1,124. But that's only two and a *half* of him.", "say": "He pulled eleven twenty-four. But that's only two and a half of him.", "visual": { "kind": "lift", "shot": "pull" }, "claim": true },
+    { "id": "grow", "line": "So why can't the big guy keep up? Watch a body *grow*.", "visual": { "kind": "lift", "shot": "grow" }, "claim": false },
+    { "id": "area", "line": "Double his height, and his muscles get about *four* times stronger.", "visual": { "kind": "lift", "shot": "area" }, "claim": true },
+    { "id": "mass", "line": "But he gets *eight* times heavier.", "visual": { "kind": "lift", "shot": "mass" }, "claim": true },
+    { "id": "race", "line": "So size adds weight faster than it adds *strength*.", "visual": { "kind": "lift", "shot": "race" }, "claim": true },
+    { "id": "arms", "line": "Long *arms* and years of training helped Gant, too.", "say": "Long arms and years of training helped /ɡˈænt/, too.", "visual": { "kind": "lift", "shot": "arms" }, "claim": true },
+    { "id": "final", "line": "He wasn't stronger than the giant. He just had way less body to *carry*.", "visual": { "kind": "lift", "shot": "final" }, "claim": true }
+  ],
+  "sources": [
+    { "beatId": "hook", "url": "https://en.wikipedia.org/wiki/Lamar_Gant", "note": "661 lb (300 kg) at 132 lb, 1985. SI (Oct 1984) also reports 661 in practice at 132 lb or less." },
+    { "beatId": "five", "url": "https://barbend.com/news/lamar-gant-deadlift/", "note": "First to pull five times bodyweight. 661 / 132 = 5.0." },
+    { "beatId": "giant", "url": "https://fitnessvolt.com/hafthor-bjornsson-makes-history-new-510-kg-deadlift-world-record/", "note": "6'9\", 440 lb. 440 / 132 = 3.3." },
+    { "beatId": "pull", "url": "https://www.guinnessworldrecords.com/world-records/heaviest-deadlift", "note": "510 kg (1,124 lb), 6 Sep 2025. 1,124 / 440 = 2.55. Not called the record: Raul Flores pulled 511 kg in 2026." },
+    { "beatId": "area", "url": "https://pubmed.ncbi.nlm.nih.gov/12111294/", "note": "Jaric 2002: strength and body size. Force follows muscle cross-section (length squared): 2 x 2 = 4, if the shape stays the same." },
+    { "beatId": "mass", "url": "https://pubmed.ncbi.nlm.nih.gov/10956351/", "note": "Ford 2000: in weightlifting champions, lifted weight tracked height squared and muscle mass height cubed. 2 x 2 x 2 = 8." },
+    { "beatId": "race", "url": "https://www.nsca.com/education/articles/kinetic-select/normalizing-fitness-data/", "note": "NSCA: strength scales with body mass to about the 0.67 power, not 1." },
+    { "beatId": "arms", "url": "https://vault.si.com/vault/1984/10/22/he-bends-but-he-doesnt-break", "note": "SI 1984: relatively long arms and a short trunk." },
+    { "beatId": "final", "url": "https://pubmed.ncbi.nlm.nih.gov/12111294/", "note": "The giant lifts more in total; Gant lifts more per pound." }
+  ]
+}

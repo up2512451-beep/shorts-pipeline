@@ -9,7 +9,7 @@ import type { VisualProps } from './index';
 export const Counter: React.FC<VisualProps & { value: number; unit: string; label: string; decimals?: number }> = ({ localFrame, value, unit, label, decimals }) => {
   const v = counterValue(localFrame, theme.fps, value);
   const p = value === 0 ? 1 : v / value;
-  const barW = 760, y = 520;
+  const barW = 700, y = 520;
   return (
     <Stage>
       <Label x={CX} y={y} anchor="middle" color={C.amber} size={200} opacity={buildIn(localFrame, 0, 8)}>

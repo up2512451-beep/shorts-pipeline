@@ -3,11 +3,13 @@ import { Stage, Label, C, CX } from './parts';
 import { type P3 } from './wire';
 import { Athlete } from './Athlete';
 import { poseJoints, partAnchor, type PoseName, type Part, type Kit } from './figure';
-import { settingLines, shotPlan, cameraState, toPx, DEFAULT_SHOTS, PX_PER_M, type Setting, type Camera, type Unit, type LineKind } from './scene';
+import { settingLines, shotPlan, cameraState, toPx, jumpLift, PER_UNIT, DEFAULT_SHOTS, PX_PER_M, type Setting, type Camera, type Unit, type LineKind } from './scene';
 import { theme } from '../theme';
 import type { VisualProps } from './index';
 
 const FOCAL = 1400, CY = 500;
+/** Ruler beside a jumping athlete, at the athlete's depth for the wide camera (yaw -0.6): z = x * tan(yaw). */
+const RISE_Z = -330 * Math.tan(-0.6);
 /** Same rotation + perspective as wire.project, but drops points at or behind the camera plane. */
 function proj([x, y, z]: P3, yaw: number, pitch: number): [number, number] | null {
   const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
@@ -34,15 +36,19 @@ const STYLE: Record<LineKind, { color: string; width: number; opacity: number }>
  */
 export const Scene: React.FC<VisualProps & {
   setting: Setting; pose: PoseName; kit?: Kit; highlight?: Part; shots?: Camera[];
-  ruler?: { value: number; unit: Unit }; distance?: { value: number; unit: Unit }; compare?: { pose: PoseName; label: string };
+  ruler?: { value: number; unit: Unit }; rise?: { value: number; unit: Unit }; distance?: { value: number; unit: Unit }; compare?: { pose: PoseName; label: string };
   estimate?: string; label: string;
-}> = ({ localFrame, duration, setting, pose, kit, highlight, shots, ruler, distance, compare, estimate, label }) => {
+}> = ({ localFrame, duration, setting, pose, kit, highlight, shots, ruler, rise, distance, compare, estimate, label }) => {
   const plan = shotPlan(shots ?? DEFAULT_SHOTS[setting], duration, theme.fps);
   const shot = plan.find((s) => localFrame < s.to) ?? plan[plan.length - 1];
   const raw = cameraState(shot.camera, Math.max(0, localFrame - shot.from), shot.to - shot.from);
-  // nothing highlighted: a close-up becomes a medium shot of the whole athlete (no dimming)
-  const cam = raw.focus && !highlight ? { ...raw, zoom: Math.min(raw.zoom, 1.15), ghost: 0, focus: false } : raw;
+  // nothing highlighted, or a jump (the whole rise must stay in frame): a close-up becomes a medium shot (no dimming)
+  const cam = raw.focus && (!highlight || rise) ? { ...raw, zoom: Math.min(raw.zoom, 1.15), ghost: 0, focus: false } : raw;
   const { yaw, pitch } = cam;
+  // rise: the athlete jumps on a loop (feet up to rise), dipping between jumps; zoomed out so the whole jump fits
+  const riseM = rise ? rise.value * PER_UNIT[rise.unit] : 0;
+  const lift = rise ? jumpLift(localFrame, riseM, theme.fps) : 0;
+  const livePose: PoseName = rise ? (lift > 0 ? 'jump' : 'dip') : pose;
   const scale = compare ? 0.48 : 0.55, groundY = cam.pitch > 1 ? 620 : 860;
   const mainX = compare ? CX - 210 : CX, otherX = CX + 230;
   const scr = (p: P3, cx = CX) => { const q = proj([p[0] * scale, p[1] * scale, p[2] * scale], yaw, pitch); return q && ([cx + q[0], groundY + q[1]] as [number, number]); };
@@ -55,11 +61,15 @@ export const Scene: React.FC<VisualProps & {
   // camera target: the highlighted part (close-up / X-ray) or the athlete's chest
   const j = poseJoints(pose);
   const xs = Object.values(j).map((p) => p[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const anchor: P3 = highlight && cam.focus ? partAnchor(j, highlight) : [mid, -470, 0];
+  const riseH = riseM * PX_PER_M;
+  const anchor: P3 = highlight && cam.focus
+    ? (() => { const a = partAnchor(poseJoints(livePose), highlight); return [a[0], a[1] - lift, a[2]] as P3; })()
+    : rise ? [mid, -(1100 + riseH) / 2, 0] : [mid, -470, 0];
   const t = scr([anchor[0] - mid, anchor[1], anchor[2]], mainX) ?? [mainX, groundY - 300];
   const zoom = cam.zoom;
   const tx = CX - t[0] * zoom, ty = (cam.focus ? CY : CY + 40) - t[1] * zoom;
   const env = settingLines(setting, cam.travel);
+  const liftDy = (() => { if (!lift) return 0; const a = scr([0, 0, 0], mainX), b = scr([0, -lift, 0], mainX); return a && b ? b[1] - a[1] : 0; })();
   const ghost = cam.ghost > 0.3;
   const glow = 0.75 + 0.25 * Math.sin(localFrame / 6);
   const lbl = Math.min(1, (localFrame - shot.from) / 6);
@@ -84,7 +94,7 @@ export const Scene: React.FC<VisualProps & {
           );
         })()}
         {ruler && (() => {
-          const h = toPx(ruler.value, ruler.unit), x = -560, z = 260;
+          const h = toPx(ruler.value, ruler.unit), x = rise ? -330 : -560, z = rise ? RISE_Z : 260;
           const step = ruler.unit === 'ft' || ruler.unit === 'in' ? toPx(1, 'ft') : PX_PER_M / 2;
           const base = scr([x, 0, z], mainX), top = scr([x, -h, z], mainX);
           if (!base || !top) return null;
@@ -99,7 +109,21 @@ export const Scene: React.FC<VisualProps & {
           );
         })()}
         {compare && <Athlete pose={compare.pose} yaw={yaw} pitch={pitch} cx={otherX} groundY={groundY} scale={scale} kit={kit} opacity={0.75} strokeScale={1 / zoom} />}
-        <Athlete pose={pose} yaw={yaw} pitch={pitch} cx={mainX} groundY={groundY} scale={scale} highlight={highlight} glow={glow} kit={kit}
+        {rise && (() => {
+          const g0 = scr([0, 0, 0], mainX), r = 150 * (1 - 0.5 * lift / Math.max(1, riseH));
+          return g0 ? <ellipse cx={g0[0]} cy={g0[1]} rx={r * scale * 1.4} ry={r * scale * 0.35} fill={C.ice} opacity={0.18 * (1 - 0.6 * lift / Math.max(1, riseH))} /> : null;
+        })()}
+        {rise && (() => {
+          const x = -330, z = RISE_Z, p = scr([x, -riseH, z], mainX);
+          if (!p) return null;
+          return (
+            <g>
+              <line x1={p[0] - 40 / zoom} y1={p[1]} x2={p[0] + 40 / zoom} y2={p[1]} stroke={C.ice} strokeWidth={5 / zoom} />
+              <text x={p[0] - 52 / zoom} y={p[1] + 14 / zoom} fill={C.ice} fontFamily={theme.font.mono} fontSize={40 / zoom} textAnchor="end">{`${rise.value} ${rise.unit.toUpperCase()}`}</text>
+            </g>
+          );
+        })()}
+        <Athlete pose={livePose} yaw={yaw} pitch={pitch} cx={mainX} scale={scale} groundY={groundY + liftDy} highlight={highlight} glow={glow} kit={kit}
           ghost={ghost} strokeScale={1 / zoom} />
         {highlight && cam.focus && (
           <circle cx={t[0]} cy={t[1]} r={(110 + 8 * Math.sin(localFrame / 6)) / zoom} fill="none" stroke={C.amber} strokeWidth={4 / zoom} strokeDasharray={`${14 / zoom} ${10 / zoom}`} opacity={lbl} />

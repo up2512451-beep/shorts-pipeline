@@ -6,6 +6,8 @@ export interface BeatFrame { beatId: string; from: number; duration: number }
 export const MIN_SECONDS = 30;
 /** Shorts aim for 51-60 s (research 2026-12-15); 1 s of slack for the voice. */
 export const MAX_SECONDS = 61;
+/** 'short' variant of the length test (Tim, 2026-12-20): 30-40 s, 1 s slack. */
+export const SHORT_MAX_SECONDS = 41;
 
 /** Frame ranges for each beat: a beat starts at its first word and runs until the next beat starts. */
 export function beatFrames(aligned: Aligned[], beats: Beat[], totalSec: number, fps = 30): BeatFrame[] {
