@@ -26,3 +26,4 @@ __pycache__/
 episodes/*/recording.*
 episodes/*/bells.wav
 episodes/*/xmas-bed.wav
+episodes/*/calf/

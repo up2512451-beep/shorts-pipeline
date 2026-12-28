@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-28-A-seated-calf-raise",
+  "opener": "closeup",
+  "length": "long",
+  "title": "Why Seated Calf Raises Barely Grow Your Calves",
+  "hook": "Seated calf raises miss the calf you see",
+  "heroShot": false,
+  "ctaVariant": "end",
+  "description": "Seated calf raises miss the big calf muscle you can see. It hooks on above your knee, so bending the knee leaves it loose. In a 12-week MRI study, 14 beginners trained one leg standing and the other sitting. The outer calf muscle grew 12.4% standing and 1.7% sitting. The deeper calf muscle grew about the same either way. It's one small study of beginners, so results in trained lifters may differ.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/\nhttps://pubmed.ncbi.nlm.nih.gov/9688711/\n\nAnatomy: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: restyled, resized and animated.\n\n#sportscience #calfraises #gym",
+  "pinnedComment": "Calf raises: standing or seated?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Seated calf raises barely grow the calf you can *see*.",
+      "visual": {
+        "kind": "calf",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "study",
+      "line": "Fourteen beginners trained one leg *standing* and the other leg *sitting*, for twelve weeks.",
+      "visual": {
+        "kind": "calf",
+        "shot": "study"
+      },
+      "claim": true
+    },
+    {
+      "id": "ask",
+      "line": "Same person. Same reps. So why did the *standing* leg win?",
+      "visual": {
+        "kind": "calf",
+        "shot": "ask"
+      },
+      "claim": true
+    },
+    {
+      "id": "above",
+      "line": "Follow that big muscle up. It doesn't stop at your knee. It hooks on *above* it.",
+      "visual": {
+        "kind": "calf",
+        "shot": "above"
+      },
+      "claim": true
+    },
+    {
+      "id": "slack",
+      "line": "So when you sit, your knee bends, and the muscle goes *slack*. And a loose rope can't pull hard.",
+      "visual": {
+        "kind": "calf",
+        "shot": "slack"
+      },
+      "claim": true
+    },
+    {
+      "id": "still",
+      "line": "But your heel still goes *up*. So what's lifting the weight?",
+      "visual": {
+        "kind": "calf",
+        "shot": "still"
+      },
+      "claim": false
+    },
+    {
+      "id": "under",
+      "line": "A second calf muscle, hiding underneath. It starts *below* the knee, so sitting doesn't loosen it. It grew about the same in both legs.",
+      "visual": {
+        "kind": "calf",
+        "shot": "under"
+      },
+      "claim": true
+    },
+    {
+      "id": "result",
+      "line": "But the big one? Standing, its outer side grew *twelve percent*. Sitting, less than two.",
+      "visual": {
+        "kind": "calf",
+        "shot": "result"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So if you want bigger calves, *straighten* your knees.",
+      "visual": {
+        "kind": "calf",
+        "shot": "final"
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
+      "note": "Seated leg: no significant growth in either head of the gastrocnemius (1.7% and 0.6%)."
+    },
+    {
+      "beatId": "study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
+      "note": "14 untrained adults, one leg standing, the other seated with the knee at 90 degrees, 12 weeks, within-person."
+    },
+    {
+      "beatId": "ask",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
+      "note": "Both legs 10 reps x 5 sets, twice a week, 70% of 1RM. Whole calf 5.6% v 2.1%."
+    },
+    {
+      "beatId": "above",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
+      "note": "The two gastrocnemius heads cross the knee joint (biarticular)."
+    },
+    {
+      "beatId": "slack",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9688711/",
+      "note": "Kawakami 1998: with the knee bent to 90 degrees the inner calf muscle is in 'a very disadvantageous condition'; its fibres shorten from 59 to 32 mm. 'Loose rope' is our comparison."
+    },
+    {
+      "beatId": "under",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
+      "note": "The soleus works at the same length in both positions; growth 2.1% standing v 2.9% seated, no significant difference."
+    },
+    {
+      "beatId": "result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
+      "note": "Lateral gastrocnemius volume by MRI: 12.4% standing v 1.7% seated (p = 0.001)."
+    },
+    {
+      "beatId": "final",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
+      "note": "Authors recommend standing over seated calf raises for gastrocnemius growth."
+    }
+  ]
+}

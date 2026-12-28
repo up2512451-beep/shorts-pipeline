@@ -6,6 +6,7 @@ import { KICK_SHOTS } from '../video/visuals/kick';
 import { LIFT_SHOTS } from '../video/visuals/lifter';
 import { DASH_SHOTS } from '../video/visuals/dash';
 import { HANG_SHOTS } from '../video/visuals/hang';
+import { CALF_SHOTS } from '../video/visuals/calf';
 import { RUDOLPH_SHOTS } from '../video/visuals/reindeer';
 import { SETTINGS, CAMERAS, UNITS } from '../video/visuals/scene';
 
@@ -54,11 +55,13 @@ const base = {
   dash: z.object({ kind: z.literal('dash'), shot: z.enum(DASH_SHOTS) }),
   // full-frame basketball hang-time shots (2026-12-27): body placed by its centre of mass on a true parabola
   hang: z.object({ kind: z.literal('hang'), shot: z.enum(HANG_SHOTS) }),
+  // full-frame calf raise shots (2026-12-28): real anatomy rendered in Blender, frames in <episode>/calf/
+  calf: z.object({ kind: z.literal('calf'), shot: z.enum(CALF_SHOTS) }),
   bomb: z.object({ kind: z.literal('bomb'), shot: z.enum(BOMB_SHOTS) }),
   lift: z.object({ kind: z.literal('lift'), shot: z.enum(LIFT_SHOTS) }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph, base.dash, base.hang]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph, base.dash, base.hang, base.calf]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;

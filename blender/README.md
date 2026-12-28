@@ -22,6 +22,7 @@ default to `/home/user/anat/out`.
 | Body part in the channel's wireframe look (default for videos) | `wire/wire.py`, examples in `wire/stills.py` |
 | Same, drawn live in Remotion as SVG | `wire/export_json.py` then `wire/live_svg.mjs` |
 | Running leg, wireframe | `motion/wire_stride.py` |
+| Standing and seated calf raise, knee bend, big or deep calf muscle lit | `motion/calf_raise.py` (frame list: `motion/calf_jobs.py`) |
 | Running leg, solid | `motion/scene.py` |
 | Trained v untrained thigh, corrected muscle sizes, fibre paths | `accuracy/render.py` |
 | Inside a muscle: fascicle, fibre, myofibril; tendon; fibre growth | `muscle/` |
