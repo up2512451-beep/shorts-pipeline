@@ -18,3 +18,7 @@ episodes/long/*/out.mp4
 episodes/long/*/raw.mp4
 episodes/long/*/voice.wav
 episodes/long/*/*.wav
+
+__pycache__/
+*.pyc
+.bvenv/

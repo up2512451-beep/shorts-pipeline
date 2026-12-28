@@ -1,0 +1,1830 @@
+{
+ "sources": {
+  "ward2009": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2650051/",
+   "how": "fetched",
+   "who": "21 embalmed cadaver legs, 83±9 y, 9 M 12 F, 168 cm, 83 kg"
+  },
+  "charles_males": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6793854/",
+   "how": "read",
+   "who": "5 men in Charles 2019 (S1,S2,S3,S9,S10 tables, averaged here), 28 y, 84 kg, 183 cm, MRI + diffusion tensor"
+  },
+  "charles_all": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6793854/",
+   "how": "read",
+   "who": "all 10 adults, 5 M 5 F, 27 y, 76 kg, Table 3"
+  },
+  "handsfield_f": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7707470/",
+   "how": "quoted",
+   "who": "ONLY the 8 WOMEN of Handsfield 2014, quoted in PMC7707470 Table 2"
+  },
+  "handsfield_model": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5507211/",
+   "how": "derived",
+   "who": "Handsfield 2014 mean volume shares (24 healthy young adults) scaled to a 75 kg, 170 cm man, back-calculated from Rajagopal 2016 Table II: volume = force x fibre length / 60 N/cm2"
+  },
+  "maden_ut": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7191505/",
+   "how": "read",
+   "who": "52 untrained men, 25 y, MRI (volume) and ultrasound (fascicle length, pennation)"
+  },
+  "maden_ltt": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7191505/",
+   "how": "read",
+   "who": "16 men, 4±1 y heavy quadriceps training about 3x/week"
+  },
+  "frazer_rec": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552802/",
+   "how": "read",
+   "who": "15 recreationally active adults (4 F), 176 cm, 76 kg, supplement S5.1"
+  },
+  "frazer_elite": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552802/",
+   "how": "read",
+   "who": "15 elite sprinters/jumpers (3 F), 181 cm, 72 kg, supplement S5.1"
+  },
+  "sugisaki": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8021153/",
+   "how": "derived",
+   "who": "26 male sprinters, 20 y, 174 cm, 66 kg; per-athlete cm3/kg from S1 file x body mass, averaged"
+  },
+  "holzbaur2007": {
+   "url": "https://mobl.wordpress.ncsu.edu/files/2018/06/Holzbaur2007b.pdf",
+   "how": "fetched",
+   "who": "10 healthy adults, 5 M 5 F, 24-37 y, 158-188 cm, MRI; deltoid, triceps etc. are whole muscles"
+  },
+  "murray2000": {
+   "url": "https://swap.stanford.edu/was/20151211033644mp_/http://nmbl.stanford.edu/publications/pdf/Murray2000.pdf",
+   "how": "fetched",
+   "who": "10 unembalmed cadaver arms, 5 M 5 F"
+  },
+  "shoulder_model": {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6856649/",
+   "how": "quoted",
+   "who": "model parameters, no named experimental source on the page: treat as weak"
+  }
+ },
+ "muscles": {
+  "gluteus maximus": {
+   "volume_cm3": [
+    {
+     "value": 872.84,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 747.3,
+     "sd": 92.7,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 518.18,
+     "sd": 153.6,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    },
+    {
+     "value": 921.63,
+     "sd": 111.4,
+     "source": "sugisaki",
+     "how": "derived"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 33.4,
+     "sd": 8.8,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 156.9,
+     "sd": 25.7,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 21.9,
+     "sd": 26.2,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 269.5,
+     "sd": 64.2,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.1807
+  },
+  "gluteus medius": {
+   "volume_cm3": [
+    {
+     "value": 332.03,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 286.1,
+     "sd": 25.2,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 259.0,
+     "sd": 72.8,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 33.8,
+     "sd": 14.4,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 73.3,
+     "sd": 15.700000000000001,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 20.5,
+     "sd": 17.3,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 199.9,
+     "sd": 28.599999999999998,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0688
+  },
+  "rectus femoris": {
+   "volume_cm3": [
+    {
+     "value": 277.65,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 216.5,
+     "sd": 28.5,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 298.6,
+     "sd": 45.2,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 240.2,
+     "sd": 46.7,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 374.6,
+     "sd": 72.0,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 104.73,
+     "sd": 41.0,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 21.39,
+     "sd": 5.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 13.5,
+     "sd": 5.0,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 144.0,
+     "sd": 39.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 109.0,
+     "sd": 14.8,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 121.6,
+     "sd": 17.8,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 75.9,
+     "sd": 12.8,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 9.0,
+     "sd": 1.0,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 13.5,
+     "sd": 2.5,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 15.6,
+     "sd": 2.4,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 13.9,
+     "sd": 3.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 347.8,
+     "sd": 14.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 362.8,
+     "sd": 47.300000000000004,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0575
+  },
+  "vastus lateralis": {
+   "volume_cm3": [
+    {
+     "value": 849.58,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 699.1,
+     "sd": 102.0,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 706.0,
+     "sd": 145.4,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 609.8,
+     "sd": 98.4,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 964.3,
+     "sd": 90.6,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 355.97,
+     "sd": 129.9,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 39.15,
+     "sd": 21.0,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 35.1,
+     "sd": 16.1,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 193.4,
+     "sd": 45.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 111.1,
+     "sd": 11.5,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 125.7,
+     "sd": 16.8,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 99.4,
+     "sd": 17.6,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 16.4,
+     "sd": 6.0,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 15.9,
+     "sd": 2.6,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 18.2,
+     "sd": 3.3,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 18.4,
+     "sd": 6.8,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 344.0,
+     "sd": 21.1,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 273.4,
+     "sd": 46.2,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.1412
+  },
+  "vastus medialis": {
+   "volume_cm3": [
+    {
+     "value": 444.26,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 354.6,
+     "sd": 45.4,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 502.8,
+     "sd": 98.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 441.4,
+     "sd": 67.8,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 691.2,
+     "sd": 87.0,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 226.7,
+     "sd": 89.8,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 33.64,
+     "sd": 13.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 20.6,
+     "sd": 7.2,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 156.2,
+     "sd": 48.1,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 104.6,
+     "sd": 16.4,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 117.1,
+     "sd": 17.4,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 96.8,
+     "sd": 23.0,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 16.2,
+     "sd": 3.3,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 19.2,
+     "sd": 3.9,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 20.8,
+     "sd": 3.4,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 29.6,
+     "sd": 6.9,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 345.2,
+     "sd": 66.9,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 439.0,
+     "sd": 98.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.092
+  },
+  "vastus intermedius": {
+   "volume_cm3": [
+    {
+     "value": 280.0,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 230.6,
+     "sd": 46.6,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 620.6,
+     "sd": 65.8,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 546.9,
+     "sd": 104,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 846.4,
+     "sd": 124.0,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 162.78,
+     "sd": 69.0,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 35.44,
+     "sd": 9.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 16.7,
+     "sd": 6.9,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 179.2,
+     "sd": 43.1,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 100.9,
+     "sd": 8.1,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 107.5,
+     "sd": 7.8,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 99.3,
+     "sd": 20.299999999999997,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 12.4,
+     "sd": 4.9,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 12.9,
+     "sd": 2.6,
+     "source": "maden_ut",
+     "how": "read"
+    },
+    {
+     "value": 14.5,
+     "sd": 2.2,
+     "source": "maden_ltt",
+     "how": "read"
+    },
+    {
+     "value": 4.5,
+     "sd": 4.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 366.4,
+     "sd": 34.3,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 412.0,
+     "sd": 81.7,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0927
+  },
+  "biceps femoris long head": {
+   "volume_cm3": [
+    {
+     "value": 214.46,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 195.6,
+     "sd": 36.9,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 235.8,
+     "sd": 51.7,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 221.5,
+     "sd": 55.58,
+     "source": "frazer_rec",
+     "how": "read"
+    },
+    {
+     "value": 282.8,
+     "sd": 46.93,
+     "source": "frazer_elite",
+     "how": "read"
+    },
+    {
+     "value": 107.39,
+     "sd": 45.9,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    },
+    {
+     "value": 224.72,
+     "sd": 39.0,
+     "source": "sugisaki",
+     "how": "derived"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 12.64,
+     "sd": 6.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 11.3,
+     "sd": 4.8,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 190.2,
+     "sd": 36.0,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 97.6,
+     "sd": 26.200000000000003,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 13.2,
+     "sd": 6.4,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 11.6,
+     "sd": 5.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 266.8,
+     "sd": 24.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 347.3,
+     "sd": 36.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0444
+  },
+  "biceps femoris short head": {
+   "volume_cm3": [
+    {
+     "value": 102.12,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 78.3,
+     "sd": 20.8,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 104.4,
+     "sd": 27.0,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 113.67,
+     "sd": 33.3,
+     "source": "frazer_rec",
+     "how": "read"
+    },
+    {
+     "value": 171.28,
+     "sd": 44.69,
+     "source": "frazer_elite",
+     "how": "read"
+    },
+    {
+     "value": 56.63,
+     "sd": 21.4,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    },
+    {
+     "value": 92.37,
+     "sd": 23.3,
+     "source": "sugisaki",
+     "how": "derived"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 10.25,
+     "sd": 1.8,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 5.1,
+     "sd": 1.7,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 109.6,
+     "sd": 30.2,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 110.3,
+     "sd": 20.6,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 10.4,
+     "sd": 1.1,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 12.3,
+     "sd": 3.6,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 297.6,
+     "sd": 39.4,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 223.9,
+     "sd": 25.0,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0211
+  },
+  "semitendinosus": {
+   "volume_cm3": [
+    {
+     "value": 190.11,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 146.4,
+     "sd": 26.6,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 231.8,
+     "sd": 40.4,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 217.38,
+     "sd": 57.59,
+     "source": "frazer_rec",
+     "how": "read"
+    },
+    {
+     "value": 349.04,
+     "sd": 85.41,
+     "source": "frazer_elite",
+     "how": "read"
+    },
+    {
+     "value": 94.41,
+     "sd": 35.8,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    },
+    {
+     "value": 269.56,
+     "sd": 60.8,
+     "source": "sugisaki",
+     "how": "derived"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 14.13,
+     "sd": 4.3,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 4.8,
+     "sd": 2.0,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 173.6,
+     "sd": 51.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 193.0,
+     "sd": 41.2,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 8.8,
+     "sd": 3.3,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 12.9,
+     "sd": 4.9,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 337.0,
+     "sd": 15.9,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 296.7,
+     "sd": 38.6,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0394
+  },
+  "semimembranosus": {
+   "volume_cm3": [
+    {
+     "value": 253.12,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 218.8,
+     "sd": 34.3,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 276.8,
+     "sd": 50.1,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 265.53,
+     "sd": 66.15,
+     "source": "frazer_rec",
+     "how": "read"
+    },
+    {
+     "value": 318.83,
+     "sd": 69.9,
+     "source": "frazer_elite",
+     "how": "read"
+    },
+    {
+     "value": 127.18,
+     "sd": 54.5,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    },
+    {
+     "value": 263.58,
+     "sd": 42.4,
+     "source": "sugisaki",
+     "how": "derived"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 16.48,
+     "sd": 4.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 18.4,
+     "sd": 7.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 172.2,
+     "sd": 51.8,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 69.0,
+     "sd": 18.3,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 12.8,
+     "sd": 4.2,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 15.1,
+     "sd": 3.4,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 294.8,
+     "sd": 22.0,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 293.4,
+     "sd": 34.2,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0524
+  },
+  "gastrocnemius medial": {
+   "volume_cm3": [
+    {
+     "value": 264.86,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 242.8,
+     "sd": 36.8,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 262.4,
+     "sd": 33.9,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 107.48,
+     "sd": 30.3,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 25.05,
+     "sd": 4.8,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 21.1,
+     "sd": 5.7,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 104.0,
+     "sd": 25.3,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 51.0,
+     "sd": 9.8,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 10.8,
+     "sd": 5.4,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 9.9,
+     "sd": 4.4,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 267.2,
+     "sd": 26.2,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 269.4,
+     "sd": 46.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0548
+  },
+  "gastrocnemius lateral": {
+   "volume_cm3": [
+    {
+     "value": 154.88,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 134.9,
+     "sd": 17.6,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 153.6,
+     "sd": 28.3,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 58.9,
+     "sd": 23.3,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 11.7,
+     "sd": 5.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 9.7,
+     "sd": 3.3,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 143.2,
+     "sd": 42.8,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 58.8,
+     "sd": 9.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 9.6,
+     "sd": 3.7,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 12.0,
+     "sd": 3.1,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 256.0,
+     "sd": 46.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 223.5,
+     "sd": 37.0,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0321
+  },
+  "soleus": {
+   "volume_cm3": [
+    {
+     "value": 454.3,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 409.8,
+     "sd": 70.4,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 554.4,
+     "sd": 74.5,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 261.17,
+     "sd": 93.3,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 39.96,
+     "sd": 10.4,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 51.8,
+     "sd": 14.9,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 144.2,
+     "sd": 44.0,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 44.0,
+     "sd": 9.9,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 11.8,
+     "sd": 1.8,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 28.3,
+     "sd": 10.1,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 368.6,
+     "sd": 15.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 405.4,
+     "sd": 83.2,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0941
+  },
+  "tibialis anterior": {
+   "volume_cm3": [
+    {
+     "value": 139.06,
+     "sd": null,
+     "source": "handsfield_model",
+     "how": "derived"
+    },
+    {
+     "value": 120.6,
+     "sd": 22.2,
+     "source": "handsfield_f",
+     "how": "quoted"
+    },
+    {
+     "value": 147.0,
+     "sd": 6.7,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 75.85,
+     "sd": 25.2,
+     "source": "ward2009",
+     "how": "derived",
+     "note": "mass / 1.056 g/cm3; old embalmed donors, too small for an athlete"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 9.43,
+     "sd": 1.1,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 10.9,
+     "sd": 3.0,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 156.0,
+     "sd": 14.4,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 68.3,
+     "sd": 7.9,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 7.0,
+     "sd": 2.9,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 9.6,
+     "sd": 3.1,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 332.6,
+     "sd": 40.6,
+     "source": "charles_males",
+     "how": "read"
+    },
+    {
+     "value": 259.8,
+     "sd": 32.5,
+     "source": "ward2009",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0288
+  },
+  "deltoid": {
+   "volume_cm3": [
+    {
+     "value": 380.5,
+     "sd": 157.7,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 25.0,
+     "sd": 8.7,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 181.0,
+     "sd": 18.0,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 152.2,
+     "sd": null,
+     "source": "holzbaur2007",
+     "how": "derived",
+     "note": "volume / PCSA"
+    },
+    {
+     "value": 94,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    },
+    {
+     "value": 75,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    },
+    {
+     "value": 95,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 5,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted"
+    }
+   ],
+   "target_share": 0.239
+  },
+  "pectoralis major": {
+   "volume_cm3": [
+    {
+     "value": 290.0,
+     "sd": 169.0,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 15.9,
+     "sd": 8.3,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 202.0,
+     "sd": 22.0,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 182.39,
+     "sd": null,
+     "source": "holzbaur2007",
+     "how": "derived",
+     "note": "volume / PCSA"
+    },
+    {
+     "value": 109,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    },
+    {
+     "value": 150,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    },
+    {
+     "value": 183,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 0,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted"
+    }
+   ],
+   "target_share": 0.1821
+  },
+  "latissimus dorsi": {
+   "volume_cm3": [
+    {
+     "value": 262.3,
+     "sd": 147.2,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 13.9,
+     "sd": 6.5,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 193.0,
+     "sd": 33.0,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 188.71,
+     "sd": null,
+     "source": "holzbaur2007",
+     "how": "derived",
+     "note": "volume / PCSA"
+    },
+    {
+     "value": 211,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    },
+    {
+     "value": 266,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    },
+    {
+     "value": 306,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted",
+     "note": "one of three parts"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 0,
+     "sd": null,
+     "source": "shoulder_model",
+     "how": "quoted"
+    }
+   ],
+   "target_share": 0.1647
+  },
+  "biceps brachii": {
+   "volume_cm3": [
+    {
+     "value": 143.7,
+     "sd": 68.7,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 8.2,
+     "sd": 3.4,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 270.0,
+     "sd": 26.0,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 175.24,
+     "sd": null,
+     "source": "holzbaur2007",
+     "how": "derived",
+     "note": "volume / PCSA"
+    },
+    {
+     "value": 128,
+     "sd": 32,
+     "source": "murray2000",
+     "how": "fetched",
+     "note": "long head"
+    },
+    {
+     "value": 145,
+     "sd": 32,
+     "source": "murray2000",
+     "how": "fetched",
+     "note": "short head"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 0,
+     "sd": null,
+     "source": "murray2000",
+     "how": "fetched",
+     "note": "both heads"
+    }
+   ],
+   "target_share": 0.0902
+  },
+  "triceps brachii": {
+   "volume_cm3": [
+    {
+     "value": 372.1,
+     "sd": 177.3,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 40.0,
+     "sd": 15.4,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 270.0,
+     "sd": 32.0,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 93.03,
+     "sd": null,
+     "source": "holzbaur2007",
+     "how": "derived",
+     "note": "volume / PCSA"
+    },
+    {
+     "value": 127,
+     "sd": 21,
+     "source": "murray2000",
+     "how": "fetched",
+     "note": "long head"
+    },
+    {
+     "value": 93,
+     "sd": 28,
+     "source": "murray2000",
+     "how": "fetched",
+     "note": "lateral head"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 10,
+     "sd": 3,
+     "source": "murray2000",
+     "how": "fetched",
+     "note": "long head"
+    },
+    {
+     "value": 8,
+     "sd": 2,
+     "source": "murray2000",
+     "how": "fetched",
+     "note": "lateral head"
+    }
+   ],
+   "target_share": 0.2337
+  },
+  "brachialis": {
+   "volume_cm3": [
+    {
+     "value": 143.7,
+     "sd": 63.7,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "pcsa_cm2": [
+    {
+     "value": 14.4,
+     "sd": 5.9,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "muscle_length_mm": [
+    {
+     "value": 223.0,
+     "sd": 21.0,
+     "source": "holzbaur2007",
+     "how": "fetched"
+    }
+   ],
+   "fibre_length_mm": [
+    {
+     "value": 99.79,
+     "sd": null,
+     "source": "holzbaur2007",
+     "how": "derived",
+     "note": "volume / PCSA"
+    },
+    {
+     "value": 99,
+     "sd": 16,
+     "source": "murray2000",
+     "how": "fetched"
+    }
+   ],
+   "pennation_deg": [
+    {
+     "value": 0,
+     "sd": null,
+     "source": "murray2000",
+     "how": "fetched"
+    }
+   ],
+   "target_share": 0.0902
+  }
+ },
+ "target_reference_total_cm3": 4829.3,
+ "vl_share_of_vl_plus_vi": {
+  "handsfield_model": 0.7521202570867048,
+  "maden_ut": 0.527189418172387,
+  "charles_males": 0.5321875471129203,
+  "used_mean": 0.6038324074573374
+ },
+ "growth": {
+  "lifter": {
+   "vastus medialis": 1.566,
+   "vastus intermedius": 1.548,
+   "vastus lateralis": 1.581,
+   "rectus femoris": 1.56
+  },
+  "sprinter": {
+   "biceps femoris long head": 1.277,
+   "biceps femoris short head": 1.507,
+   "semimembranosus": 1.201,
+   "semitendinosus": 1.606,
+   "gluteus maximus": 1.336
+  }
+ },
+ "growth_notes": "lifter: Maden-Wilkinson 2020 LTT/UT volumes (read). sprinter hamstrings: PMC12552802 S5.1 elite/recreational volumes (read; the paper's printed percentages divide by the elite value, so they look smaller). sprinter gluteus maximus: long jumpers vs untrained men, body-mass-normalised cross-section 3.98 vs 2.98 (PMC6863557, read), used as a stand-in for volume."
+}
