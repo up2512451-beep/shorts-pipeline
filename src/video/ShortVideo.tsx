@@ -11,6 +11,7 @@ import { liftCues } from './visuals/lifter';
 import { dashCues } from './visuals/dash';
 import { hangCues } from './visuals/hang';
 import { calfCues } from './visuals/calf';
+import { gripCues } from './visuals/grip';
 import { rudolphCues } from './visuals/reindeer';
 import { kickCues, type At } from './visuals/kick';
 import { Captions } from './Captions';
@@ -108,6 +109,9 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
               <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {audio && beat.visual.kind === 'calf' ? calfCues(beat.visual.shot, bf.duration, at).map((c, k) => (
+              <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
+            )) : null}
+            {audio && beat.visual.kind === 'grip' ? gripCues(beat.visual.shot, bf.duration, at).map((c, k) => (
               <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {beat.visual.kind === 'impact' && audio ? <Sequence from={Math.max(0, contact - 7)} durationInFrames={10} layout="none"><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence> : null}

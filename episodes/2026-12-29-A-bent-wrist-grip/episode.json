@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-29-A-bent-wrist-grip",
+  "opener": "closeup",
+  "length": "long",
+  "title": "Why Bending Your Wrist Kills Your Grip",
+  "hook": "Bend your wrist, lose half your grip",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "description": "Curl your wrist toward your palm and your grip collapses. The big muscles that close your fist sit in your forearm and pull your fingers by long tendons. Bend the wrist and those muscles are already shortened, so they have less pull left. In one test of 20 healthy adults, grip with a bent wrist was a little over half of what it was with a straight wrist. Small muscles in your palm help too.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6111120/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6920170/\nhttps://www.ncbi.nlm.nih.gov/books/NBK546607/\nhttps://humananatomy.host.dartmouth.edu/BHA/public_html/part_2/chapter_11.html\n\nAnatomy: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: restyled, resized and animated.\n\n#sportscience #gripstrength #deadlift",
+  "pinnedComment": "Straps or bare hands?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Bend your wrist like this, and almost *half* your grip is gone.",
+      "visual": {
+        "kind": "grip",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "try",
+      "line": "Try it. Curl your wrist in, then squeeze a fist. So did your hand just get *weaker*?",
+      "visual": {
+        "kind": "grip",
+        "shot": "try"
+      },
+      "claim": false
+    },
+    {
+      "id": "empty",
+      "line": "Look inside your fingers. There's bone, and there's tendon. But there's *no muscle* that can bend them.",
+      "visual": {
+        "kind": "grip",
+        "shot": "empty"
+      },
+      "claim": true
+    },
+    {
+      "id": "follow",
+      "line": "So what closes your fist? Follow those cords back, through your palm, and past your wrist.",
+      "visual": {
+        "kind": "grip",
+        "shot": "follow"
+      },
+      "claim": true
+    },
+    {
+      "id": "forearm",
+      "line": "Your palm helps. But the big pullers are up *here*, in your forearm, working your fingers like puppet strings.",
+      "visual": {
+        "kind": "grip",
+        "shot": "forearm"
+      },
+      "claim": true
+    },
+    {
+      "id": "short",
+      "line": "But a muscle can only pull by getting *shorter*. And when your wrist curls in, it's already short.",
+      "visual": {
+        "kind": "grip",
+        "shot": "short"
+      },
+      "claim": true
+    },
+    {
+      "id": "limit",
+      "line": "So there's not much pull *left*.",
+      "visual": {
+        "kind": "grip",
+        "shot": "limit"
+      },
+      "claim": true
+    },
+    {
+      "id": "study",
+      "line": "In one test of twenty people, a bent wrist cut grip nearly in *half*.",
+      "visual": {
+        "kind": "grip",
+        "shot": "study"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So on your next heavy pull, keep your wrist *straight*. Your grip starts in your forearm.",
+      "visual": {
+        "kind": "grip",
+        "shot": "final"
+      },
+      "claim": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6111120/",
+      "note": "Bhuanantanondh 2018, 20 healthy adults: neutral / flexed grip ratio 1.93 left, 1.85 right, so a flexed wrist gave about 52-54% of neutral."
+    },
+    {
+      "beatId": "empty",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK546607/",
+      "note": "StatPearls: 'All of the long flexor muscles of the hand will have their muscle bellies in the forearm'; tendons attach on the finger bones."
+    },
+    {
+      "beatId": "follow",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK279362/",
+      "note": "InformedHealth.org: hand movements are mostly started by forearm muscles; the bending tendons run through the palm to the fingers."
+    },
+    {
+      "beatId": "forearm",
+      "url": "https://humananatomy.host.dartmouth.edu/BHA/public_html/part_2/chapter_11.html",
+      "note": "Dartmouth, Basic Human Anatomy: 'In power grip, the extrinsic muscles provide the major force.'"
+    },
+    {
+      "beatId": "short",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6920170/",
+      "note": "Caumes 2019: grip was highest at the freely chosen wrist position and lowest in full flexion; the finger flexors lose force-generating capacity as their length changes. 'Puppet strings' is our comparison."
+    },
+    {
+      "beatId": "limit",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6920170/",
+      "note": "Caumes 2019: grip was highest at the freely chosen wrist position and lowest in full flexion; the finger flexors lose force-generating capacity as their length changes. 'Puppet strings' is our comparison."
+    },
+    {
+      "beatId": "study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6111120/",
+      "note": "Bhuanantanondh 2018, 20 healthy adults: neutral / flexed grip ratio 1.93 left, 1.85 right, so a flexed wrist gave about 52-54% of neutral."
+    },
+    {
+      "beatId": "final",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6920170/",
+      "note": "Caumes 2019: grip was highest at the freely chosen wrist position and lowest in full flexion; the finger flexors lose force-generating capacity as their length changes. 'Puppet strings' is our comparison."
+    }
+  ]
+}

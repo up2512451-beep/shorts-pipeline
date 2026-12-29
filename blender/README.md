@@ -23,6 +23,7 @@ default to `/home/user/anat/out`.
 | Same, drawn live in Remotion as SVG | `wire/export_json.py` then `wire/live_svg.mjs` |
 | Running leg, wireframe | `motion/wire_stride.py` |
 | Standing and seated calf raise, knee bend, big or deep calf muscle lit | `motion/calf_raise.py` (frame list: `motion/calf_jobs.py`) |
+| Hand and forearm: wrist curl, fist, holding a bar, finger tendons, forearm muscles lit | `motion/grip.py` (frame list: `motion/grip_jobs.py`) |
 | Running leg, solid | `motion/scene.py` |
 | Trained v untrained thigh, corrected muscle sizes, fibre paths | `accuracy/render.py` |
 | Inside a muscle: fascicle, fibre, myofibril; tendon; fibre growth | `muscle/` |
@@ -66,6 +67,9 @@ back lines, widths are in pixels, and only one group glows.
   still uses raw sizes.
 - Fibre lengths in `accuracy/fibres.py` were tuned to published values, so they are not a check. The inner calf's
   fibre angle comes out near 32 degrees against about 10 published. Sartorius is close on length, not angle (12 v 1).
+- `geo.part` cleans meshes too coarsely for thin tendons: it silently deleted most finger tendons. `cord()` in
+  `motion/grip.py` rebuilds them from the source mesh. Check any thin part against the raw mesh before using it.
+- The hand's joint angles and how far the forearm muscle shortens are our own round values: show, never quote.
 - Muscle colour in the running leg is length change, not how hard the muscle works.
 - The running leg is based on published key angles joined by a smooth curve. Biceps femoris behaves wrongly at the
   knee beyond about 110 degrees of bend. Side view only: no hip or shin rotation.
