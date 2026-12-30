@@ -24,6 +24,7 @@ default to `/home/user/anat/out`.
 | Running leg, wireframe | `motion/wire_stride.py` |
 | Standing and seated calf raise, knee bend, big or deep calf muscle lit | `motion/calf_raise.py` (frame list: `motion/calf_jobs.py`) |
 | Hand and forearm: wrist curl, fist, holding a bar, finger tendons, forearm muscles lit | `motion/grip.py` (frame list: `motion/grip_jobs.py`) |
+| Torso and abs: 4, 6 or 8 blocks, crunch, thicker blocks, bare muscle strap | `motion/abs.py` (frame list: `motion/abs_jobs.py`) |
 | Running leg, solid | `motion/scene.py` |
 | Trained v untrained thigh, corrected muscle sizes, fibre paths | `accuracy/render.py` |
 | Inside a muscle: fascicle, fibre, myofibril; tendon; fibre growth | `muscle/` |
@@ -70,6 +71,8 @@ back lines, widths are in pixels, and only one group glows.
 - `geo.part` cleans meshes too coarsely for thin tendons: it silently deleted most finger tendons. `cord()` in
   `motion/grip.py` rebuilds them from the source mesh. Check any thin part against the raw mesh before using it.
 - The hand's joint angles and how far the forearm muscle shortens are our own round values: show, never quote.
+- The abs model has no tendon cords in the source, so the cords and blocks in `motion/abs.py` are ours, placed from anatomy reviews.
+  Block depth and the curl are round values, and growth is exaggerated: show, never quote.
 - Muscle colour in the running leg is length change, not how hard the muscle works.
 - The running leg is based on published key angles joined by a smooth curve. Biceps femoris behaves wrongly at the
   knee beyond about 110 degrees of bend. Side view only: no hip or shin rotation.

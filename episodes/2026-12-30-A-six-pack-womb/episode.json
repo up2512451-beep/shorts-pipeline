@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-30-A-six-pack-womb",
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why You Can't Train for an Eight-Pack",
+  "hook": "Your abs were set before birth",
+  "heroShot": false,
+  "ctaVariant": "end",
+  "description": "You can't train a six-pack into an eight-pack. Each side of your abs is one long muscle, crossed by cords of tendon. Three cords make a six-pack, four make an eight-pack, and they form in the womb, visible by about weeks 17 to 20. Training changes how thick each block gets. In a 10-week study of 28 college soccer players, rollouts on wheels made the front ab muscle about 2 mm thicker. Planks and push-ups to failure didn't. Body fat decides how much of it you see.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6173272/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6226075/\nhttps://pubmed.ncbi.nlm.nih.gov/38808647/\nhttps://www.livescience.com/health/why-do-people-sport-4-6-or-even-8-pack-abs\n\nAnatomy: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: restyled, resized and animated, with the tendon cords added.\n\n#sportscience #abs #sixpack",
+  "pinnedComment": "Four, six or eight: what's your number?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "No workout can turn a six-pack into an *eight-pack*. That was set before you were born.",
+      "visual": {
+        "kind": "abs",
+        "shot": "hook"
+      },
+      "claim": true,
+      "say": "No workout can turn a six pack into an eight pack. That was set before you were born."
+    },
+    {
+      "id": "ask",
+      "line": "So why do some guys get four, and others *eight*?",
+      "visual": {
+        "kind": "abs",
+        "shot": "ask"
+      },
+      "claim": false
+    },
+    {
+      "id": "strap",
+      "line": "Under the skin, each side is one long *muscle*. No blocks.",
+      "visual": {
+        "kind": "abs",
+        "shot": "strap"
+      },
+      "claim": true
+    },
+    {
+      "id": "bands",
+      "line": "But cords of tendon run across it. Flex, and the muscle bulges *between* them.",
+      "visual": {
+        "kind": "abs",
+        "shot": "bands"
+      },
+      "claim": true
+    },
+    {
+      "id": "count",
+      "line": "Three cords, six-pack. *Four* cords, eight-pack.",
+      "visual": {
+        "kind": "abs",
+        "shot": "count"
+      },
+      "claim": true,
+      "say": "Three cords, six pack. Four cords, eight pack."
+    },
+    {
+      "id": "womb",
+      "line": "And those cords formed in the *womb*, months before you were born.",
+      "visual": {
+        "kind": "abs",
+        "shot": "womb"
+      },
+      "claim": true
+    },
+    {
+      "id": "train",
+      "line": "So what can training change? How *thick* each block gets.",
+      "visual": {
+        "kind": "abs",
+        "shot": "train"
+      },
+      "claim": true
+    },
+    {
+      "id": "trial",
+      "line": "In one study, ten weeks of rollouts made them thicker. *Planks* didn't.",
+      "visual": {
+        "kind": "abs",
+        "shot": "trial"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "You can't pick your number. But you can build what you've *got*.",
+      "visual": {
+        "kind": "abs",
+        "shot": "final"
+      },
+      "claim": false
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6173272/",
+      "note": "Review of the tendinous inscriptions: cadavers had 1 to 4 per muscle; in fetuses they appear between weeks 17 and 20. We found no study where training added one."
+    },
+    {
+      "beatId": "hook",
+      "url": "https://www.livescience.com/health/why-do-people-sport-4-6-or-even-8-pack-abs",
+      "note": "Exercise physiologists: the number of tendinous intersections sets how many abs show, and it is determined by genetics."
+    },
+    {
+      "beatId": "strap",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3017737/",
+      "note": "Brown 2011: rectus abdominis is bundles of short fibres in series that make one longer muscle, divided at its tendinous intersections."
+    },
+    {
+      "beatId": "bands",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6173272/",
+      "note": "Tendinous inscriptions cross the muscle as fibrous bands, usually near the breastbone's tip, at the navel and halfway between, sometimes below the navel."
+    },
+    {
+      "beatId": "count",
+      "url": "https://www.livescience.com/health/why-do-people-sport-4-6-or-even-8-pack-abs",
+      "note": "Three intersections = six-pack, four = eight-pack. Anson and McVay (in PMC6173272): 162 muscles from 81 bodies, 58.0% had three and 35.2% had four."
+    },
+    {
+      "beatId": "womb",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6173272/",
+      "note": "Bands begin to appear between the late 17th and 20th weeks of gestation."
+    },
+    {
+      "beatId": "womb",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38808647/",
+      "note": "2024 imaging study of 15 fetuses detected them from about 11 weeks, 3.1 per specimen on average."
+    },
+    {
+      "beatId": "train",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226075/",
+      "note": "28 college soccer players, 10 weeks, twice a week."
+    },
+    {
+      "beatId": "trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226075/",
+      "note": "Rollout-type training on wheeled platforms (10 men): rectus thickness 14.0 to 16.1, 15.2 to 17.1 and 14.9 to 17.6 mm. Planks and push-ups to failure (8 men): no significant change. Controls: 10."
+    }
+  ]
+}
