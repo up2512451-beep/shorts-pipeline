@@ -15,8 +15,8 @@ const FACING = -0.08;
 export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx: number; groundY: number; scale?: number;
   highlight?: Part; glow?: number; progress?: number; opacity?: number; kit?: Kit; ghost?: boolean; strokeScale?: number;
   /** animated joints (used instead of `pose`; stays centred on the pelvis) */ joints?: Joints; /** full-strength lines */ bright?: boolean;
-  /** thickness of trunk and limbs (1 = normal) */ bulk?: number; /** drawn over the body but under the hands (a bar being gripped) */ held?: React.ReactNode; /** line strength of the far arm and leg, so a side view reads clearly (1 = same as near) */ farDim?: number }> =
-  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false, bulk = 1, held, farDim = 1 }) => {
+  /** thickness of trunk and limbs (1 = normal) */ bulk?: number; /** drawn over the body but under the hands (a bar being gripped) */ held?: React.ReactNode; /** line strength of the far arm and leg, so a side view reads clearly (1 = same as near) */ farDim?: number; /** light only the near (L) or far (R) limb of the highlighted part */ hotSide?: 'L' | 'R' }> =
+  ({ pose, yaw, pitch, cx, groundY, scale = 1, highlight, glow = 1, progress = 1, opacity = 1, kit = 'none', ghost = false, strokeScale = 1, joints, bright = false, bulk = 1, held, farDim = 1, hotSide }) => {
     const j = joints ?? poseJoints(pose);
     const xs = Object.values(j).map((p) => p[0]);
     const mid = joints ? 0 : (Math.min(...xs) + Math.max(...xs)) / 2;
@@ -24,9 +24,9 @@ export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx:
     const floor = bodyFloor(surfaces); // soles sit on the ground line
     const sh = (p: P3): P3 => [(p[0] - mid) * scale, (p[1] - floor) * scale, p[2] * scale];
     const scr = (p: P3): [number, number] => { const [x, y] = project(sh(p), yaw, pitch); return [cx + x, groundY + y]; };
-    const hot = (parts: Part[]) => !!highlight && parts.includes(highlight);
+    const hot = (parts: Part[], z = 0) => !!highlight && parts.includes(highlight) && (!hotSide || (hotSide === 'L' ? z > 20 : z < -20));
     const order = surfaces.map((s, i) => ({ i, d: depthOf(s.center, yaw, pitch) })).sort((a, b) => a.d - b.d).map((o) => o.i);
-    const sorted = [...order.filter((i) => !hot(surfaces[i].parts)), ...order.filter((i) => hot(surfaces[i].parts))];
+    const sorted = [...order.filter((i) => !hot(surfaces[i].parts, surfaces[i].center[2])), ...order.filter((i) => hot(surfaces[i].parts, surfaces[i].center[2]))];
     if (held) sorted.sort((a, b) => Number(surfaces[a].bone === 'hand') - Number(surfaces[b].bone === 'hand'));
     const firstHand = held ? sorted.findIndex((i) => surfaces[i].bone === 'hand') : -1;
     const football = kit === 'football';
@@ -34,7 +34,7 @@ export const Athlete: React.FC<{ pose: PoseName; yaw: number; pitch: number; cx:
       <g opacity={opacity}>
         {sorted.map((si, n) => {
           const s = surfaces[si];
-          const isHot = hot(s.parts);
+          const isHot = hot(s.parts, s.center[2]);
           const dim = (ghost && !isHot ? 0.5 : 1) * (s.center[2] < -20 ? farDim : 1);
           const sil = hull2(s.outline.map(scr));
           const runs: string[] = [];

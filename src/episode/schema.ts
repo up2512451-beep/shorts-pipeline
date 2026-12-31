@@ -9,6 +9,7 @@ import { HANG_SHOTS } from '../video/visuals/hang';
 import { CALF_SHOTS } from '../video/visuals/calf';
 import { GRIP_SHOTS } from '../video/visuals/grip';
 import { ABS_SHOTS } from '../video/visuals/abs';
+import { STEP_SHOTS } from '../video/visuals/step';
 import { RUDOLPH_SHOTS } from '../video/visuals/reindeer';
 import { SETTINGS, CAMERAS, UNITS } from '../video/visuals/scene';
 
@@ -63,11 +64,13 @@ const base = {
   grip: z.object({ kind: z.literal('grip'), shot: z.enum(GRIP_SHOTS) }),
   // full-frame torso and abs shots (2026-12-30): real anatomy rendered in Blender, frames in <episode>/abs/
   abs: z.object({ kind: z.literal('abs'), shot: z.enum(ABS_SHOTS) }),
+  // full-frame muscle soreness shots (2026-12-31): leg on a step rendered in Blender, frames in <episode>/step/
+  step: z.object({ kind: z.literal('step'), shot: z.enum(STEP_SHOTS) }),
   bomb: z.object({ kind: z.literal('bomb'), shot: z.enum(BOMB_SHOTS) }),
   lift: z.object({ kind: z.literal('lift'), shot: z.enum(LIFT_SHOTS) }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph, base.dash, base.hang, base.calf, base.grip, base.abs]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph, base.dash, base.hang, base.calf, base.grip, base.abs, base.step]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;

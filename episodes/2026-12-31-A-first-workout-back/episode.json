@@ -1,0 +1,142 @@
+{
+  "id": "2026-12-31-A-first-workout-back",
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why Your First Workout Back Hurts So Much",
+  "hook": "It's not the lifting",
+  "heroShot": false,
+  "ctaVariant": "mid",
+  "description": "Coming back to the gym after a break? The soreness that hits days later comes mostly from lowering the weight, not lifting it. In a 1983 study, people did a step test: one leg did the stepping up, the other did the coming down. Only the leg coming down got sore, and it peaked around two days later. On the way down your muscle pulls while it is being stretched, with fewer fibers sharing the load. The researchers suggested that strain on those fibers is the cause. The good news: in a later study, one light session made a hard one about a week or two later do less damage. So start light.\n\nSources:\nhttps://scilit.com/publications/df095c68ad4a3be67fa8b33b5a2b26d4\nhttps://pubmed.ncbi.nlm.nih.gov/21611825/\nhttps://www.ppu.mrc.ac.uk/node/8430\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC10809664/\n\nAnatomy: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: restyled, resized and animated.\n\n#sportscience #musclesoreness #gym",
+  "pinnedComment": "What hurts most after leg day: stairs or sitting down?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Your first workout back will hurt. But *lifting* the weight isn't why.",
+      "visual": {
+        "kind": "step",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "study",
+      "line": "In one study, people climbed a step. One leg did the going up. The other did the coming *down*.",
+      "visual": {
+        "kind": "step",
+        "shot": "study"
+      },
+      "claim": true
+    },
+    {
+      "id": "ask",
+      "line": "Same step. Same body. So which leg got *sore*?",
+      "visual": {
+        "kind": "step",
+        "shot": "ask"
+      },
+      "claim": false
+    },
+    {
+      "id": "reveal",
+      "line": "Only the one coming *down*.",
+      "visual": {
+        "kind": "step",
+        "shot": "reveal"
+      },
+      "claim": true
+    },
+    {
+      "id": "tug",
+      "line": "Because on the way down, your muscle loses a *tug-of-war*. It pulls, but gets stretched anyway.",
+      "visual": {
+        "kind": "step",
+        "shot": "tug"
+      },
+      "claim": true,
+      "say": "Because on the way down, your muscle loses a tug of war. It pulls, but gets stretched anyway."
+    },
+    {
+      "id": "fibers",
+      "line": "And fewer fibers pull, so each takes more *strain*.",
+      "visual": {
+        "kind": "step",
+        "shot": "fibers"
+      },
+      "claim": true
+    },
+    {
+      "id": "peak",
+      "line": "Two days later, the soreness *peaks*.",
+      "visual": {
+        "kind": "step",
+        "shot": "peak"
+      },
+      "claim": true
+    },
+    {
+      "id": "protect",
+      "line": "But one easy session helps *protect* that muscle for the next hard one.",
+      "visual": {
+        "kind": "step",
+        "shot": "protect"
+      },
+      "claim": true
+    },
+    {
+      "id": "final",
+      "line": "So go light on day one. You'll thank yourself on day *three*.",
+      "visual": {
+        "kind": "step",
+        "shot": "final"
+      },
+      "claim": false
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://scilit.com/publications/df095c68ad4a3be67fa8b33b5a2b26d4",
+      "note": "Newham, Mills, Quigley, Edwards 1983, Clin Sci: pain only in the eccentrically worked muscle."
+    },
+    {
+      "beatId": "study",
+      "url": "https://scilit.com/publications/df095c68ad4a3be67fa8b33b5a2b26d4",
+      "note": "Step test: one leg's quadriceps shortened under load (up), the other's lengthened (down)."
+    },
+    {
+      "beatId": "reveal",
+      "url": "https://scilit.com/publications/df095c68ad4a3be67fa8b33b5a2b26d4",
+      "note": "Pain and tenderness appeared only in the muscle that worked eccentrically."
+    },
+    {
+      "beatId": "tug",
+      "url": "https://scilit.com/publications/df095c68ad4a3be67fa8b33b5a2b26d4",
+      "note": "Eccentric = active muscle lengthened by the load."
+    },
+    {
+      "beatId": "fibers",
+      "url": "https://scilit.com/publications/df095c68ad4a3be67fa8b33b5a2b26d4",
+      "note": "Authors: mechanical trauma from high tension in relatively few active fibers may be responsible. Their suggestion, not proof."
+    },
+    {
+      "beatId": "peak",
+      "url": "https://scilit.com/publications/df095c68ad4a3be67fa8b33b5a2b26d4",
+      "note": "Began about 8 h after, peaked about 48 h after."
+    },
+    {
+      "beatId": "protect",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21611825/",
+      "note": "Untrained men, 13 per group: 30 low-intensity lowering reps caused no detectable damage and reduced damage from 30 maximal ones 2 days, 1 week and 2 weeks later; at 3 weeks only soreness was smaller."
+    },
+    {
+      "beatId": "protect",
+      "url": "https://www.ppu.mrc.ac.uk/node/8430",
+      "note": "After a hard first bout, protection lasts at least 6 months (35 men)."
+    },
+    {
+      "beatId": "protect",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10809664/",
+      "note": "Review: soreness, swelling and strength loss are smaller when the session is repeated within several weeks."
+    }
+  ]
+}

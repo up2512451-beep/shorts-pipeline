@@ -13,6 +13,7 @@ import { hangCues } from './visuals/hang';
 import { calfCues } from './visuals/calf';
 import { gripCues } from './visuals/grip';
 import { absCues } from './visuals/abs';
+import { stepCues } from './visuals/step';
 import { rudolphCues } from './visuals/reindeer';
 import { kickCues, type At } from './visuals/kick';
 import { Captions } from './Captions';
@@ -113,6 +114,9 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
               <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {audio && beat.visual.kind === 'abs' ? absCues(beat.visual.shot, bf.duration, at).map((c, k) => (
+              <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
+            )) : null}
+            {audio && beat.visual.kind === 'step' ? stepCues(beat.visual.shot, bf.duration, at).map((c, k) => (
               <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {audio && beat.visual.kind === 'grip' ? gripCues(beat.visual.shot, bf.duration, at).map((c, k) => (

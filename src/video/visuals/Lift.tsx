@@ -19,7 +19,7 @@ const CIRCLE = Array.from({ length: 41 }, (_, i) => (i / 40) * Math.PI * 2);
 const PLATE_R = 134, COLLAR = 372, PLATE_T = 25;
 
 /** A lifter holding a loaded bar. `target` (body units, floor = 0) lands on `at` (screen). */
-const Rig: React.FC<{ k: number; plates: number; yaw: number; pitch: number; zoom: number; target: P3; at: [number, number]; giant?: boolean; highlight?: Part; glow?: number; jitter?: number; bend?: number }> =
+export const Rig: React.FC<{ k: number; plates: number; yaw: number; pitch: number; zoom: number; target: P3; at: [number, number]; giant?: boolean; highlight?: Part; glow?: number; jitter?: number; bend?: number }> =
   ({ k, plates, yaw, pitch, zoom, target, at, giant, highlight, glow, jitter = 0, bend = 26 }) => {
     const { joints, bar, floor } = liftPose(k);
     const u = giant ? 1 / SIZE : 1; // the same iron next to a bigger body

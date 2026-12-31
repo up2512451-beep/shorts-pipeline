@@ -26,12 +26,13 @@ import { Hang } from './Hang';
 import { Calf } from './Calf';
 import { Grip } from './Grip';
 import { Abs } from './Abs';
+import { Step } from './Step';
 import type { At } from './kick';
 
 export interface VisualProps { localFrame: number; duration: number; line?: string }
 
 /** Visuals that draw the whole 1080x1920 frame themselves (no headline box, no cold-open zoom). */
-export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow' || v.kind === 'lift' || v.kind === 'bomb' || v.kind === 'kick' || v.kind === 'rudolph' || v.kind === 'dash' || v.kind === 'hang' || v.kind === 'calf' || v.kind === 'grip' || v.kind === 'abs';
+export const isFullFrame = (v: Visual): boolean => v.kind === 'pitch' || v.kind === 'elbow' || v.kind === 'lift' || v.kind === 'bomb' || v.kind === 'kick' || v.kind === 'rudolph' || v.kind === 'dash' || v.kind === 'hang' || v.kind === 'calf' || v.kind === 'grip' || v.kind === 'abs' || v.kind === 'step';
 
 export function renderVisual(v: Visual, localFrame: number, duration: number, line?: string, at: At = (_w, fallback) => fallback): React.ReactElement | null {
   const base = { localFrame, duration, line };
@@ -59,6 +60,7 @@ export function renderVisual(v: Visual, localFrame: number, duration: number, li
     case 'hang': return <Hang {...base} shot={v.shot} at={at} />;
     case 'calf': return <Calf {...base} shot={v.shot} at={at} />;
     case 'abs': return <Abs {...base} shot={v.shot} at={at} />;
+    case 'step': return <Step {...base} shot={v.shot} at={at} />;
     case 'grip': return <Grip {...base} shot={v.shot} at={at} />;
     case 'bomb': return <Bomb {...base} shot={v.shot} />;
     case 'lift': return <Lift {...base} shot={v.shot} />;
