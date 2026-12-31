@@ -222,5 +222,14 @@
     "status": "rendered",
     "episode": "2026-12-17-B-creatine-myth",
     "source": "us-topic-bank #15"
+  },
+  {
+    "id": "t023",
+    "title": "Why can't anyone shoot over Wembanyama?",
+    "pillar": "human-limits",
+    "format": "why",
+    "status": "rendered",
+    "episode": "2026-12-18-B-wemby-shoot-over",
+    "source": "us-topic-bank #1 + trend scan 18 Dec (Wemby 46 pts vs LAC, 39 vs CLE)"
   }
 ]

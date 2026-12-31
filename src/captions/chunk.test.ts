@@ -34,9 +34,9 @@ describe('chunkCaptions', () => {
 });
 
 describe('fitFontSize', () => {
-  it('shrinks a long single word to fit the 960 px safe width', () => {
+  it('shrinks a long single word to fit the 720 px safe width', () => {
     const size = fitFontSize('electromyographically');
-    expect(estimateWidth('electromyographically', size)).toBeLessThanOrEqual(960);
+    expect(estimateWidth('electromyographically', size)).toBeLessThanOrEqual(720);
     expect(size).toBeLessThan(88);
   });
   it('keeps the base size for short text', () => {

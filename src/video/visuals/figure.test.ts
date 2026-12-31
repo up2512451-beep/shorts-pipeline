@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { POSES, PARTS, poseJoints, figureSegments, partCenter, type PoseName } from './figure';
+import { bodySurfaces, bodyFloor } from './body';
 import { VisualSchema } from '../../episode/schema';
 
 const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -13,10 +14,13 @@ describe('poseJoints', () => {
       for (const [a, b] of bones) expect(dist(j[a], j[b])).toBeCloseTo(dist(ref[a], ref[b]), 3);
     }
   });
-  it('stands every pose on the ground (lowest point at y = 0, y up is negative)', () => {
+  it('stands every pose on the ground (sole of the body at y = 0, joints just above it, y up is negative)', () => {
     for (const p of POSES) {
-      const ys = Object.values(poseJoints(p)).map((v) => v[1]);
-      expect(Math.max(...ys)).toBeCloseTo(0, 3);
+      const j = poseJoints(p);
+      const ys = Object.values(j).map((v) => v[1]);
+      expect(Math.max(...ys)).toBeLessThan(-5);
+      expect(Math.max(...ys)).toBeGreaterThan(-70);
+      expect(bodyFloor(bodySurfaces(j))).toBeCloseTo(0, 3);
     }
   });
   it('leans the sprinter forward and the stance even more', () => {
@@ -164,7 +168,7 @@ describe('poses from sports-science measurements (see brain-sync/anatomy-referen
     expect(trunk('stance')).toBeGreaterThanOrEqual(80);
     const j = poseJoints('stance');
     expect(Math.abs(j.neck[1] - j.pelvis[1])).toBeLessThan(30);
-    expect(Math.max(j.wristL[1], j.wristR[1])).toBeGreaterThan(-15);
+    expect(Math.max(j.wristL[1], j.wristR[1])).toBeGreaterThan(-100); // wrist about a hand's length above the turf
   });
   it('tackles with the trunk at 50-60° and the head up', () => {
     expect(trunk('tackle')).toBeGreaterThanOrEqual(50); expect(trunk('tackle')).toBeLessThanOrEqual(60);

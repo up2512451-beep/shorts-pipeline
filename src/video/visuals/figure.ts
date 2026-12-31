@@ -3,6 +3,7 @@
  * stay fixed whatever the pose. x = forward, y = down (screen), z = sideways.
  */
 import { depthOf, type P3 } from './wire';
+import { bodySurfaces, bodyFloor } from './body';
 
 export const POSES = ['stand', 'sprint', 'drive', 'stance', 'tackle', 'jump'] as const;
 export type PoseName = (typeof POSES)[number];
@@ -14,7 +15,7 @@ export type Part = (typeof PARTS)[number];
  * (thigh 0.245H, shank 0.246H, shoulder-to-hip 0.288H, upper arm 0.186H, forearm 0.146H;
  * neck = shoulder line to head centre ~0.117H; hip joint centres ~0.096H apart). See brain-sync/anatomy-reference.md.
  */
-const BONE = { torso: 270, neck: 110, upperArm: 175, forearm: 137, thigh: 230, shin: 231, foot: 75, shoulderW: 95, hipW: 45 };
+const BONE = { torso: 270, neck: 110, upperArm: 175, forearm: 137, thigh: 230, shin: 231, foot: 75, shoulderW: 108, hipW: 45 };
 
 interface Side { hip: number; knee: number; shoulder: number; elbow: number; ankle?: number }
 /** lean = trunk from vertical; neck = head tipped back (up) from the trunk line; ankle = plantarflexion (+, on the toes). */
@@ -41,7 +42,21 @@ const add = (p: P3, [dx, dy]: [number, number], len: number): P3 => [p[0] + dx *
 
 export type Joints = Record<string, P3>;
 
+const jointCache = new Map<PoseName, Joints>();
+
+/** Joints for a pose, standing on the ground: the sole of the body surface (body.ts) touches y = 0, so ankles sit just above it. */
 export function poseJoints(pose: PoseName): Joints {
+  const hit = jointCache.get(pose);
+  if (hit) return hit;
+  const raw = rawJoints(pose);
+  const floor = bodyFloor(bodySurfaces(raw));
+  const out: Joints = {};
+  for (const [k, p] of Object.entries(raw)) out[k] = [p[0], p[1] - floor, p[2]];
+  jointCache.set(pose, out);
+  return out;
+}
+
+function rawJoints(pose: PoseName): Joints {
   const a = ANGLES[pose];
   const j: Joints = {};
   j.pelvis = [0, 0, 0];

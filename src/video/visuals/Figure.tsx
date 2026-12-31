@@ -63,12 +63,12 @@ export const Figure: React.FC<VisualProps & { pose: PoseName; highlight?: Part; 
           return (
             <g opacity={lbl}>
               <circle cx={mx} cy={my} r={(closeup ? 120 : 70) + 8 * Math.sin(localFrame / 6)} fill="none" stroke={C.amber} strokeWidth={4} strokeDasharray="14 10" />
-              <polyline points={`${mx + (closeup ? 128 : 78)},${my} ${mx + (closeup ? 170 : 130)},${ly} 790,${ly}`} fill="none" stroke={C.quiet} strokeWidth={2} />
-              <Label x={1040} y={ly + 16} anchor="end" color={C.amber} size={48}>{label.toUpperCase()}</Label>
+              {label ? <polyline points={`${mx + (closeup ? 128 : 78)},${my} ${mx + (closeup ? 170 : 130)},${ly} 790,${ly}`} fill="none" stroke={C.quiet} strokeWidth={2} /> : null}
+              {label ? <Label x={1040} y={ly + 16} anchor="end" color={C.amber} size={48}>{label.toUpperCase()}</Label> : null}
             </g>
           );
         })()}
-        {!highlight && <Label x={1040} y={140} anchor="end" color={C.quiet} size={48} opacity={lbl}>{label.toUpperCase()}</Label>}
+        {!highlight && label && <Label x={1040} y={140} anchor="end" color={C.quiet} size={48} opacity={lbl}>{label.toUpperCase()}</Label>}
       </Stage>
     );
   };

@@ -3,7 +3,9 @@ import type { Aligned } from '../../timing/align';
 import { theme } from '../theme';
 
 /** The headline block (chapter tag + 1-2 line headline + stat line) ends here; visuals start below it. */
-export const HEADLINE_BOTTOM = 420;
+/** Headline sits under the chapter tag (theme.layout.subheaderY = safe top 240, 30 px tall). */
+export const HEADLINE_TOP = 285;
+export const HEADLINE_BOTTOM = 465;
 
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9%]/g, '');
 
