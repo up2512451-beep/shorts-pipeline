@@ -16,7 +16,7 @@ export function wordRange(e: Pick<Episode, 'platform' | 'length'>): [number, num
   return e.length === 'short' ? [SHORT_MIN_WORDS, SHORT_MAX_WORDS] : [MIN_WORDS, MAX_WORDS];
 }
 /** Hook visuals that put a moving body or a collision on screen from frame 0 (cold-open rule, 2026-12-20). */
-export const OPENER_VISUALS = ['impact', 'scene', 'figure', 'anatomy', 'pitch', 'lift', 'bomb', 'kick', 'rudolph', 'dash', 'hang', 'calf', 'grip', 'abs', 'step', 'hero'] as const;
+export const OPENER_VISUALS = ['impact', 'scene', 'figure', 'anatomy', 'pitch', 'lift', 'bomb', 'kick', 'rudolph', 'dash', 'hang', 'calf', 'grip', 'abs', 'step', 'squat', 'hero'] as const;
 
 const words = (s: string) => s.replace(/\*/g, '').split(/\s+/).filter(Boolean);
 
@@ -45,6 +45,8 @@ export function validateEpisode(e: Episode): string[] {
     const layers = 1 + [x.headline, x.stat, x.citation, estimate].filter(Boolean).length;
     if (layers > MAX_TEXT_LAYERS) errors.push(`beat "${b.id}" has ${layers} text layers (max ${MAX_TEXT_LAYERS}: captions + one of headline, stat, citation, estimate card)`);
   }
+  if (e.ctaVariant === 'series' && (!e.series || !e.beats[e.beats.length - 1]?.follow || e.beats.slice(0, -1).some((b) => b.follow)))
+    errors.push('ctaVariant "series" needs a series name and exactly one follow beat, the last one (so it can be cut for a long video)');
   const ids = e.beats.map((b) => b.id);
   if (new Set(ids).size !== ids.length) errors.push('beat ids must be unique');
   return errors;

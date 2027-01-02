@@ -14,6 +14,7 @@ import { calfCues } from './visuals/calf';
 import { gripCues } from './visuals/grip';
 import { absCues } from './visuals/abs';
 import { stepCues } from './visuals/step';
+import { squatCues } from './visuals/squat';
 import { rudolphCues } from './visuals/reindeer';
 import { kickCues, type At } from './visuals/kick';
 import { Captions } from './Captions';
@@ -41,7 +42,7 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const mid = episode.ctaVariant === 'mid';
-  const cta = mid ? 0 : ctaOpacity(frame, durationInFrames, fps);
+  const cta = mid || episode.ctaVariant === 'series' ? 0 : ctaOpacity(frame, durationInFrames, fps);
   const peak = beats[Math.max(0, beats.length - 2)];
   const midCta = mid && peak ? midCtaOpacity(frame, peak.from, fps) : 0;
   const cold = episode.opener === 'closeup';
@@ -117,6 +118,9 @@ export const ShortVideo: React.FC<ShortProps> = ({ episode, beats, aligned, audi
               <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {audio && beat.visual.kind === 'step' ? stepCues(beat.visual.shot, bf.duration, at).map((c, k) => (
+              <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
+            )) : null}
+            {audio && beat.visual.kind === 'squat' ? squatCues(beat.visual.shot, bf.duration, at).map((c, k) => (
               <Sequence key={k} from={Math.max(0, c.at)} durationInFrames={20} layout="none"><Audio src={staticFile(c.file)} volume={c.volume} /></Sequence>
             )) : null}
             {audio && beat.visual.kind === 'grip' ? gripCues(beat.visual.shot, bf.duration, at).map((c, k) => (

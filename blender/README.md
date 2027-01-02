@@ -26,6 +26,7 @@ default to `/home/user/anat/out`.
 | Hand and forearm: wrist curl, fist, holding a bar, finger tendons, forearm muscles lit | `motion/grip.py` (frame list: `motion/grip_jobs.py`) |
 | Torso and abs: 4, 6 or 8 blocks, crunch, thicker blocks, bare muscle strap | `motion/abs.py` (frame list: `motion/abs_jobs.py`) |
 | Leg going up and down a step, front thigh lit (also squat and stairs) | `motion/step_up.py` |
+| Squat, hip hinge, seated leg curl; hamstrings or quads and glute lit (square frames for 9:16 and 16:9) | `motion/squat.py` |
 | Running leg, solid | `motion/scene.py` |
 | Trained v untrained thigh, corrected muscle sizes, fibre paths | `accuracy/render.py` |
 | Inside a muscle: fascicle, fibre, myofibril; tendon; fibre growth | `muscle/` |

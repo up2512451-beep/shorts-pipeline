@@ -1,0 +1,141 @@
+{
+  "id": "2027-01-02-A-squats-hamstrings",
+  "series": {
+    "name": "Under the Skin",
+    "episode": 1
+  },
+  "opener": "closeup",
+  "length": "short",
+  "title": "Why Squats Barely Grow Your Hamstrings",
+  "hook": "Squats barely grow your hamstrings",
+  "heroShot": false,
+  "ctaVariant": "series",
+  "description": "Squats are great for your quads and glutes. Your hamstrings? Not so much. In a 10-week study, eight men did full squats. Their glutes and quads grew, but their hamstrings didn't change. The likely reason: your long hamstrings cross two joints. As you squat, bending your hip stretches them while bending your knee lets them go loose, so the two mostly cancel out. A seated leg curl keeps the hip still and moves only the knee. In a 12-week study of 20 adults, it grew the hamstrings 14%, against 9% for lying curls.\n\nUnder the Skin: what your muscles are really doing when you train.\n\nSources:\nhttps://link.springer.com/doi/10.1007/s00421-019-04181-y\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7969179\n\nAnatomy: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: restyled, resized and animated.\n\n#sportscience #hamstrings #legday",
+  "pinnedComment": "Lying curls grew them too, about 9% against 14% sitting, likely because sitting keeps the muscle stretched. Which do you do on leg day: seated curls or lying curls?",
+  "beats": [
+    {
+      "id": "hook",
+      "line": "Squats barely grow your *hamstrings*. Even deep ones.",
+      "visual": {
+        "kind": "squat",
+        "shot": "hook"
+      },
+      "claim": true
+    },
+    {
+      "id": "study",
+      "line": "Ten weeks of full squats grew the glutes and quads. So why not the *hamstrings*?",
+      "visual": {
+        "kind": "squat",
+        "shot": "study"
+      },
+      "claim": true
+    },
+    {
+      "id": "path",
+      "line": "Follow one down. It starts on your sit bone, and hooks on *below* your knee.",
+      "visual": {
+        "kind": "squat",
+        "shot": "path"
+      },
+      "claim": true
+    },
+    {
+      "id": "pull",
+      "line": "When you squat, your hip *stretches* it. But your bending knee lets it go *loose*.",
+      "visual": {
+        "kind": "squat",
+        "shot": "pull"
+      },
+      "claim": true
+    },
+    {
+      "id": "cancel",
+      "line": "The two mostly *cancel out*.",
+      "visual": {
+        "kind": "squat",
+        "shot": "cancel"
+      },
+      "claim": true
+    },
+    {
+      "id": "one",
+      "line": "So give it a move where only *one* end moves.",
+      "visual": {
+        "kind": "squat",
+        "shot": "one"
+      },
+      "claim": true
+    },
+    {
+      "id": "curl",
+      "line": "Sit and curl your legs. In another study, that grew hamstrings *fourteen percent* in twelve weeks.",
+      "visual": {
+        "kind": "squat",
+        "shot": "curl"
+      },
+      "claim": true
+    },
+    {
+      "id": "payoff",
+      "line": "Squat for your quads. *Curl* for your hamstrings.",
+      "visual": {
+        "kind": "squat",
+        "shot": "payoff"
+      },
+      "claim": false
+    },
+    {
+      "id": "follow",
+      "line": "Follow, and next I'll show you if *hip thrusts* beat squats for glutes.",
+      "visual": {
+        "kind": "squat",
+        "shot": "follow"
+      },
+      "claim": false,
+      "follow": true
+    }
+  ],
+  "sources": [
+    {
+      "beatId": "hook",
+      "url": "https://link.springer.com/doi/10.1007/s00421-019-04181-y",
+      "note": "Kubo 2019, 17 men, 10 weeks: hamstring volume did not change with full (8 men) or half (9 men) squats."
+    },
+    {
+      "beatId": "hook",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/",
+      "note": "Plotkin 2023, 9 weeks, 34 people: negligible hamstring difference, squat v hip thrust."
+    },
+    {
+      "beatId": "study",
+      "url": "https://link.springer.com/doi/10.1007/s00421-019-04181-y",
+      "note": "Full squats: quads +4.9%, glutes +6.7%, adductors +6.2%, hamstrings no change."
+    },
+    {
+      "beatId": "path",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872291",
+      "note": "The long hamstrings cross both the hip and the knee."
+    },
+    {
+      "beatId": "pull",
+      "url": "https://deepsquatsshallowthoughts.substack.com/p/do-squats-train-the-hamstrings-a",
+      "note": "Coach's explanation: hip flexion lengthens, knee flexion shortens, little net change on the way down."
+    },
+    {
+      "beatId": "cancel",
+      "url": "https://deepsquatsshallowthoughts.substack.com/p/do-squats-train-the-hamstrings-a",
+      "note": "Same. Our own leg model: about 9% longer at the bottom of a squat, 18% in a hip hinge. Likely reason, not proven cause."
+    },
+    {
+      "beatId": "one",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179",
+      "note": "Seated leg curl: hip fixed near 90 degrees, only the knee moves."
+    },
+    {
+      "beatId": "curl",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179",
+      "note": "Maeo 2021, 20 adults, 12 weeks: hamstrings +14% seated v +9% lying."
+    }
+  ]
+}

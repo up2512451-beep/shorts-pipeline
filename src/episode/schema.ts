@@ -10,6 +10,7 @@ import { CALF_SHOTS } from '../video/visuals/calf';
 import { GRIP_SHOTS } from '../video/visuals/grip';
 import { ABS_SHOTS } from '../video/visuals/abs';
 import { STEP_SHOTS } from '../video/visuals/step';
+import { SQUAT_SHOTS } from '../video/visuals/squat';
 import { RUDOLPH_SHOTS } from '../video/visuals/reindeer';
 import { SETTINGS, CAMERAS, UNITS } from '../video/visuals/scene';
 
@@ -66,11 +67,13 @@ const base = {
   abs: z.object({ kind: z.literal('abs'), shot: z.enum(ABS_SHOTS) }),
   // full-frame muscle soreness shots (2026-12-31): leg on a step rendered in Blender, frames in <episode>/step/
   step: z.object({ kind: z.literal('step'), shot: z.enum(STEP_SHOTS) }),
+  // full-frame squat, hip hinge, leg curl and hip thrust shots (2027-01-02): Blender frames in <episode>/squat/, square so they also fit 16:9
+  squat: z.object({ kind: z.literal('squat'), shot: z.enum(SQUAT_SHOTS) }),
   bomb: z.object({ kind: z.literal('bomb'), shot: z.enum(BOMB_SHOTS) }),
   lift: z.object({ kind: z.literal('lift'), shot: z.enum(LIFT_SHOTS) }),
   graph: z.object({ kind: z.literal('graph'), points: z.array(z.tuple([z.number(), z.number()])).min(2), xLabel: z.string(), yLabel: z.string() }),
 };
-const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph, base.dash, base.hang, base.calf, base.grip, base.abs, base.step]);
+const BaseVisualSchema = z.discriminatedUnion('kind', [base.title, base.muscle, base.lever, base.force, base.trajectory, base.compare, base.graph, base.clock, base.counter, base.figure, base.speedometer, base.impact, base.anatomy, base.scene, base.pitch, base.elbow, base.lift, base.bomb, base.kick, base.rudolph, base.dash, base.hang, base.calf, base.grip, base.abs, base.step, base.squat]);
 export const HeroVisualSchema = z.object({ kind: z.literal('hero'), clip: z.string(), fallback: BaseVisualSchema });
 export const VisualSchema = z.union([BaseVisualSchema, HeroVisualSchema]);
 export type BaseVisual = z.infer<typeof BaseVisualSchema>;
@@ -90,6 +93,7 @@ export const BeatSchema = z.object({
   stat: z.object({ text: z.string(), color: ColorSchema }).optional(),
   stamp: z.object({ kind: z.enum(['nope', 'myth', 'check']), word: z.string() }).optional(), // lands on this spoken word
   citation: z.object({ source: z.string(), year: z.number().int(), detail: z.string().optional() }).optional(),
+  follow: z.boolean().optional(), // the line that asks viewers to follow for the next episode: leave it out when the Shorts are joined into a long video
   step: z.number().int().positive().optional(), // which spine step this beat is on
 });
 export type Beat = z.infer<typeof BeatSchema>;
@@ -104,7 +108,9 @@ export const EpisodeSchema = z.object({
   music: z.string().regex(/^[\w-]+\.wav$/).default('music-bed.wav'), // file in assets/audio looped under the voice
   description: z.string(),
   pinnedComment: z.string(),
-  ctaVariant: z.enum(['end', 'mid']).default('end'),
+  series: z.object({ name: z.string(), episode: z.number().int().positive() }).optional(), // named series (Tim, 2027-01-02)
+  // 'series' = no card or pill: the last beat (follow: true) says what comes next
+  ctaVariant: z.enum(['end', 'mid', 'series']).default('end'),
   spine: z.array(z.string()).max(5).optional(), // visible progress chips (e.g. Step 1-3)
   platform: z.enum(['all', 'instagram']).default('all'), // instagram-only Reels may run up to 90 s // A/B test (Tim, 2026-12-15): end card vs mid-video follow prompt
   legacyLayers: z.boolean().optional(), // made before the 2-text-layer rule (2026-12-15); keeps its approved layout

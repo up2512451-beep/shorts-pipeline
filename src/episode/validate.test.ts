@@ -81,4 +81,9 @@ describe('scene estimate card', () => {
     expect(validateEpisode(ep('impact'))).toEqual([]);
     expect(validateEpisode(ep('title', 'classic'))).toEqual([]);
   });
+  it('a series Short ends on its one follow line, so it can be cut for a long video', () => {
+    const line = Array(40).fill('word').join(' '), beat = (id: string, follow?: boolean) => ({ id, line, claim: false, follow, visual: { kind: 'squat', shot: 'hook' } });
+    const ep = (last: boolean, first?: boolean) => EpisodeSchema.parse({ id: 'x', title: 't', hook: 'h', heroShot: false, description: '', pinnedComment: '', sources: [], length: 'short', ctaVariant: 'series', series: { name: 'S', episode: 1 }, beats: [beat('a', first), beat('b', last)] });
+    expect(validateEpisode(ep(true))).toEqual([]); expect(validateEpisode(ep(false))).toHaveLength(1); expect(validateEpisode(ep(true, true))).toHaveLength(1);
+  });
 });
